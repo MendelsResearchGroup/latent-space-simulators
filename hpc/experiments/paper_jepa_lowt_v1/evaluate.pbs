@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#PBS -N jepa_lowt_eval
+#PBS -q mendels_q
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l place=free:shared
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -o /rg/mendels_prj/alexander.z/latent-space-simulators/notebooks/results/paper_jepa_lowt_v1/pbs_logs
+set -euo pipefail
+cd "$LSS_CODE_ROOT"
+export TMPDIR="/home/alexander.z/tmp/paper_jepa_lowt_v1_${PBS_JOBID}"
+mkdir -p "$TMPDIR" "$LSS_PROJECT_ROOT/notebooks/results/paper_jepa_lowt_v1/pbs_logs"
+trap 'rm -rf "$TMPDIR"' EXIT
+export MPLCONFIGDIR="$TMPDIR/mpl" XDG_CACHE_HOME="$TMPDIR/cache"
+export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$LSS_CODE_ROOT/src:$LSS_CODE_ROOT:/rg/mendels_prj/alexander.z/MetaForge/src"
+exec >"$LSS_PROJECT_ROOT/notebooks/results/paper_jepa_lowt_v1/pbs_logs/evaluate_${LSS_ACTION}_${PBS_JOBID}.log" 2>&1
+PYTHON=/rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python
+"$PYTHON" -m hpc.experiments.paper_jepa_lowt_v1.snapshot
+"$PYTHON" -u -m "hpc.experiments.paper_jepa_lowt_v1.${LSS_ACTION}"

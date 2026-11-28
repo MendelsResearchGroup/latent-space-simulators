@@ -4403,3 +4403,13 @@ coordinate MSE, valid counts, artifact hashes, and estimator are under
 `notebooks/lj_mp2_scope20/01_augmented_gnn_comparison.ipynb` shows the curves,
 frame100 scatter and edges on held-out network15; eight cells, no errors.
 The final-test split was not used.
+### Low-temperature spatial JEPA for Figures 1 and 2 · 2026-11-27
+
+Does the forecasting encoder architecture recover initial endpoint-response ordering and early deformation shapes under the original low-temperature protocols? Both fits start from the corresponding low-temperature graph AE and use the same-frame connected-region JEPA objective on the original training IDs only. Validation uses hidden-position error on IDs 20–39 per family. Each fit records the selected epoch and whether its encoder changed from initialization. Warm checkpoint and data identities are in the [study protocol](../../hpc/experiments/paper_jepa_lowt_v1/protocol.json).
+
+- Figure 1 trains on ID 0 per family at seeds 123, 456 and 786. Score both raw frame-0 coordinates against the folded frame-499 endpoint p-ratio on IDs 40–119 per family. Report reconstruction p-ratio R² separately.
+- Figure 2 trains on IDs 0–19 and 40–59 per family at seed 123. Fit the two strain-mixture directions per family on IDs 60–79 and score frames 0–20 on IDs 80–119 against the mean normalized latent-time curve.
+
+Submitted on the user-authorized Zeus PBS exception on 2026-11-27. Serial V100 fits for Figure 1 seeds 123, 456 and 786 have job IDs 4959906, 4959907 and 4959908. Figure 2 seed 123 has job ID 4959909. Dependent Figure 1 and 2 evaluations have IDs 4959910 and 4959911, with the Figure 2 plot job 4959912. At launch the first fit recorded compute host `n301`, Tesla V100-SXM2-32GB and the shared DL-course Python environment. All fits use the frozen protocol SHA-256 `7e7a0eb7390323f807ed6d0b0d60a8b79440d5eb10927b4fafc6accb1fa9fff3`. The [PBS submission receipt](../results/paper_jepa_lowt_v1/pbs_submission.json) records exact dependencies, resources and code identity.
+
+All four Zeus fits completed. Figure 1 seeds 123, 456 and 786 selected epoch 0 with unchanged encoders. Figure 2 seed 123 selected epoch 2 with changed parameters. Both evaluation jobs stopped in the shared unmasked encoder helper on an undefined set_device call before producing scores. Corrected the live helper for the PC evaluation. Further runs use the RTX 5090 PC per user instruction. PC authentication pending.
