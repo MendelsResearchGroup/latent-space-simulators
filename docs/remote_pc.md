@@ -11,7 +11,8 @@ it first hops to normal `zeus` and then connects to `alexz@132.68.141.139`.
 The project source on `zeus`/`zeus-post` is the shared `/rg` checkout; the PC has
 its own copy at `/home/alexz/latent-space-simulators`. No password or key copy is
 part of this workflow. An unavailable agent, key, or host causes an explicit
-error. The CLI needs Python 3.11 on the submitting host.
+error. The CLI uses `python3` on the submitting host. Detached workers inherit
+the configured environment without copying it into process arguments.
 
 ```bash
 ./tools/remote.py status

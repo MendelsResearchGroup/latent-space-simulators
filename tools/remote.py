@@ -108,10 +108,10 @@ try:
     entry_sha256=hashlib.sha256(entry.read_bytes()).hexdigest() if entry.is_file() else None
     wrapper=r'''
 import json, os, pathlib, subprocess, sys, time
-folder=pathlib.Path(sys.argv[1]); command=json.loads(sys.argv[2]); environment=json.loads(sys.argv[3]); gpu=sys.argv[4]=='1'
+folder=pathlib.Path(sys.argv[1]); command=json.loads(sys.argv[2]); gpu=sys.argv[3]=='1'
 with (folder/'run.log').open('ab',buffering=0) as log:
     try:
-        code=subprocess.run(command,cwd=__ROOT__,env=environment,stdout=log,stderr=subprocess.STDOUT).returncode
+        code=subprocess.run(command,cwd=__ROOT__,stdout=log,stderr=subprocess.STDOUT).returncode
     except BaseException as exc:
         log.write((repr(exc)+'\n').encode()); code=127
     (folder/'completed.json').write_text(json.dumps({'exit_code':code,'ended_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())},indent=2)+'\n')
@@ -122,7 +122,7 @@ if gpu:
 sys.exit(code)
 '''
     with (folder/'launcher.log').open('ab',buffering=0) as launcher_log:
-        child=subprocess.Popen([python,'-u','-c',wrapper,str(folder),json.dumps(command),json.dumps(environment),'1' if payload['gpu'] else '0'],cwd=root,env=environment,stdin=subprocess.DEVNULL,stdout=launcher_log,stderr=subprocess.STDOUT,start_new_session=True)
+        child=subprocess.Popen([python,'-u','-c',wrapper,str(folder),json.dumps(command),'1' if payload['gpu'] else '0'],cwd=root,env=environment,stdin=subprocess.DEVNULL,stdout=launcher_log,stderr=subprocess.STDOUT,start_new_session=True)
     receipt={'name':payload['name'],'pid':child.pid,'host':socket.gethostname(),'gpu':payload['gpu'],'cpu_threads':payload['cpu_threads'],'python_args':payload['python_args'],'entry_sha256':entry_sha256,'command':command,'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
     (folder/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps({'pid':child.pid,'result_dir':str(folder.relative_to(root))}))
