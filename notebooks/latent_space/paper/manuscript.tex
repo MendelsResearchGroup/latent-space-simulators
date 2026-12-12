@@ -1,0 +1,930 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\tabcolsep}{9pt}
+
+\title{Learned collective coordinates reveal mechanical response and influential nodes}
+\author{}
+\date{Working draft for Nature Communications\\3 November 2026}
+
+% Editable manuscript source. Keep additions concise and tied to saved evidence.
+% Full recipes, splits, seed identities and hashes: ../experiment_results_index.md.
+% Figure plan and unresolved comparisons: manuscript_outline.md.
+% Authors and affiliations will be added by the authors.
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a compact representation learned from deformation retain mechanically
+useful information? We examine two-dimensional autoencoders of spring-network
+trajectories through three tests: correspondence to measured deformation,
+autonomous prediction of mean response, and physical sensitivity to node edits.
+Low-temperature latent paths approximately follow fixed mixtures of compression
+and transverse strain. A latent simulator predicts mean mechanical response
+in unseen networks under thermal fluctuations, without reproducing each
+individual fluctuation.
+Frozen-encoder sensitivities also select node locations whose perturbation
+changes response more than equal-displacement random-node controls.
+Together, these results connect compact deformation representations with
+mechanical interpretation, prediction and sensitivity to structural changes.
+\end{abstract}
+
+\section*{Introduction}
+Graph networks support learned physical simulation\cite{pfaff2021}, while
+latent representations support dynamical modelling\cite{wehmeyer2018} and
+mechanical design\cite{zheng2023}. We ask whether deformation trajectories
+yield collective coordinates useful for interpreting, predicting and
+modifying the response of disordered networks.
+
+Collective variables learned from one disordered network have guided changes
+to its mechanical function\cite{mendels2023}, and dynamical data have enabled
+structure--property prediction from limited network examples\cite{salman2025}.
+Structure-only initialization and differentiable inverse design have
+extended simulator studies to out-of-distribution networks and responses
+\cite{shteingolts2026initialization,shteingolts2026design}.
+Disordered-network pruning and bond-strength design provide physical context
+for tunable auxetic response\cite{reid2018,reid2019}.
+
+Our systems are two-dimensional spring networks compressed along $x$ while
+responding transversely along $y$. We study families obtained by changing
+node positions or spring stiffnesses. Their response can differ even under
+the same imposed compression: positive Poisson response denotes transverse
+expansion under axial compression, whereas negative response denotes
+transverse contraction. We use $p$ for a finite-window response estimate,
+with the window and estimator specified for each study.
+
+The central question is not whether a latent scatter plot orders networks,
+but whether a compact deformation representation is useful beyond that
+association. We therefore separate initial response ordering, physical
+interpretation of latent motion, prediction from a short observed history,
+and independently simulated interventions. The studies use distinct frozen
+models and cohorts; they are not one checkpoint tested at increasing training
+sizes. Together they test the usefulness, rather than the uniqueness, of
+learned mechanical coordinates.
+
+\section*{Results}
+
+\subsection*{Initial response ordering after one-trajectory training}
+We trained a two-dimensional AE on one low-temperature trajectory per family,
+using frames~0--499. In the illustrated model, raw initial $z_0$ orders the
+final endpoint response statistic $p_{\rm end}$ of 80 networks absent from
+AE training per family
+(Fig.~\ref{fig:ordering}): $|r|=0.961$ for node-optimized and $0.913$ for
+stiffness-optimized networks. Initial $z_1$ gives similar associations
+($|r|=0.956/0.910$). No response readout or combination of latent coordinates
+is fitted for this result. Here $p_{\rm end}$ is the historical folded
+endpoint length-change ratio (Methods), not the directional strain-fit
+estimator used below for prediction.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.78\linewidth]{figures/initial_ordering.pdf}
+\caption{\textbf{Initial latent ordering after training on one trajectory per family.}
+Raw initial $z_0$ versus measured frame-499 folded endpoint statistic
+$p_{\rm end}$ (labelled $p$ on the axis) for 80/80 valid
+held-out development networks per family. Circles and triangles distinguish
+families; stars mark the two training networks and are excluded from the
+reported Pearson correlations. No latent rotation, rescaling or response
+calibration is applied. This is an association with physical response, not
+an AE reconstruction or autonomous prediction.}
+\label{fig:ordering}
+\end{figure}
+
+The displayed model illustrates strong ordering in both families; the node
+association varies across initializations. Repeated runs and a separate
+trajectory-exposure control are reported in the supplement. These observations
+do not establish that dynamics training is necessary for initial ordering.
+In particular, informative random encoders in the separate control motivate
+using prediction and intervention, rather than initial ordering alone, to
+assess the learned representation.
+% Evidence: ../../results/mini_temperature200_lowt_one/seed456/summary.csv.
+
+\subsection*{Latent motion follows mixtures of box deformation}
+A separate low-temperature AE trained on 40 networks per family was analysed
+over frames~0--20. Define fractional box strains
+\[
+\varepsilon_\alpha(t)=\frac{L_\alpha(t)-L_\alpha(0)}{L_\alpha(0)},
+\qquad \Delta z_i(t)=z_i(t)-z_i(0).
+\]
+Fixed mixtures fitted on calibration networks approximate the
+endpoint-normalized curve shapes (Fig.~\ref{fig:shapes}).
+The coefficients are fixed separately for each family and coordinate before
+evaluation. This tests whether measured deformation explains network-specific
+path shapes, rather than merely whether both quantities change with time.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/physical_shapes.pdf}
+\caption{\textbf{Latent motion resembles mixtures of measured box strains.}
+Solid lines are frozen-AE latent changes; dashed lines are the stated strain
+mixtures computed from the ground-truth simulation box. Each curve is divided
+by its own frame-20 value: this compares shape, not absolute amplitude.
+Coefficients use calibration IDs~60--79 only. The first three previously
+selected examples per family are shown (node: 80, 97, 103; stiffness: 86, 90,
+98), without selecting for agreement. The endpoint-chord residuals are shown
+in Fig.~\ref{fig:bends}.}
+\label{fig:shapes}
+\end{figure}
+
+On 40/40 evaluation networks per family, median relative bend discrepancies
+for the two coordinates were 0.121/0.200 for node and 0.265/0.153 for stiffness
+networks. This supports approximate shape correspondence; the individual
+coordinates are not exact aspect-ratio or area variables.
+The physical mixtures have lower median bend error than a mean normalized
+latent-time curve fitted on the same calibration networks for all four
+family--coordinate pairs (Table~\ref{tab:shapecontrol}). Endpoint agreement
+is imposed by normalization; only the intervening shape tests the match.
+The comparison with the one-trajectory model is descriptive: the models also
+differ in initialization, so it does not isolate training-set size.
+% Figure 2: measured latent paths and fixed strain mixtures, including the bend.
+% Evidence: ../../results/narrative03_200md/ae40_strain_shapes/summary.json.
+
+\subsection*{Latent propagation predicts mean thermal response}
+A mixed-temperature AE and latent propagators trained on 60 networks per
+family at 0.01--6 K were frozen before testing 30 previously unused structures
+per family at 0.01--2 K. The primary propagator, specified before the new
+simulations, uses eight-step autonomous training. Starting from three observed
+frames, it predicts through frame~200 without further measurements.
+Averaging three physical strain curves for both ground truth and predictions
+before fitting $p_{\rm fit}=-b_y/b_x$ gave reconstruction
+$R^2=0.970/0.948$ and rollout $R^2=0.924\pm0.012/0.744\pm0.084$
+for node/stiffness networks (Fig.~\ref{fig:thermal}). All 180 thermal
+simulations completed; all frame-200 estimates are valid (30/30 per family
+and model seed). The stiffness rollout retains a gap to reconstruction.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/fresh_thermal_response.pdf}
+\caption{\textbf{Mean mechanical response in unseen networks.}
+Parity of directional fitted response $p_{\rm fit}$ over frames~0--200 for
+all 30 previously unused networks per family. Ground-truth and predicted
+strain curves are each averaged across three thermal realizations before
+fitting $p$; individual $p$ estimates are not averaged. Reconstruction and
+the two eight-step-trained propagators are distinguished by markers; both
+propagators share one frozen AE. All estimates are valid (30/30 per family
+and model seed). Reconstruction sees each measured frame; rollout sees only
+frames~0--2. The diagonal denotes exact agreement.}
+\label{fig:thermal}
+\end{figure}
+
+Eight-step training improves stiffness prediction over one-step training
+in both the fresh test and the earlier validation cohort
+(Tables~\ref{tab:freshpredictors} and~\ref{tab:transferpredictors}).
+The direct one-step GNN is less accurate in this comparison. Its architecture,
+loss and geometry convention differ from the latent pipeline; the result
+does not isolate the benefit of the two-dimensional bottleneck.
+The temperature range lies within training, so this is structural
+generalization, not temperature extrapolation. Upstream parent relationships
+among archived structures remain undocumented.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Predictor & Training horizon & Node $R^2$ & Stiffness $R^2$ \\
+\midrule
+AE reconstruction & --- & $0.970$ & $0.948$ \\
+Direct GNN & 1 & $0.375\pm0.145$ & $-2.556\pm3.855$ \\
+Latent propagator & 1 & $0.747\pm0.247$ & $-0.625\pm0.804$ \\
+Latent propagator & 8 & $0.924\pm0.012$ & $0.744\pm0.084$ \\
+Latent propagator & 16 & $0.886\pm0.035$ & $0.500\pm0.182$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Frozen predictors on previously unused structures.}
+Frame-200 fitted-response $R^2$, mean $\pm$ sample SD across two predictor
+initializations sharing one AE; all entries have 30/30 valid networks per
+family and seed. Ground truth and predictions each use three thermal runs.
+Eight-step training was the primary recipe declared before these simulations.
+One-step GNN versus one-step latent propagation matches training horizon;
+eight-step versus one-step does not. Reconstruction uses the measured trajectory
+and is reported separately from autonomous prediction.}
+\label{tab:freshpredictors}
+\end{table}
+
+Shorter-window response remains less accurate: at frame~100, eight-step
+rollout gives $R^2=0.845\pm0.075/0.515\pm0.023$ (30/30 per family and seed).
+Mean-response accuracy does not establish recovery of individual thermal
+fluctuations. Historical sixteen-step latent traces illustrate this distinction
+separately in Supplementary Fig.~\ref{fig:thermalpaths}.
+% Evidence: ../../results/paper_fresh_structure30_v1/evaluation/.
+
+\subsection*{Latent sensitivities identify influential nodes}
+Figure~\ref{fig:nodes} shows how within- and between-trajectory latent
+directions select physical node edits, using the same original network for both.
+For node-optimized networks, within-trajectory sensitivities selected edits
+whose absolute change in fitted response $p_{\rm fit}$ over frames~10--50
+exceeded the random-control median in 53/60 signed
+comparisons on a thirty-network extension (Supplementary
+Fig.~\ref{fig:importancecontrol}). The mean
+paired excess absolute change was $0.00148$ (network-bootstrap 95\% interval:
+$0.00099$--$0.00197$). The frozen low-temperature AE was trained on
+40 networks per family. We next compare the within-trajectory objective with
+a separately calibrated between-trajectory direction.
+
+Node positions were edited, incident rest lengths updated, and spring
+stiffnesses held fixed. Gradients conditioned on the original observed motion.
+All designs were frozen before LAMMPS verification, without simulator feedback
+in design selection.
+The test concerns relative node importance under a matched perturbation
+budget, not optimization toward an auxetic design.
+The controls match displacement vectors, not node degree or local environment;
+moving a node with more neighbours also changes more incident rest lengths.
+The result therefore establishes useful location selection against this
+random baseline, not that the learned ranking outperforms structural heuristics.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/edit_directions_and_nodes.pdf}
+\caption{\textbf{Two latent directions, two sets of physical node edits.}
+\textbf{a, Within:} one network's encoded path through compression, with the
+negative edit direction drawn against forward motion at frame~5. The path is subtracted at frame~0,
+without rotation or rescaling. \textbf{b, Between:} the five low-$p$ and five
+high-$p$ calibration networks at the same compression; the arrow points from
+the high-$p$ mean toward the low-$p$ mean. \textbf{c,d,} The same original node-optimized
+network (ID~90) with selected nodes and archived negative edit vectors for
+each objective. Seven nodes are selected per objective, with two shared.
+Arrows are enlarged $20\times$; these are reference-position edits, not
+simulated node motion. Periodic links are omitted from the drawing.
+The edits average gradients over frames~1, 5, 10, 20 and~50; the upper panels
+illustrate the directions at frame~5. Incident rest lengths update and stiffnesses remain
+fixed. Both illustrated edits lower physical $p$, from $-0.02938$ to
+$-0.03197$ (within) and $-0.03083$ (between).
+Physical outcomes for all networks and both signs are shown in Fig.~\ref{fig:editdirections}.}
+\label{fig:nodes}
+\end{figure}
+% Figure 4: real latent directions and corresponding reference-node edits.
+% Evidence: ../../results/mini_temperature200_ae40_node_fixedk40/physical_completion.json
+% and ../../results/ae40_matched_inter_direction_expand30_v1/physical_completion.json.
+
+\subsection*{Within- and between-trajectory edits share response sensitivity}
+The two objectives ask different questions. Within-trajectory edits increase
+the projection of a network's encoded deformation onto its own local motion
+direction. Between-trajectory edits instead move the representation toward
+high- or low-$p$ calibration networks at the same compression. Only the latter
+uses response labels to define the direction; both edit physical node positions.
+
+In a post-hoc analysis of the 40 within-trajectory networks, positive edits
+raised $p$ in 36/40 cases and negative edits lowered it in 35/40
+(Fig.~\ref{fig:editdirections}). The separately calibrated between-trajectory
+rule achieved the intended sign in 56/60 edits on its thirty-network extension.
+Thus the within objective also carries directional response information,
+although its original test targeted effect magnitude.
+
+Three observations explain this agreement for the studied encoder.
+Across original networks, frame-20 motion projected onto the local latent
+tangent correlates with $p$ ($r=0.948$, 40/40 networks).
+The actual positive within-edit vectors also increase the calibrated high-$p$
+objective to first order in all 40 networks, despite using different node
+rankings. Finally, decomposing the simulated response changes shows that the
+transverse-strain contribution dominates in 77/80 within edits; axial strain
+slopes change by less than 0.2\%. Increasing the latent-motion objective
+therefore tends to produce more transverse expansion, or less contraction,
+under nearly unchanged compression. This connects the latent direction to
+physical response, rather than only to progression through the trajectory.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/within_between_response.pdf}
+\caption{\textbf{Within- and between-trajectory edits steer physical response.}
+\textbf{a,} Physical change in fitted $p$ after signed within-trajectory and
+calibrated between-trajectory edits. Each group contains 40 networks; the
+within signs denote increasing/decreasing the latent-motion objective,
+whereas between signs target lower/higher $p$. The within sign interpretation
+is post-hoc. Each study pools its original ten networks with a distinct
+thirty-network extension (open and filled circles); these are explored
+development cohorts. Horizontal marks show group means.
+\textbf{b,} Within-edit changes decomposed into transverse- and axial-strain
+slope contributions to $\Delta p$ (Methods). Dots show individual contributions
+and horizontal marks their means. All physical responses use
+frames~10--50 and one paired thermal seed per network. Stiffnesses are fixed;
+incident rest lengths follow the node moves.}
+\label{fig:editdirections}
+\end{figure}
+% Evidence: ../../results/within_motion_mechanism_audit_v1/ and
+% ae40_matched_inter_direction{,_expand30}_v1/physical_effects.csv.
+
+\section*{Discussion}
+The strongest common conclusion is functional: a compact deformation code can
+support physical interpretation, mean-response prediction and selection of
+influential node locations. Fixed strain mixtures explain normalized latent
+shapes better than a time-only template, but do not identify exact physical
+axes or transferable amplitudes. Smooth autonomous paths can preserve fitted
+mean response without recovering thermal fluctuations. Physical verification
+shows that selected locations matter under the tested perturbation budget;
+it does not establish globally optimal selection or auxetic optimization.
+
+These conclusions have distinct evidential limits. Initial ordering alone
+does not establish a contribution from dynamics learning. The predictor
+comparison tests complete pipelines, not the isolated causal effect of a
+two-dimensional bottleneck. Frozen prediction extends to previously unused
+structures, although their upstream optimization ancestry is not established.
+The node-edit study uses one AE and paired thermal realization per network,
+with no degree-matched or structural-heuristic control. These targeted controls
+are needed to establish whether learned importance exceeds simple structural
+rankings.
+
+\section*{Methods}
+
+\subsection*{Networks, trajectories and cohorts}
+We analyse two families of two-dimensional spring networks, produced by
+node-position and spring-stiffness optimization, respectively. The original
+working collection contains 200 selected networks per family. Their exported structures
+contain 100--196 nodes and 281--569 springs for the node-optimized family,
+and 100--400 nodes and 283--1,150 springs for the stiffness-optimized family.
+The source manifest records archive members and topology identities. These
+identities distinguish stored networks, but do not establish independence
+of their upstream optimization histories.
+
+Compression simulations retain the source connectivity and stiffnesses and
+rebuild spring rest lengths from the source's first-frame geometry. They use
+two-dimensional periodic harmonic-spring systems. The original archive lacks
+rest lengths and MD timestamps, so these are regenerated trajectories of the
+stored structures, not an exact reconstruction of the upstream simulations.
+For IDs~0--119 per family, exported LAMMPS harmonic bond coefficients range
+from 0.296341 to 5.672489 for node-optimized networks and from 0.000018 to
+1.415687 for stiffness-optimized networks (metal units). These are the stored
+bond coefficients, not a separately inferred continuum elastic modulus.
+The upstream topology-generation and optimization recipes, including parent
+relationships among structures, remain to be documented from the source
+archive's provenance before submission.
+% Source selection: data/mini_data_full200.manifest.json.
+% Simulation provenance: ../MetaForge/results/mini_temperature_200_1500frames/
+% low/{mini_node_optimized_200_500,mini_stiff_optimized_200_1500}/recipe.json.
+
+Low-temperature
+analyses use $10^{-7}$ K trajectories. Frames are separated by 200 MD steps;
+AE training uses the first 500 frames, without temporal subsampling.
+Networks, rather than frames, define the training and evaluation splits
+(Table~\ref{tab:cohorts}). The studies use separate frozen checkpoints, not a
+single matched training-count sweep. The evaluated development and validation
+cohorts have been inspected during the project and are not untouched final tests.
+The fresh thermal test below uses previously unused archive structures and
+was fixed before new simulation and evaluation.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\toprule
+Study & Training IDs & Validation IDs & Analysis IDs \\
+\midrule
+Initial ordering & 0 & 20--39 & 40--119 \\
+Low-T shape / edits & 0--19, 40--59 & 20--39 & 60--79 / 80--119 \\
+Thermal AE expansion & 0--59 & 60--79 & 60--99 \\
+Thermal propagator & 0--59 & 60--99 & 60--99 \\
+Fresh thermal test & 0--59 & 60--99 & 200--229 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Network identities per family.} Low-T shape coefficients
+are calibrated on IDs~60--79 and evaluated on IDs~80--119; node edits use
+the latter node-optimized cohort. The thermal AE's primary terminal checkpoint
+is fixed by its training schedule; the listed AE validation cohort is
+diagnostic. The earlier thermal transfer reuses propagator-validation identities;
+the fresh test uses new local IDs~200--229 for previously unused structures.}
+\label{tab:cohorts}
+\end{table}
+
+Both the thermal AE and the propagators train on the earlier 0.01, 0.1, 1, 2,
+4 and 6 K grid. The thermal evaluation grid is 0.01, 0.05, 0.1, 0.5, 1 and 2 K.
+The earlier transfer retains the same 40 validation structures per family with
+revised temperature assignments. Three realizations retain the same
+structure and temperature but change the initial-velocity and Langevin seeds.
+The original realization is reused and two are generated. LAMMPS uses metal
+units, a 0.01 ps timestep, 20,000 equilibration steps, axial compression at
+$10^{-5}$ ps$^{-1}$ and zero transverse pressure. Langevin and barostat damping
+times are 10 and 1,000 ps, respectively; node mass is $10^6$ in metal units.
+There are no Lennard--Jones or angular interactions in this study. Generation
+stores 1,500 frames for the earlier transfer, but evaluation stops at frame~200
+(40,000 MD steps after frame~0). Only the two random-seed tokens change
+between realization scripts.
+
+For the fresh test, we selected 30 unused topology groups per family from
+preserved source-archive conversions, excluding groups in either current
+200-network collection. Three-iteration Weisfeiler--Lehman graph signatures
+showed no overlap with the current collections or among eligible groups.
+A fixed hash ordering selected structures without response information.
+Each temperature was assigned to five structures per family before simulation.
+Three new realizations per structure use the same physical protocol, saving
+201 frames at 200-MD intervals. All 180 planned runs completed without
+replacement. Cohort, model checkpoints, estimator and primary eight-step
+recipe were frozen before these simulations; no fresh-test outcome was used
+for fitting or selection. Distinct stored topologies do not establish
+independent upstream optimization ancestry.
+
+\subsection*{Autoencoder and training}
+Let $G_0$ contain the reference positions, spring connectivity and stiffnesses.
+The encoder maps current deformation and edge geometry to $z_t\in\mathbb R^2$;
+the decoder reconstructs displacement using $z_t$ and the reference graph:
+\[
+z_t=E_\theta(X_t-X_0,G_t,G_0),\qquad
+\widehat X_t=X_0+D_\theta(z_t,G_0).
+\]
+These expressions denote physical coordinates; the implementation normalizes
+positions and displacements and inverts these transformations before scoring.
+Input and target standardization statistics are fitted on training data.
+Compact edge features contain the two relative-vector components, length and
+stiffness. Two width-96 message-passing blocks with layer normalization precede
+attention pooling into the two-dimensional global code. The decoder expands
+the code into 32 width-96 tokens; reference-node queries attend to these tokens
+before a node-wise displacement MLP. A 16-dimensional reference feature is
+retained per node. Thus two dimensions describe deformation conditional on
+the reference graph, not the entire network in isolation.
+
+The low-T one- and forty-network recipes use one warm-up epoch followed by
+at most 60 uniformly frame-weighted epochs. Adam uses learning rate $10^{-4}$,
+weight decay $10^{-5}$, batches of 32 graph frames and gradient-norm clipping
+at 1. Checkpoints minimize equal-family validation reconstruction MSE, with
+patience 12 epochs, improvement threshold $10^{-8}$ and earliest ties retained.
+Figure~\ref{fig:ordering} uses initialization~456, previously selected to show
+strong ordering in both families; all three initializations are reported in
+the supplement. No $p$, strain, temperature or source label is supplied as a
+learned input or reconstruction target.
+
+The thermal AE instead warm-starts from a 20-network-per-family 2D model
+trained on 0.01--6 K trajectories. It expands to IDs~0--59 per family for ten
+full passes through frames~0--499, using Adam at $3\times10^{-5}$ and the
+unchanged baseline normalizers. The predeclared terminal checkpoint, after
+18,750 additional updates, is used here; it was not selected by response
+accuracy. This checkpoint is frozen for all subsequent propagator fits.
+
+\subsection*{Autonomous latent propagation}
+A rolling three-frame GRU (hidden width 64) summarizes standardized latent
+states. Its output queries the frozen AE's reference-node features through
+four-head attention of width 64. A two-layer width-128 GELU MLP combines this
+context, the history and the current state to predict a latent increment.
+The GRU is reset at each rolling-window call. Training uses all 120 networks
+and frames~0--499 from the earlier 0.01--6 K data, with 58,800 starting windows per
+epoch for the primary eight-step model. The loss is mean autonomous eight-step
+latent-state MSE, scaled by
+training-set latent-increment standard deviations, with gradients through all
+eight steps and no measured-state resets. Adam uses learning rate $10^{-4}$, weight decay $10^{-5}$, batch
+size 64 and gradient clipping at 1; the maximum is 200 epochs.
+
+Checkpoint selection maximizes the equal-family mean validation response
+$R^2$ at frame~200, checked initially and every two epochs. Eligibility requires
+40/40 valid ground-truth and predicted responses in each family. Selection uses
+the original single-realization 0.01--6 K validation data, before the later
+lower-temperature transfer and three-realization evaluation.
+Improvement must exceed $10^{-4}$; ties retain the earlier checkpoint, and
+training stops 20 epochs after the last eligible improvement. A plateau
+scheduler uses patience three checks, reduction factor 0.5 and minimum learning
+rate $10^{-6}$. This is
+response-informed validation selection, although the training loss contains
+no response labels. Initializations 123 and 456 share one frozen AE and select
+epochs 10 and 26, respectively. The one-step comparison selects epoch~2 for
+both initializations; the historical sixteen-step model selects epochs~6 and~22.
+No checkpoint is refitted or reselected on the new trajectories or structures.
+At evaluation, each thermal realization supplies only frames~0--2; subsequent
+states are propagated and decoded without further measured frames.
+
+\subsection*{Physical response and uncertainty}
+Response is measured from physical node positions, not a regression on $z$.
+Frame-0 boundary groups (side fraction 0.1) are fixed for a trajectory and
+shared by its ground truth and predictions. Opposing group mean coordinates
+give spans $\ell_x(t),\ell_y(t)$ and strains
+$e_\alpha(t)=[\ell_\alpha(t)-\ell_\alpha(0)]/\ell_\alpha(0)$.
+Simulation-box lengths $L_\alpha$ are used separately for physical
+interpretation; boundary spans and box lengths are not silently interchanged.
+For thermal scores, average the three complete strain curves first and fit
+\[
+\overline e_\alpha(t)=a_\alpha+b_\alpha t+r_\alpha(t),
+\qquad p=-b_y/b_x.
+\]
+Here $r_\alpha(t)$ is the fit residual. Fits use frames~0--$H$ for
+$H=100,150,200$, require at least eight finite
+frames and $|b_x H|\geq0.001$. An incomplete realization triplet is invalid;
+individual $p$ estimates are not averaged. The same estimator is applied to
+ground truth, AE reconstruction and rollout.
+
+The initial-ordering result preserves its historical frame-499 estimator:
+the smaller-magnitude reciprocal among $-\Delta\ell_y/\Delta\ell_x$ and
+$-\Delta\ell_x/\Delta\ell_y$, with $10^{-9}$ added to each denominator.
+This folded endpoint statistic is not the directional strain-fit response
+used for thermal prediction. Engineering retains its declared strain-time
+fit over frames~10--50, requiring complete finite 51-frame physical paths,
+nondegenerate initial spans and $|b_x|>10^{-12}$; its approximately
+0.0008 axial strain span would not pass the longer-window thermal threshold.
+
+For each family, $R^2=1-\sum_n(\hat p_n-p_n)^2/\sum_n(p_n-\bar p)^2$
+is computed across valid networks with valid/total counts retained. Reported
+model-seed uncertainties are sample SD across the two propagators, not across
+the three thermal realizations. Initial-latent associations use Pearson
+correlation, exclude training networks and do not constitute decoded predictions.
+
+\subsection*{Physical interpretation of latent paths}
+For each family and coordinate, calibration IDs~60--79 select a fixed
+mixture $q(t)=\cos\theta\,\varepsilon_x(t)+\sin\theta\,\varepsilon_y(t)$
+from 721 uniformly spaced angles in $[-\pi/2,\pi/2]$. Curves are divided by
+their own frame-20 endpoint. Endpoints must exceed both $10^{-10}$ and 5\%
+of the curve's maximum absolute value. Selection first maximizes valid
+calibration coverage and then minimizes mean shape MSE. The fixed mixture
+is evaluated on IDs~80--119 without refitting. One stiffness-$z_1$ calibration
+path is unstable (19/20 valid); all evaluation pairs are 40/40 valid.
+For a normalized curve $u$, its bend is $B[u](t)=u(t)-t/20$.
+The reported bend discrepancy is
+$\|B[u_{\rm physical}]-B[u_{\rm latent}]\|_2/\|B[u_{\rm latent}]\|_2$.
+Endpoint normalization tests shape, not a transferable amplitude mapping.
+
+\subsection*{Selecting and perturbing influential nodes}
+The frozen low-T AE40 scores node-optimized networks at observed frames
+1, 5, 10, 20 and 50, denoted by $\mathcal T$.
+At each frame, the unit tangent of the unedited
+latent path is $v_t=(z_t-z_{t-1})/\|z_t-z_{t-1}\|$. Holding this tangent fixed,
+we differentiate its projection of latent displacement with respect to a
+physical reference-node move $u_i$, writing this derivative as $\nabla_i$:
+\[
+g_i(t)=\left.\nabla_i\big[(z_t(u)-z_0(u))^{\top}v_t\big]
+\right|_{u=0},\qquad s_i=\frac1{|\mathcal T|}\sum_{t\in\mathcal T}\|g_i(t)\|_2.
+\]
+The same hypothetical node move is applied to reference and observed
+configurations while recomputing incident edge geometry and keeping stiffness
+fixed. This is sensitivity conditional on observed motion, not an autonomous
+prediction of the perturbed trajectory.
+
+We select the top 5\% of movable nodes (rounded up); boundary nodes remain
+fixed. Both signs of the mean signed gradient are tested, normalized so the
+largest node displacement is 5\% of the mean original spring rest length.
+Incident rest lengths are updated; original spring stiffnesses are preserved.
+Ten uniform random-node controls per sign receive the identical ordered move
+vectors. Controls exclude the union of nodes selected by the study's within-
+and between-path objectives, and do not match node degree. One geometry-only
+shrink factor per network is shared across edits and controls; factors below
+0.2 are ineligible. Crossing, separation and spring-length checks precede
+design freezing. No LAMMPS response selects an edit, shrink factor or restart.
+
+The original ten networks are IDs~81--90; the thirty-network extension is
+ID~80 and IDs~91--119. Frozen designs are verified with the original compression
+protocol and paired thermal seed. All 80 guided within-path edits and 800
+controls are reported. The primary extension statistic averages the two
+signed excess absolute response changes within each network before a 20,000-draw
+network bootstrap (random seed 20261028). Paired signs and random controls
+are not treated as independent networks. Between-network response calibration
+is a separate experiment; dose extensions are supplementary.
+
+\subsection*{Between-trajectory direction and response decomposition}
+For between-trajectory edits, calibration IDs~60--79 define the five lowest-
+and five highest-$p$ networks using boundary strain-time fits over frames~10--50.
+At each target frame in $\mathcal T$, calibration latent paths are interpolated
+to the original network's box compression. The unit vector from the low-$p$
+mean to the high-$p$ mean defines $d_t$. We differentiate
+$|\mathcal T|^{-1}\sum_{t\in\mathcal T}z_t(u)^{\top}d_t$ with respect to
+reference-node moves while holding the observed displacement field fixed.
+Positive and negative edits target higher and lower $p$, respectively, using
+the same node fraction, displacement budget and fixed-stiffness rules as above.
+The initial ten networks are IDs~80--89; the extension is IDs~90--119.
+All designs were frozen before physical verification.
+
+The within-versus-between gradient comparison uses their saved derivatives on
+the same 40 original networks. The between-objective gradient dotted with each
+exported positive within-edit vector is a local model prediction, not a
+derivative of LAMMPS dynamics. Physical contributions are assessed separately.
+Writing original fitted slopes as $b_x,b_y$ and edited slopes as
+$b'_x,b'_y$, their response difference decomposes exactly as
+\[
+\Delta p=-\frac{b'_y-b_y}{b'_x}
++\frac{b_y(b'_x-b_x)}{b_x b'_x}.
+\]
+The first term is the transverse contribution; the second is the axial
+contribution. The transverse term has greater absolute magnitude in 77/80 guided edits.
+All 40 original, 80 guided and 800 random within-study conditions are valid;
+recomputed response estimates agree with saved values within $1.3\times10^{-13}$.
+
+\section*{Data availability}
+The working repository retains the raw-data manifests, physical trajectories,
+frozen checkpoints and per-network source data supporting the figures.
+Public archive identifiers and access conditions remain to be finalized
+before submission.
+
+\section*{Code availability}
+Frozen training and evaluation sources, recipes, hashes and run records are
+retained with the study artifacts. A versioned public code archive and its
+identifier remain to be finalized before submission.
+
+\begin{thebibliography}{9}
+\bibitem{pfaff2021}
+Pfaff, T., Fortunato, M., Sanchez-Gonzalez, A. \& Battaglia, P.~W.
+Learning mesh-based simulation with graph networks.
+\textit{International Conference on Learning Representations} (2021).
+\href{https://arxiv.org/abs/2010.03409}{arXiv:2010.03409}.
+
+\bibitem{wehmeyer2018}
+Wehmeyer, C. \& No\'{e}, F.
+Time-lagged autoencoders: Deep learning of slow collective variables for
+molecular kinetics. \textit{J. Chem. Phys.} \textbf{148}, 241703 (2018).
+\href{https://doi.org/10.1063/1.5011399}{doi:10.1063/1.5011399}.
+
+\bibitem{zheng2023}
+Zheng, L., Karapiperis, K., Kumar, S. \& Kochmann, D.~M.
+Unifying the design space and optimizing linear and nonlinear truss
+metamaterials by generative modeling. \textit{Nat. Commun.} \textbf{14}, 7563
+(2023). \href{https://doi.org/10.1038/s41467-023-42068-x}{doi:10.1038/s41467-023-42068-x}.
+
+\bibitem{mendels2023}
+Mendels, D., Byl\'{e}hn, F., Sirk, T.~W. \& de Pablo, J.~J.
+Systematic modification of functionality in disordered elastic networks
+through free energy surface tailoring. \textit{Sci. Adv.} \textbf{9}, eadf7541
+(2023). \href{https://doi.org/10.1126/sciadv.adf7541}{doi:10.1126/sciadv.adf7541}.
+
+\bibitem{salman2025}
+Salman, S.~N., Shteingolts, S.~A., Levie, R. \& Mendels, D.
+Evaluating the use of a machine learning simulator for structure--property
+prediction: A case study on disordered elastic networks.
+\textit{J. Chem. Phys.} \textbf{163}, 124115 (2025).
+\href{https://doi.org/10.1063/5.0282871}{doi:10.1063/5.0282871}.
+
+\bibitem{shteingolts2026initialization}
+Shteingolts, S.~A., Salman, S.~N. \& Mendels, D.
+Enabling structure-only initialization and out-of-distribution generalization
+in GNN-based molecular dynamics simulators.
+\href{https://arxiv.org/abs/2605.09495}{arXiv:2605.09495} (2026).
+
+\bibitem{shteingolts2026design}
+Shteingolts, S.~A., Salman, S.~N., Levie, R. \& Mendels, D.
+Out-of-distribution inverse design of elastic networks with differentiable
+graph neural network molecular dynamics.
+\href{https://arxiv.org/abs/2609.06655}{arXiv:2609.06655} (2026).
+
+\bibitem{reid2018}
+Reid, D.~R. \textit{et al.}
+Auxetic metamaterials from disordered networks. \textit{Proc. Natl Acad.
+Sci. USA} \textbf{115}, E1384--E1390 (2018).
+\href{https://doi.org/10.1073/pnas.1717442115}{doi:10.1073/pnas.1717442115}.
+
+\bibitem{reid2019}
+Reid, D.~R., Pashine, N., Bowen, A.~S., Nagel, S.~R. \& de Pablo, J.~J.
+Ideal isotropic auxetic networks from random networks. \textit{Soft Matter}
+\textbf{15}, 8084--8091 (2019).
+\href{https://doi.org/10.1039/C9SM01241A}{doi:10.1039/C9SM01241A}.
+\end{thebibliography}
+
+\FloatBarrier
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\section*{Supplementary validation transfer}
+The earlier lower-temperature transfer reused validation identities~60--99
+per family. These structures had participated in checkpoint selection on
+the original 0.01--6 K data, whereas their 0.01--2 K temperature assignments
+and three-realization evaluation were new. This is supporting validation
+evidence, separate from the fresh structural test in Fig.~\ref{fig:thermal}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Predictor & Training horizon & Node $R^2$ & Stiffness $R^2$ \\
+\midrule
+AE reconstruction & --- & $0.967$ & $0.909$ \\
+Direct GNN & 1 & $0.328\pm0.002$ & $-2.895\pm3.927$ \\
+Latent propagator & 1 & $0.719\pm0.173$ & $-0.416\pm0.524$ \\
+Latent propagator & 8 & $0.850\pm0.017$ & $0.799\pm0.011$ \\
+Latent propagator & 16 & $0.837\pm0.021$ & $0.728\pm0.101$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Three-realization transfer on existing validation structures.}
+Frame-200 fitted-response $R^2$, mean $\pm$ sample SD across two predictor
+initializations; all entries have 40/40 valid networks per family and seed.
+Models and estimator are unchanged from the fresh test; the cohort differs.
+These are not the original single-realization validation scores used for
+checkpoint selection in Table~\ref{tab:predictorcontrols}.}
+\label{tab:transferpredictors}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/thermal_response.pdf}
+\caption{\textbf{Historical sixteen-step predictions on validation structures.}
+Frame-200 parity of fitted response for the earlier 40-network-per-family
+cohort. Reconstruction and each of two sixteen-step-trained propagators
+are shown, with three thermal strain curves averaged before fitting $p$.
+All scores have 40/40 valid networks. This preserves the historical result;
+it is not the eight-step fresh-network evaluation in Fig.~\ref{fig:thermal}.}
+\label{fig:thermalvalidation}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/thermal_response_horizons.pdf}
+\caption{\textbf{Historical sixteen-step validation accuracy across forecast horizons.}
+\textbf{a,} Node-optimized and \textbf{b,} stiffness-optimized networks.
+Ground-truth and predicted strain curves are each averaged across three
+thermal realizations before fitting $p$, as in Fig.~\ref{fig:thermalvalidation}.
+The two propagator seeds share one AE and are shown separately. At frame~100,
+stiffness reconstruction has 38/40 valid networks and each rollout has 39/40;
+all other points have 40/40. Shorter-window response is weaker, especially
+for autonomous rollout.}
+\label{fig:thermalhorizons}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/thermal_latent_paths.pdf}
+\caption{\textbf{Historical latent traces illustrate smooth propagation.}
+Measured frames encoded by the AE (blue) and the sixteen-step-trained
+propagator (orange) are shown in raw latent coordinates, without alignment
+or smoothing. Arrows indicate time; circles mark frame~2, the last observed
+input, and squares mark frame~200. These are single-realization validation
+traces for display seed~123, not three-run averages or fresh-test examples.
+Each example is the lower-median absolute response-error case among six
+previously cached examples per family, not a cohort-wide median or best case.
+Physical accuracy for these historical models is shown separately in
+Fig.~\ref{fig:thermalvalidation}.}
+\label{fig:thermalpaths}
+\end{figure}
+
+\section*{Supplementary initial-ordering checks}
+For the original recipe in Fig.~\ref{fig:ordering}, raw initial-$z_0$
+absolute Pearson correlations were 0.888, 0.961 and 0.165 for node networks,
+and 0.860, 0.913 and 0.907 for stiffness networks (seeds~123, 456, 786;
+80/80 valid networks per family and seed). Thus the selected display is
+not evidence of initialization-independent ordering.
+
+\subsection*{Separate matched exposure control}
+A later control trained on frame~0, frames~0--1, or frames~0--499 with
+different preprocessing. An affine response readout
+$\hat p=a z_0(0)+b z_1(0)+c$ was fitted on 20 calibration networks and
+evaluated on 40 other networks per family. For seed~456, full-trajectory
+readout $R^2$ was 0.959/0.709 for node/stiffness, whereas raw initial-$z_0$
+$|r|$ was only 0.303/0.391 (Fig.~\ref{fig:exposure}). A two-coordinate
+readout is not equivalent to ordering along one raw coordinate. Physical
+reconstruction $R^2$ at frame~499 was near zero for this later control recipe;
+this result is not assigned to the original model in Fig.~\ref{fig:ordering}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/exposure_control.pdf}
+\caption{\textbf{A separate trajectory-exposure control.}
+\textbf{a,} Response-calibrated two-coordinate readout across training
+exposures. \textbf{b,} Raw initial $z_0$ versus final endpoint $p$ for the
+full-trajectory model. Both panels show the same evaluation cohort
+(40/40 valid networks per family) and initialization, distinct from the
+historical model and 80-network cohort in Fig.~\ref{fig:ordering}.}
+\label{fig:exposure}
+\end{figure}
+
+Across three runs, full-trajectory readout $R^2$ was $0.676\pm0.437$ for node
+and $0.696\pm0.011$ for stiffness (mean $\pm$ sample SD; 40/40 each).
+Static and two-frame training collapsed the initial coordinates in 3/3 and
+2/3 runs, respectively.
+A completed estimator check repeats this calibration/evaluation split using
+directional strain-time fits over frames~0--499. Full-trajectory readout
+$R^2$ remains $0.676\pm0.433$ for node and $0.695\pm0.013$ for stiffness
+(40/40 each per seed). Thus the control's main conclusion is not removed
+by replacing its folded endpoint response with the directional fit.
+
+Before AE training, random encoders supported calibrated initial-latent
+readout $R^2$ of $0.856\pm0.072$ for node and $0.098\pm0.757$ for stiffness
+networks, over the same three seeds and 40/40 evaluation networks per family.
+Thus initial ordering alone does not establish that trajectory learning
+created the response information. The static zero-target arm is a null
+control for this displacement objective, not a general static-learning
+baseline.
+
+\section*{Supplementary predictor and training-horizon comparison}
+The completed comparison in Table~\ref{tab:predictorcontrols} uses the original
+0.01--6 K single-realization validation trajectories, not the lower-temperature
+three-realization data in Fig.~\ref{fig:thermal}. All predictors train on
+IDs~0--59 per family, use frames~0--499, observe frames~0--2 at evaluation,
+and are selected by the same frame-200 validation response rule. The latent
+arms share the frozen thermal AE and history-attention architecture.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Predictor & Training horizon & Node $R^2$ & Stiffness $R^2$ \\
+\midrule
+Direct GNN & 1 & $0.190\pm0.124$ & $-1.645\pm1.851$ \\
+Latent propagator & 1 & $0.645\pm0.095$ & $-0.157\pm0.266$ \\
+Latent propagator & 8 & $0.687\pm0.025$ & $0.382\pm0.014$ \\
+Latent propagator & 16 & $0.692\pm0.002$ & $0.376\pm0.011$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Response-selected validation accuracy on the original thermal data.}
+Mean $\pm$ sample SD over two predictor initializations; all estimates have
+40/40 valid networks per family and seed. Forecast horizon is frame~200 for
+every row. One-step GNN versus one-step latent propagation is the
+training-horizon-matched pipeline comparison. Eight-step training recovers
+the stiffness performance of the historical sixteen-step model within this
+two-seed comparison. These are selected validation scores, not independent
+test scores or the three-realization scores of Fig.~\ref{fig:thermal}.}
+\label{tab:predictorcontrols}
+\end{table}
+
+The direct GNN has four width-64 message-passing blocks with layer
+normalization and training-only feature standardization. Node inputs contain
+reference positions, current displacement and two successive displacement
+increments; spring inputs contain reference/current geometry and stiffness.
+It predicts standardized node acceleration, integrated as
+$\widehat X_{t+1}=2\widehat X_t-\widehat X_{t-1}+\widehat a_t$.
+Its loss is one-step standardized acceleration MSE; the latent arms minimize
+latent-state errors scaled by training increment variances. All use Adam at
+$10^{-4}$, weight decay $10^{-5}$, effective batch size~64, gradient clipping
+at~1 and the previously stated validation-selection and stopping rules.
+The one- and eight-step arms use 59,640 and 58,800 windows per epoch,
+respectively; the sixteen-step arm uses 57,840. Optimizer-update counts are
+not matched. Eight- and sixteen-step losses backpropagate through the entire
+predicted window without measured-state resets.
+
+The GNN receives no future box or forcing; periodic edge vectors use the
+frame-0 box, an approximation during compression. Thus its result concerns
+this specified implementation, not all direct graph simulators. The pipelines
+also differ in architecture, training loss and AE pretraining: their comparison
+does not isolate dimensional compression as the cause of the difference.
+The frozen predictors were subsequently evaluated on both three-realization
+cohorts (Tables~\ref{tab:transferpredictors} and~\ref{tab:freshpredictors}).
+Two kinematic controls use the same first three observed frames. Persistence
+has no fitted compression and therefore yields no valid $p$ estimates
+(0/40 existing and 0/30 fresh per family). Constant-velocity extrapolation
+gives node/stiffness $R^2=-50.919/-42.342$ on existing structures
+(36/40 and 34/40 valid), and $-53.760/-223.625$ on fresh structures
+(27/30 and 30/30 valid). Invalid responses are retained in denominators.
+
+\section*{Supplementary node-importance comparison}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/node_importance_within_motion.pdf}
+\caption{\textbf{Selected node locations produce larger physical response changes.}
+Left: each point is one node-optimized network, averaging the two signed
+perturbations. Guided $|\Delta p|$ is compared with the mean of the two
+same-sign random-control medians; the dashed line denotes equal effects.
+The earlier ten networks and thirty-network extension are distinguished.
+Controls transplant the same displacement vectors onto uniformly selected
+non-top nodes. All 80 guided edits and 800 controls were valid; inference
+resamples networks, not signs or controls independently. Right: original
+graphs and selected nodes for two display examples at the lower and upper
+quartiles of extension-cohort effect gain. Arrows show the positive edit,
+enlarged $12\times$ for visibility. Incident rest lengths change; stiffnesses
+remain fixed. All physical outcomes come from subsequent LAMMPS verification.}
+\label{fig:importancecontrol}
+\end{figure}
+
+\section*{Supplementary perturbation-size check}
+A separate direction calibrated from high- and low-$p$ networks gave the
+intended physical sign in 56/60 edits, with both signs correct in 28/30
+networks. Directed change exceeded the same-polarity random-control median
+in 54/60 comparisons. Median absolute $\Delta p$ was 0.00141 for guided edits
+versus 0.00057 for random edits. This response-calibrated experiment is
+distinct from the within-motion importance test in Fig.~\ref{fig:importancecontrol}.
+
+Along the separately calibrated lower-$p$ direction, $p$ decreased in 37/40
+networks at the original edit size. Doubling the edit lowered $p$ in 34/38
+valid designs out of 40 planned, and lowered it further in 34/38 paired
+comparisons. At tenfold size only 10/40 designs remained geometrically
+eligible. These development-set results describe a perturbation-size and
+feasibility tradeoff, not an optimization benchmark. One AE and one thermal
+seed were used.
+% Evidence: ../../results/ae40_matched_inter_dose_v1/dose_summary.csv.
+
+\begin{minipage}{\linewidth}
+\section*{Supplementary shape check}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrr}
+\toprule
+Family & Coordinate & Physical mixture & Time template & Mixture better \\
+\midrule
+Node & $\Delta z_0$ & 0.121 [0.085, 0.330] & 0.594 [0.270, 5.601] & 34/40 \\
+Node & $\Delta z_1$ & 0.200 [0.149, 0.314] & 0.291 [0.210, 1.750] & 38/40 \\
+Stiffness & $\Delta z_0$ & 0.265 [0.167, 0.857] & 0.665 [0.580, 2.024] & 35/40 \\
+Stiffness & $\Delta z_1$ & 0.153 [0.063, 0.651] & 0.609 [0.511, 0.832] & 36/40 \\
+\bottomrule
+\end{tabular}
+\captionsetup{hypcap=false}
+\captionof{table}{\textbf{Network-specific deformation explains more than shared timing.}
+Relative bend error: median [25th, 75th percentile], lower is better. The
+time template is the mean endpoint-normalized latent curve on calibration
+IDs~60--79. Both methods are fixed before evaluation on IDs~80--119;
+all pairs are valid (40/40 per row). The last column counts networks with
+strictly lower error for the physical mixture. Error is normalized by each
+network's latent-bend norm and can be large when that bend is small. These
+are shape comparisons, not amplitude predictions or causal identification.}
+\label{tab:shapecontrol}
+\end{minipage}
+% Source: narrative03_200md/ae40_strain_shapes/per_network.csv;
+% methods calibration_best and latent_time_shape_template; evaluation cohort.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.86\linewidth]{figures/physical_bends.pdf}
+\caption{\textbf{The nonlinear residual, without the straight endpoint trend.}
+For every normalized curve $q(t)$ in Fig.~\ref{fig:shapes}, plot
+$q(t)-t/20$. The same networks, coefficients, colours and line styles are
+retained. Both endpoints are zero by construction; agreement between them
+tests curvature and timing. The visible discrepancies limit an exact physical
+interpretation of either latent coordinate.}
+\label{fig:bends}
+\end{figure}
+
+\end{document}

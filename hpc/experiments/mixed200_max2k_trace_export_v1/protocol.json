@@ -1,0 +1,22 @@
+{
+  "study": "mixed200_max2k_trace_export_v1",
+  "purpose": "Raw z0-z1 validation illustration for the already frozen max-2K transfer evaluation",
+  "source_evaluation": "mixed200_max2k_frozen_validation_v1",
+  "selection": "For each source and each temperature in [0.01, 0.05, 0.1, 0.5, 1.0, 2.0] K, select the lowest validation trajectory ID in 60..99 from manifest identity/temperature metadata only. Fix seed 123 before looking at response or trace quality.",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "temperatures_K": [0.01, 0.05, 0.1, 0.5, 1.0, 2.0],
+  "validation_ids": [60, 99],
+  "frames": [0, 200],
+  "observed_frames": [0, 1, 2],
+  "model_seed": 123,
+  "source_artifact_sha256": {
+    "frozen_transfer_code_manifest": "16e89728dbe3f80754ce2e5ad65774c79436cf52a6baa0b62eabfb614c050f83",
+    "aggregation_recovery_receipt": "fb6fb94e6b80f5f9e4f788e4a45fbc758cb8a42584cadf4f31d678308c1f9de0",
+    "ae_reconstruction_per_network": "1b779889d434b9b35d420f6b854cde1bafd864fafc1534cddd193ead471cdeb8",
+    "attention_s123_per_network": "75cd46bfbfbf28c6aa8d49d7d64a79d7cdbcc8e51d6fc06d0acf9521bc5b76a9"
+  },
+  "parity_absolute_tolerance": 1e-5,
+  "resources": {"queue": "mendels_q", "place": "free:shared", "cpus": 4, "memory_gb": 8, "walltime": "02:00:00"},
+  "outputs": ["selection.csv", "latent_paths.csv", "receipt.json"],
+  "status": "prepared_only_pending_primary_review"
+}

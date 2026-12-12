@@ -1,0 +1,16 @@
+{
+  "study": "ae40_matched_inter_rerank10_v1",
+  "cohort": {"source":"node_low","split":"heldout_development","ids_first":80,"ids_last":119},
+  "model_sha256":"e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "manifest_sha256":"347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "parent_iterative_global_freeze_sha256":"c63809a87557d13b2148f174fde663254594030631fc45f127775a91043f2053",
+  "parent_iterative_frozen_designs_sha256":"1effda466b45fe5d035b8d8327965d13efb50f54b4685816af0aa15cc38c4363",
+  "objective":"Minimize mean frozen direction dot observed-motion-conditioned AE latent with original displacement fixed; physical K fixed and rest lengths updated",
+  "direction":"Original matched-compression high-minus-low calibration at frames 1,5,10,20,50, frozen per original",
+  "support":"Initial original top ceil(5% movable) support; rerank at start of steps 11,21,31 by mean per-frame gradient norm, tie node ID; preserve all cumulative edits to nodes leaving support",
+  "steps":{"total":40,"rerank_at":[11,21,31],"increment_max_node_fraction_mean_rest":0.01,"max_halvings":8,"acceptance":"Original-to-candidate and preceding-to-candidate geometry feasible and Q nonincrease; stall within block and resume at next rerank","endpoints":[20,40]},
+  "controls":"At endpoints transplant union of all final cumulative nonzero edit vectors slotwise unchanged to ten independent uniformly sampled movable node groups excluding union and fixed; RNG seed 20261103+ID+1000*step; no amplitude or geometry repair",
+  "physics":"Freeze all 880 conditions before LAMMPS; physical fixed-side OLS10..50 on 51 frames, trajectory geometry audited; report all failures, no physical feedback. Reuse fixed-support baselines and prior step-10 evidence.",
+  "comparison":"Paired rerank versus fixed-support same step-20/40 budget physical p, each versus original and ten controls; report union size confound, achieved displacement and path budgets, valid/total",
+  "resources":{"queue":"mendels_q","place":"free:shared","stage":{"ncpus":4,"mem_gb":16},"physical":{"ncpus":6,"mem_gb":8}}
+}

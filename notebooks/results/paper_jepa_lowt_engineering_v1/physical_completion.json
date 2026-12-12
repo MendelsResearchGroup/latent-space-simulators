@@ -1,0 +1,73 @@
+{
+  "elapsed_seconds": 1192.5668748486787,
+  "environment": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "frozen_designs_sha256": "6df57a739b680188758bacd8f87ceef595f4f73d7a2790f803764516ae494f01",
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "results_sha256": "5ed268f36d3c281809f7b422602c2610d2fe06e307b0b720a47764ced026cdc5",
+  "source": "node_low",
+  "status": "completed",
+  "summary": [
+    {
+      "available_control_sets_descriptive": 40,
+      "complete_control_sets": 40,
+      "guided_beats_available_control_abs_median_descriptive": 35,
+      "guided_beats_available_control_signed_median_descriptive": 36,
+      "guided_beats_control_abs_median": 35,
+      "guided_beats_control_signed_median": 36,
+      "guided_total": 40,
+      "guided_valid": 40,
+      "intended_direction_hits": 36,
+      "objective": "within",
+      "polarity": -1,
+      "random_controls_total": 400,
+      "random_controls_valid": 400
+    },
+    {
+      "available_control_sets_descriptive": 40,
+      "complete_control_sets": 40,
+      "guided_beats_available_control_abs_median_descriptive": 33,
+      "guided_beats_available_control_signed_median_descriptive": 36,
+      "guided_beats_control_abs_median": 33,
+      "guided_beats_control_signed_median": 36,
+      "guided_total": 40,
+      "guided_valid": 40,
+      "intended_direction_hits": 38,
+      "objective": "within",
+      "polarity": 1,
+      "random_controls_total": 400,
+      "random_controls_valid": 400
+    },
+    {
+      "available_control_sets_descriptive": 40,
+      "complete_control_sets": 40,
+      "guided_beats_available_control_abs_median_descriptive": 38,
+      "guided_beats_available_control_signed_median_descriptive": 39,
+      "guided_beats_control_abs_median": 38,
+      "guided_beats_control_signed_median": 39,
+      "guided_total": 40,
+      "guided_valid": 40,
+      "intended_direction_hits": 39,
+      "objective": "between",
+      "polarity": -1,
+      "random_controls_total": 400,
+      "random_controls_valid": 400
+    },
+    {
+      "available_control_sets_descriptive": 40,
+      "complete_control_sets": 40,
+      "guided_beats_available_control_abs_median_descriptive": 39,
+      "guided_beats_available_control_signed_median_descriptive": 39,
+      "guided_beats_control_abs_median": 39,
+      "guided_beats_control_signed_median": 39,
+      "guided_total": 40,
+      "guided_valid": 40,
+      "intended_direction_hits": 39,
+      "objective": "between",
+      "polarity": 1,
+      "random_controls_total": 400,
+      "random_controls_valid": 400
+    }
+  ],
+  "total": 1800,
+  "valid": 1800
+}

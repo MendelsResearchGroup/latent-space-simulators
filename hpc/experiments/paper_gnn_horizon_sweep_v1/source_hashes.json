@@ -1,0 +1,15 @@
+{
+  "hpc/experiments/paper_gnn_5090_repeats_v1/loss.py": "9cba0b491b0ec67db6621e94781686dd8d4c022be3f465512c0c74c93c6b39d7",
+  "hpc/experiments/paper_gnn_5090_repeats_v1/microbatch_audit.py": "d25c4cd8c1480eccf3d1f8d84d557c547f30daf89d5bcdacacf887b01100e930",
+  "hpc/experiments/paper_gnn_5090_repeats_v1/protocol.json": "e64d717051ebca7cd78c991cc9c0d4f8ce0175ea2053e01683edfe7b79aef2e9",
+  "hpc/experiments/paper_gnn_5090_repeats_v1/run.py": "489a5804945f2839d65d3727470863352988edae2831eb2726b6d7bd44e63351",
+  "hpc/experiments/paper_gnn_horizon_sweep_v1/evaluate_transfer.py": "1cddddaca4356d664d9c6a7d10baec117e6177225049f8bbaad79db48a8d839d",
+  "hpc/experiments/paper_gnn_horizon_sweep_v1/grid_manifest.json": "993a3527470ec9b7f8ac1ca9c6342bc4846bce2cfabf5d5fb4354e18ef7ad10d",
+  "hpc/experiments/paper_gnn_horizon_sweep_v1/microbatch_audit.py": "a01d82d4689ea914ccb2886311c077b746ca4e065df3d387c432f54c72e0f1b7",
+  "hpc/experiments/paper_gnn_horizon_sweep_v1/protocol.json": "336e011e0eacd6a96c0fc903915237db02cd97f95c0975ee7733095f450f5636",
+  "hpc/experiments/paper_gnn_horizon_sweep_v1/run.py": "14a42992d0f46518501ca1b0ac124678816e0f83d53d04360886db70f3e0112b",
+  "hpc/experiments/paper_gnn_horizon_sweep_v1/worker.sh": "d6e4aea599208f65619a1b0a692c14f4cd5bd33ae400476ee0d86de94edfb0e4",
+  "src/lss/dynamics/gnn_tuning.py": "cefb98a15f91afd3db255210adfa302403faef25334c6c3735251d64c2ef3ee0",
+  "src/lss/dynamics/latent_influence_gnn.py": "a99332ca3507e4f317c4dd8abd53183c1ecfbe9b6a606845cd5ad0ab915cb492",
+  "src/lss/dynamics/paper_matched_gnn.py": "54e8e71bfcc85a9cd57a636a43172701fed6b7668b7c48a0f1e68176efb8ea6e"
+}

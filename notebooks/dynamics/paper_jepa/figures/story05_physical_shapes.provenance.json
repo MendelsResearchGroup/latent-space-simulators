@@ -1,0 +1,78 @@
+{
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "python": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "model": "spatial_jepa",
+  "seed": 123,
+  "selected_epoch": 2,
+  "layout": "Original paper four strain-mixture panels; same dimensions, colors, examples, axes and line conventions. JEPA curves and frozen coefficients substituted.",
+  "calibration_ids": [
+    60,
+    79
+  ],
+  "evaluation_ids": [
+    80,
+    119
+  ],
+  "valid_pairs_per_source_coordinate": [
+    40,
+    40
+  ],
+  "display_ids": {
+    "node_low": [
+      80,
+      97,
+      103
+    ],
+    "stiffness_low": [
+      86,
+      90,
+      98
+    ]
+  },
+  "frames": [
+    0,
+    20
+  ],
+  "md_steps_per_frame": 200,
+  "normalization": "Each curve divided by its own endpoint; coefficient labels scaled to unit epsilon_y (normalized shape unchanged).",
+  "sources": [
+    {
+      "path": "notebooks/results/paper_jepa_lowt_v1/two_evaluation/plot_curves.csv",
+      "sha256": "9be3de692cd6683f445a3075e448a90f19987493422b5f1064328cc644dc9054"
+    },
+    {
+      "path": "notebooks/results/paper_jepa_lowt_v1/two_evaluation/coefficients_frozen.json",
+      "sha256": "782c147fde47ba2fcc63c355ab734350c533b57b42201b65faefb6cbb5d0fce7"
+    },
+    {
+      "path": "notebooks/results/paper_jepa_lowt_v1/two_evaluation/completed.json",
+      "sha256": "12a119a566df2bd149d624c84ae6c9c2570f163939b44dc743bc4b0e56b2e20d"
+    },
+    {
+      "path": "hpc/experiments/paper_jepa_lowt_v1/protocol.json",
+      "sha256": "7e7a0eb7390323f807ed6d0b0d60a8b79440d5eb10927b4fafc6accb1fa9fff3"
+    },
+    {
+      "path": "tools/analysis/paper_manuscript_figures.py",
+      "sha256": "a2912e1789c84ad5792a46431efdc997f16948c15a3b5c0409974d103b70f451"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story05_physical_shapes.pdf",
+      "sha256": "b6207746d33abef9f2740a2e9f3d9cf96dd0a1773ac1b70b403dd1a02a7737cd"
+    },
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story05_physical_shapes.png",
+      "sha256": "b6ad7a02b4f70b4662e69bdf592c9c8a098349d1d78a55a32e1c1335823cfedf"
+    },
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story05_physical_bends.pdf",
+      "sha256": "97bdac449775bc7971dd87c13173db3107479fbe29cf44eea22dd850629f0294"
+    },
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story05_physical_bends.png",
+      "sha256": "62778473fc90634b8e8215ddbf5f70f78ed099aac00db169b04453ccaddedfef"
+    }
+  ]
+}

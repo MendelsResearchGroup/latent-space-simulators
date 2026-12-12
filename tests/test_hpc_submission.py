@@ -41,6 +41,13 @@ def test_remote_submission_is_quoted_as_one_ssh_command():
     assert run.call_args.kwargs["timeout"] == 9
 
 
+@pytest.mark.parametrize("job_id", ["4791689[].zeus-master", "4791689[3].zeus-master"])
+def test_array_job_ids_are_retained_for_dependency_tracking(job_id: str):
+    with patch.object(submission.subprocess, "run", return_value=completed(job_id + "\n")) as run:
+        assert submission.submit_qsub(["-J", "0-11", "run.pbs"], host="local") == job_id
+    run.assert_called_once()
+
+
 @pytest.mark.parametrize("stdout", ["", "qsub: denied\n", "12 not-a-job\n"])
 def test_bad_scheduler_output_is_rejected(stdout: str):
     with patch.object(submission.subprocess, "run", return_value=completed(stdout)):

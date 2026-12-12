@@ -1,0 +1,9 @@
+{
+  "conditions_total": 3560,
+  "feasible_new": 2352,
+  "frozen_conditions_sha256": "0c69bd7b5d069799a44bda8250aef8bcadab65c1b3f5c587539d12864980fbe6",
+  "geometry_failed": 728,
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "reused": 480,
+  "status": "globally_frozen_before_new_lammps"
+}

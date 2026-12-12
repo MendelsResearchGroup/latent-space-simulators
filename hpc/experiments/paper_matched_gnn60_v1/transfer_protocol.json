@@ -1,0 +1,16 @@
+{
+  "study": "paper_matched_gnn60_transfer_comparison_v1",
+  "status": "specified; not yet submitted",
+  "question": "On the same max2K thermal3 validation networks, how do frozen H1 latent, H8 latent, historical H16 latent, and H1 direct GNN autonomous physical responses compare?",
+  "training_protocol_sha256": "49e0040f1d14214b7a855b519853f82a6c8df4bd36fd2800bbe0d24ea1bcd6e1",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "network_ids_inclusive": [60, 99],
+  "thermal_seed_bases": [904297, 104729, 224737],
+  "horizons": [100, 150, 200],
+  "estimator": "Frozen physical frame0 q=.1 boundary groups; average all three complete strain curves before separate-intercept time OLS; p=-slope_y/slope_x; >=8 finite pairs and absolute fitted axial span>=.001. Physical-coordinate inversion before strain extraction.",
+  "modes": ["ae_reconstruction", "attention_s123", "attention_s456", "persistence", "constant_velocity", "latent_h1_s123", "latent_h1_s456", "latent_h8_s123", "latent_h8_s456", "gnn_s123", "gnn_s456"],
+  "comparisons": ["gnn_h1_minus_latent_h1", "latent_h8_minus_latent_h1", "latent_h8_minus_latent_h16_historical"],
+  "claim_boundary": "Development transfer on prior inspected validation identities; no fresh-network final test. H1 direct GNN versus H1 latent is a pipeline comparison. H1 versus H8 latent changes training horizon; historical H16 is a separate reference. No refit, checkpoint selection, or hyperparameter change on transfer response.",
+  "final_test": false,
+  "resources": {"queue": "mendels_q", "place": "free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "12:00:00"}
+}

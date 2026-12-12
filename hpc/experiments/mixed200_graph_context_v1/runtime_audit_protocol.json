@@ -1,0 +1,24 @@
+{
+  "question": "Does CPU thread count or flush-denormal mode change frozen graph-neighbor H64 rollout timing on the same training batch?",
+  "scope": "training_only_no_update_or_response",
+  "seeds": [123, 456],
+  "arm": "neighbor_mp",
+  "checkpoint_epoch": 6,
+  "training_batch": "IDs 0..7 for each source, fixed start frame 2, 16 windows, H64",
+  "settings": [[6, false], [6, true], [1, false], [1, true]],
+  "warmup_forwards_per_setting": 1,
+  "timed_forwards_per_setting": 1,
+  "inputs": {
+    "old_training": {"path": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/cache/training.pt", "sha256": "f43abd9cc7aacf185de57e2aed64a1d16776aff59373ebad53e47ba2e0b94bef"},
+    "old_statistics": {"path": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/cache/statistics.pt", "sha256": "bbf5ef7088199f2d65378e0408d1cdadd01f57455e3e024c2659fc4a2903aac0"},
+    "old_cache_receipt": {"path": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/cache/receipt.json", "sha256": "2798ead72b80f7a353530e987759cc302b0b518e0165129a7a2206db38e57b80"},
+    "graph_training": {"path": "notebooks/results/mixed200_graph_context_v1/graph_cache/training.pt", "sha256": "4270894626727b420f0bb33d2922128de6cf235cb0a3481022f543db5af5119e"},
+    "graph_cache_receipt": {"path": "notebooks/results/mixed200_graph_context_v1/graph_cache/receipt.json", "sha256": "41bbf6db8f27da03cbbe412574ab2118f02cbce97d1b6d17945acc70ac9e7cf7"},
+    "graph_code_manifest": {"path": "notebooks/results/mixed200_graph_context_v1/code_v1/manifest.json", "sha256": "2ee2f8afec50710f88013a9b17f5d0ee450148319d18c9bf0d16fd7e96cd8de6"}
+  },
+  "checkpoints": {
+    "123": {"path": "notebooks/results/mixed200_graph_context_v1/neighbor_mp_s123/validation/epoch_006/checkpoint.pt", "sha256": "1e65f40096acad1765447c0e48f51ca58b23b8448ddccff5b461874d76239d23"},
+    "456": {"path": "notebooks/results/mixed200_graph_context_v1/neighbor_mp_s456/validation/epoch_006/checkpoint.pt", "sha256": "b834a25074a6dfd94930f5302eae20a298ee19a0d1938ce00e687c415835319f"}
+  },
+  "resources": {"queue": "mendels_q", "place": "free:shared", "cpus": 6, "memory_gb": 16, "walltime_hours": 2}
+}

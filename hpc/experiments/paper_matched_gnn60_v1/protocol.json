@@ -1,0 +1,93 @@
+{
+  "study": "paper_matched_gnn60_v1",
+  "question": "With one-step training only, does a frozen 2D AE plus a newly trained latent propagator outperform a normalized direct message-passing simulator under matched data exposure, observed prefix and response-informed checkpoint selection?",
+  "status": "specified; not yet submitted",
+  "claim_boundary": "Pipeline comparison, not a causal bottleneck ablation: architectures and state-space losses differ. Existing validation structures and temperature-transfer trajectories have already been inspected; this is not a fresh-network final test. No model or hyperparameter selection on the max2K three-realization results.",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "seeds": [123, 456],
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "data_manifest_sha256": "344989d476326ed115c97b454a3df9603483231c370db99043d799b341832e10",
+  "training_temperature_K": [0.01, 0.1, 1, 2, 4, 6],
+  "train_ids_inclusive_per_source": [0, 59],
+  "validation_ids_inclusive_per_source": [60, 99],
+  "training_frames_inclusive": [0, 499],
+  "md_steps_between_frames": 200,
+  "observed_frames": [0, 1, 2],
+  "forecast_frames_inclusive": [3, 200],
+  "training_starts_inclusive": [2, 498],
+  "training_horizon": 1,
+  "user_revision": "2026-10-30: one-step training for BOTH predictors. The existing H16 scores are historical references only, not the matched one-step result. No H16 jobs were submitted for this study.",
+  "architecture": {
+    "class": "lss.dynamics.latent_influence_gnn.NormalizedAccelerationGNN",
+    "hidden_dim": 64,
+    "message_passing_blocks": 4,
+    "normalization": "Train-only feature standardization plus LayerNorm in node/edge encoders and residual message-passing blocks.",
+    "node_features": "8 channels: physical frame0 reference xy, current normalized displacement from reference xy, current-minus-previous normalized xy, previous-minus-penultimate normalized xy. Three rolling frames are the only dynamic inputs.",
+    "edge_features": "10 channels on original undirected physical springs: reference and current relative xy vectors, reference/current lengths, length change, stiffness, physical-edge indicator1, added-edge indicator0. Both directions materialized by the model. Signed-vector means fixed to0 and scales shared between directions.",
+    "geometry": "Vectors and box must be in the same coordinate units. Use ref.box_tensor, already normalized by the data loader, fixed at frame0; do not divide it a second time. Verify minimum-image vectors against physical frame0 geometry. Like the old pilot, no future box or boundary forcing is available; later periodic-edge vectors are an approximation under the changing physical box.",
+    "update": "Predict standardized per-node acceleration; invert train-only acceleration normalization and use x_next = 2*x_current - x_previous + acceleration. Train one step from each observed three-frame window; at evaluation feed predictions back autonomously from frames0,1,2 through200.",
+    "forbidden_inputs": ["temperature", "source_label", "p_ratio", "strain", "future_ground_truth", "future_box"]
+  },
+  "training": {
+    "loss": "Direct GNN: one-step standardized per-node acceleration MSE, mean per graph then across graph windows. Latent propagator: one-step latent-delta MSE scaled by train-only delta standard deviation. Neither trains on a multi-step or response loss.",
+    "effective_batch_graph_windows": 64,
+    "microbatch_graph_windows": 16,
+    "gradient_accumulation": "Weight each microbatch by its graph-window count divided by the actual effective-batch count, including the final partial batch.",
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.00001,
+    "gradient_clip_norm": 1.0,
+    "maximum_epochs": 200,
+    "sampling": "Every one of120*497 windows once per epoch, shuffled by training seed; no fixed optimizer-update budget.",
+    "validation_state_diagnostic": "32 rounded linspace starts2..498 per validation network; record one-step loss every2epochs alongside autonomous rollout response."
+  },
+  "selection": {
+    "check_epochs": "0 and every2 completed epochs",
+    "score": "Arithmetic mean of two source-wise autonomous physical p-ratio R2 at horizon200 on old-temperature validation60..99/source.",
+    "eligibility": "All40 true and predicted p estimates valid per source and both R2 finite, matching the frozen latent checkpoint rule. Invalid counts are always reported. No eligible check is a selection failure, not a fallback to coordinate loss.",
+    "estimator": "Fixed physical frame0 q=.1 boundary groups shared by truth and prediction; fractional spans relative to own frame0; separate intercept time OLS on0..200; p=-slope_y/slope_x; >=8 finite pairs and absolute fitted axial span>=.001. Physical-coordinate inversion before measurement.",
+    "improvement_strictly_greater_than": 0.0001,
+    "tie_rule": "earliest",
+    "patience_epochs_after_best_eligible": 20,
+    "before_first_eligible": "No scheduler/patience advance; maximum_epochs still applies.",
+    "ineligible_after_first_eligible": "Counts as nonimprovement.",
+    "scheduler": {"name": "ReduceLROnPlateau", "mode": "max", "factor": 0.5, "patience_checks": 3, "min_lr": 0.000001},
+    "disclosure": "Response-informed validation selection; p-ratio never enters training inputs/loss. Freeze both selected checkpoints before temperature-transfer evaluation."
+  },
+  "latent_predictor": {
+    "architecture": "Existing RollingHistoryGraphPropagator attention=True: rolling three-frame standardized-z GRU64, 4-head attention over frozen reference node tokens16 projected64, head130->128GELU->128GELU->2 standardized latent delta. Keep architecture fixed; change training loss horizon to1 only.",
+    "frozen_ae": "notebooks/results/mixed200_reduced_ae_expansion/expanded60_terminal/ae_terminal.pt",
+    "frozen_ae_sha256": "20b4d8103fe4b843e4d6100280bb41e457483e7dc34d143bd50e4e64174280b1",
+    "cached_latents": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/cache",
+    "cache_receipt": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/cache/receipt.json",
+    "reuse": "Use frozen train-only normalizers, cached500-frame train/validation latent paths and reference tokens after verifying receipt hashes. Fresh propagator initializations123/456; no AE refit. Same one-step windows, effectivebatch64, Adam, validation response selection and early stopping as GNN.",
+    "implementation_reference": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/code_v1/run.py"
+  },
+  "historical_h16_references_not_main_comparison": {
+    "protocol": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/code_v1/protocol.json",
+    "ae": {"path": "notebooks/results/mixed200_reduced_ae_expansion/expanded60_terminal/ae_terminal.pt", "sha256": "20b4d8103fe4b843e4d6100280bb41e457483e7dc34d143bd50e4e64174280b1"},
+    "123": {"path": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/history_attention_s123/best_response.pt", "sha256": "476ba6ced4d4415cd256c679f561bee721181610ec4e84490418be58bdf0b604"},
+    "456": {"path": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/history_attention_s456/best_response.pt", "sha256": "faa942c4c7e897f40a83def47620107ab02cc4fedd22d3cc9fbeca1273266f63"}
+  },
+  "transfer_evaluation": {
+    "protocol": "notebooks/results/mixed200_max2k_thermal3_v1/evaluation_code_v1/protocol.json",
+    "temperature_K": [0.01, 0.05, 0.1, 0.5, 1, 2],
+    "ids_inclusive_per_source": [60, 99],
+    "thermal_seed_bases": [904297, 104729, 224737],
+    "horizons": [100, 150, 200],
+    "estimator": "Reuse frozen thermal3 estimator: average3 complete physical strain curves THEN fit time OLS. Do not average per-realization p-ratios. Missing/nonfinite replica invalidates the network, retained in denominator.",
+    "controls": ["Persistence after observed frame2", "Constant node velocity from observed frames1to2 after frame2"],
+    "report": "AE reconstruction separate; NEW one-step-trained autonomous GNN and latent per model seed and source; mean/sampleSD over2predictor seeds; valid/40, shared-valid comparison, paired network differences, physical position MSE, all failures. Historical H16 latent scores explicitly separate, not the primary baseline. Preserve exact data/checkpoint hashes.",
+    "final_test": false
+  },
+  "operations": {
+    "resource_check_reason": "One-step GNN reuses a tested model. Only a bounded import/normalization/gradient check is needed for the added history channel and frozen snapshot; no H16 memory sweep. Record first real batch memory/time inside the training job.",
+    "queue": "mendels_q",
+    "place": "free:shared",
+    "provisional_ncpus": 8,
+    "provisional_mem_gb": 16,
+    "walltime": "36:00:00",
+    "submission": "Reuse hpc.submission.submit_qsub through normal zeus; immutable hashed snapshot before submission; no host pins or exclusive nodes.",
+    "interruption": "Save resumable optimizer/scheduler/RNG/epoch/batch state so walltime is not an early-stop rule. Report incomplete runs as incomplete, not failed predictors."
+  }
+}

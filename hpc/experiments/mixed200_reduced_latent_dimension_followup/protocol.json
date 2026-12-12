@@ -1,0 +1,24 @@
+{
+  "study": "mixed200_reduced_latent_dimension_followup",
+  "question": "Does a coordinate-selected lower-LR 2D AE or matched canonical 4D AE improve stiffness-source autonomous response when both receive the same eight-step latent-dynamics training?",
+  "pilot": "single model seed123; original development80..119 only, not a final-test or replicated reliability claim",
+  "arms": {
+    "lr3e5_d2": {"latent_dim": 2, "ae_checkpoint": "notebooks/results/mixed200_reduced_ae_tuning/lr3e5/ae.pt", "ae_sha256": "8b7150393452fd4e8874cfd76a4d2c92da97f972309c368fce1d03c81ad8b275", "ae_fit": "reuse frozen coordinate-selected LR3e-5 AE, job4801602; do not refit"},
+    "baseline_d4": {"latent_dim": 4, "ae_fit": "fresh canonical reference16 AE, raw normalized-displacement target, seed123, 61 full passes including epoch0, batch32, Adam1e-4 weight_decay1e-5 clip1; minimum equal-source raw-coordinate validation loss over epochs0..60, earliest improvement>=1e-8"}
+  },
+  "matched_d2_baseline": "notebooks/results/mixed200_reduced_temperature_ae/h499_d2_raw_s123/ae.pt",
+  "matched_d2_baseline_sha256": "59f5ce7243de9dfc6c5532d1a6df420694e4416a4ae7f69549f876ed621acd17",
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "data_manifest_sha256": "344989d476326ed115c97b454a3df9603483231c370db99043d799b341832e10",
+  "split": "notebooks/results/mixed200_horizon_count/split.json",
+  "split_sha256": "3013ba2ae1f3ba334594979d7b2e75d3b419f6db8e2375a3170274e42d217076",
+  "train_ids": [31,30,59,42,33,25,54,4,41,37,48,28,53,19,43,11,13,12,24,46],
+  "validation_ids": "60..79 per source",
+  "development_ids": "80..119 per source",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "training_data": "All 500 frames0..499 of exact20 training networks per source, physical positions 2D for both latent dimensions; train-only graph/target and latent/context normalizers, same observed raw noisy targets. No temperature/source/p/strain model input or response loss/selection.",
+  "propagator": "For each selected/frozen AE, reset seed123; canonical deltaMLP hidden64 with mean16 static reference context and latent input/output dimension from AE. Prediction-only k8 loss mean over k1..8 in train-only standardized latent-delta units; starts t1..491 for every train trajectory; 60 full passes, batch32, Adam1e-4 weight_decay1e-5 clip1. Select earliest relative1e-6 minimum equal-source autonomous physical position MSE at frames50,100,200 on all validation60..79. No response selection.",
+  "evaluation": "Independent AE reconstruction and autonomous latent rollout (true observed frames0,1; predict2..200 without future GT state/box/boundary forcing). Primary physical original fixed-q0.10 boundary time-OLS p at horizons100,150,200; save physical position paths, axial/transverse fitted-span errors, position MSE, valid/total and all failures. Final IDs>=120 untouched.",
+  "frozen_helpers": {"count_run": "notebooks/results/mixed200_reduced_count_focus/code_v1/run.py", "count_run_sha256": "34efac08a06a1f127c9a50421b78e79e57f33a8023e9581f24647fd10d80ad19", "prop_run": "notebooks/results/mixed200_reduced_prop_focus/code_v1/run.py", "prop_run_sha256": "e6fc41a95ee7e18bc13b7089f9db425f9fba04171f254143246706f17ec57d88", "matched_common": "notebooks/results/mixed200_reduced_matched_rollout/code_v1/common.py", "matched_common_sha256": "f7f06af714cd96a22058e1c487aa1a1d2abfd682eb05c33eaa1384c9e83b58fc", "matched_latent": "notebooks/results/mixed200_reduced_matched_rollout/code_v1/latent.py", "matched_latent_sha256": "bd1cc6bee6edbc24df572fc4dc612f854445457e047354cfc0784e4d316b283d"},
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "36:00:00", "maximum_concurrent_study_jobs": 2, "total_concurrent_limit": 10}
+}

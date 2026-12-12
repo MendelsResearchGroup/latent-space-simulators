@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#PBS -N paper_lat_sweep
+#PBS -q mendels_q
+#PBS -l select=1:ncpus=6:mem=8gb
+#PBS -l place=free:shared
+#PBS -l walltime=36:00:00
+#PBS -j oe
+set -euo pipefail
+export LSS_PROJECT_ROOT=/rg/mendels_prj/alexander.z/latent-space-simulators
+cd "$LSS_PROJECT_ROOT"
+export OMP_NUM_THREADS=6 OPENBLAS_NUM_THREADS=6 MKL_NUM_THREADS=6 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="${LSS_CODE_ROOT}:${LSS_PROJECT_ROOT}:/rg/mendels_prj/alexander.z/MetaForge/src"
+export MPLCONFIGDIR="/tmp/paper-latent-sweep-${PBS_JOBID}"
+mkdir -p notebooks/results/paper_latent_horizon_sweep_v1/logs
+exec >"notebooks/results/paper_latent_horizon_sweep_v1/logs/${PBS_JOBID}.log" 2>&1
+exec /rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python -u "${LSS_CODE_ROOT}/run.py" "${LSS_HORIZON}" "${LSS_SEED}"

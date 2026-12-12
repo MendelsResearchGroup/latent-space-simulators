@@ -1,0 +1,64 @@
+{
+  "ae_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "arms": [
+    "nodes_only",
+    "node_then_K"
+  ],
+  "budget": "Per arm and network 120 additional full sweeps, maximum18000 additional node attempts. Stop at budget or one complete sweep with no accepted update; joint counts node or K acceptance. Save at additional60 and120 sweeps (total180/240); if stopped early, carry terminal with flag. Joint has additional K budget and objective calls. Record actual calls/runtime and bound-hit counts.",
+  "calibration_paths_sha256": "c4cae0e740f9c6d845b9f7d58963755ce30ef3f85315469a1ef6f3b23ce99d44",
+  "calibration_sha256": "4433f58f7669a74e17180cad4c6f6bed27942507e3f619a9e1c3fe2b1dd22279",
+  "claim_boundary": "Exploratory continuation of all three predetermined development ML terminals after earlier physical verification; not pristine held-out reliability and no simulator-guided start selection.",
+  "endpoints": [
+    "sweep180",
+    "sweep240"
+  ],
+  "final_selection": "All12 predeclared edited endpoints plus3 pristine originals globally hashed before any LAMMPS. No physical feedback, restart/winner choice, or missing-failure deletion.",
+  "ids": [
+    85,
+    107,
+    115
+  ],
+  "joint_optimizer_sha256": "26c18f3b7ce8f90e4cf60baea81ab9be35b6dc32744b1873dbbc7166b4730c4a",
+  "manifest_sha256": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "model_and_objective": "Frozen AE40 seed123+count40 delta-MLP64; edited original frame0 and live static context, autonomous50 steps, fixed response-calibrated high-minus-low latent projection mean at frames1/5/10/20/50. No expert response in model inputs/training loss.",
+  "node_then_K": "Same node proposals/budget. After every attempted node update recompute Q gradient to all unique physical spring K. Additive -gradient max absolute .001 original mean K, eight halvings, clip K to max(.5K0,K0-.2meanK0)..K0+.2meanK0 independent of length. Accept only Q decrease>1e-12.",
+  "nodes_only": "Rank all movable nodes each sweep by mean per-frame autonomous latent projection gradient norm with current K; recompute scalar Q per node. Full negative node gradient max .01 original mean rest, eight halvings, then x/y fallback choose lower Q (x tie). Original-to-current and incremental strict geometry incl periodic crossings; fixed boundaries, incident rest updates.",
+  "parent_effects_sha256": "0985d39738fe4f3745ac131aa7bdfa22f274b0eee895f4ced130c0b9a26c9109",
+  "parent_frozen_designs_sha256": "f6a7878c6dfc94baa8008319a4fba408e4804f1ecce10466eecc63bcae201ec7",
+  "parent_global_freeze_sha256": "1d754c690acd819b9a969b9ed0fd1bb05460e68566fc4bcbfe8b33ff9b54d5ed",
+  "parent_physical_completion_sha256": "bc726a62921639a6ecfc44dcfcdabd5d469c295b058e1a61b023fa0ecf835828",
+  "parent_stage_sha256": {
+    "107": "d350d533cfbf4e2c1fc20a6aab37768f42d3f0ffcc19363d11f176bbf2ee46b8",
+    "115": "53cc4bb3088780dc7a753ba23b7d662d6b2b0da4b2f391e519dcbee0c41bc1fb",
+    "85": "96f19638027d7134096386575b0a05730ea1977eff8c9c4b958ac1132d138936"
+  },
+  "propagator_sha256": "ca71a47de361316887add56f1d31d99e4b6c977252306c0c7e81659ec1382b2d",
+  "question": "After 120 frozen ML-only node sweeps, do another120 coordinate passes with independent K updates attain lower physical p or negative conversion than equally budgeted node-only continuation?",
+  "resources": {
+    "collector": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "merge": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "physical": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "place": "free:shared",
+    "queue": "mendels_q",
+    "stage": {
+      "cpus": 4,
+      "memory_gb": 16,
+      "walltime_hours": 72
+    }
+  },
+  "source": "node_low",
+  "split": "heldout_development",
+  "spring_route_sha256": "e1e407cf3a78dd7dbd276897140379a1147b60f3e18b18ca27ea2792d8bee288",
+  "start": "Both arms independently continue raw requested_delta_xy of every predeclared parent sweep120 design, with original fixed K. Verify parent stage/design/source hashes, raw geometry, zero-K route parity and parent Q within1e-10. No start chosen using parent physical results. The three parent120 measured p values are descriptive only.",
+  "study": "ae40_coordinate_joint_long_v1",
+  "verification": "Paired original thermal seeds, 51 frames at200 MD cadence, fixed original boundary sides and strain OLS10..50, all51-frame geometry audit. Source-wise valid/total and negative conversions, compare node-only versus joint at same total passes."
+}

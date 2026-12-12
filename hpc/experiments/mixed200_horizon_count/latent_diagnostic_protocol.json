@@ -1,0 +1,17 @@
+{
+  "study": "mixed200_horizon_count_latent_diagnostic_v1",
+  "purpose": "Test whether the frozen AE's observed latent coordinates contain mixed-temperature response information independently of autonomous rollout or decoder quality.",
+  "cells": ["n10_h200_d2_s123", "n20_h100_d2_s123"],
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "feature_frames_inclusive": [0, 200],
+  "feature_groups": {
+    "initial": "all latent coordinates from observed frame 0",
+    "frame1": "all latent coordinates from observed frame 1",
+    "observed_slope": "per-coordinate intercept OLS slope of observed AE latents against saved frame index 0..200"
+  },
+  "label": "Frozen thermal_metric.frame_time_ols_p_ratio on physical true positions, fixed original frame-0 q=0.10 side groups, frames 0..200, min 8 jointly finite frames, absolute fitted axial span >=0.001.",
+  "readout": "Separate ordinary affine least-squares probes per source and feature group; fit valid labels from the cell's training IDs only; standardize features with training means and population SD; rcond=1e-6; require >=feature_dimension+2 valid training rows and full-rank design; constant features yield explicit invalid status. No hyperparameter or axis selection.",
+  "evaluation": "Fixed heldout-development IDs 80..119; report source-wise Pearson and Spearman for every coordinate and feature group, train/heldout valid counts, heldout readout R2 and MAE, design rank and condition.",
+  "claim_boundary": "Readouts use supervised post-fit physical labels. Observed temporal slopes use future observed positions through frame 200. Neither is autonomous response prediction, model training, or checkpoint selection.",
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "08:00:00"}
+}

@@ -1,0 +1,12 @@
+{
+  "study": "mini_temperature200_decorrelation",
+  "purpose": "Matched 200-frame low-temperature AE continuation control versus latent-coordinate decorrelation pilot.",
+  "arms": ["control", "decorrelated"],
+  "seed": 123,
+  "sources": ["node_low", "stiffness_low"],
+  "split": {"train_ids": [0, 19], "validation_ids": [20, 39], "evaluation_ids": [40, 119]},
+  "training": {"frames": [0, 199], "epochs_max": 12, "patience": 5, "trajectories_per_batch": 4, "nonzero_frames_per_trajectory": 8, "optimizer": "Adam", "lr": 0.0001, "weight_decay": 0.00001},
+  "validation": {"frames": [0, 199], "count": 20, "selection": "normalized position reconstruction MSE only"},
+  "decorrelation": {"correlation_squared_coefficient": 0.01, "relative_variance_floor_coefficient": 0.01, "relative_std_floor": 0.25, "stable_epsilon": 1e-08},
+  "response_used_for_training_or_selection": false
+}

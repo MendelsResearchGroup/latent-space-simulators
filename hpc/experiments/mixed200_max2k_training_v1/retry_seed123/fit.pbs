@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#PBS -N mixed200_max2k_retry123
+#PBS -q mendels_q
+#PBS -l select=1:ncpus=8:mem=16gb
+#PBS -l place=free:shared
+#PBS -l walltime=96:00:00
+#PBS -j oe
+set -euo pipefail
+export LSS_PROJECT_ROOT=/rg/mendels_prj/alexander.z/latent-space-simulators
+cd "$LSS_PROJECT_ROOT"
+export OMP_NUM_THREADS="$LSS_CPUS" OPENBLAS_NUM_THREADS="$LSS_CPUS" MKL_NUM_THREADS="$LSS_CPUS" PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="${LSS_RICH_CODE}:${LSS_MATCHED_CODE}:${LSS_BASE_CODE}:${LSS_BASE_CODE}/src:/rg/mendels_prj/alexander.z/MetaForge/src"
+export MPLCONFIGDIR="/tmp/matplotlib-${PBS_JOBID}"
+mkdir -p "notebooks/results/mixed200_max2k_training_v1/retry_seed123/logs" "$MPLCONFIGDIR"
+exec >"notebooks/results/mixed200_max2k_training_v1/retry_seed123/logs/${LSS_STAGE}_s${LSS_SEED}_${PBS_JOBID}.log" 2>&1
+exec /rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python -u "${LSS_CODE_ROOT}/run.py" "$LSS_STAGE" "$LSS_SEED"

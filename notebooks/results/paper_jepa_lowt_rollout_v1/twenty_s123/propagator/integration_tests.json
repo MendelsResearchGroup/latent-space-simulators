@@ -1,0 +1,33 @@
+{
+  "batched_decode_max_abs_error": 5.960464477539063e-08,
+  "frozen_physical_metric_max_abs_error": 0.0,
+  "future_frame_poison_guard": true,
+  "population_sd_exact": true,
+  "static_decoder_future_guard_max_abs_error": 0.0,
+  "train_stat_shapes": {
+    "context_mean": [
+      1,
+      16
+    ],
+    "context_std": [
+      1,
+      16
+    ],
+    "dz_mean": [
+      1,
+      2
+    ],
+    "dz_std": [
+      1,
+      2
+    ],
+    "z_mean": [
+      1,
+      2
+    ],
+    "z_std": [
+      1,
+      2
+    ]
+  }
+}

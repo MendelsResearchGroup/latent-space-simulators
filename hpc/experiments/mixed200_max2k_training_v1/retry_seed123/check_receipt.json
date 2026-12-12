@@ -1,0 +1,31 @@
+{
+  "checks": [
+    "exact one-literal runner diff",
+    "identical frozen scientific protocol",
+    "new output folder lifecycle",
+    "original late-NaN physical eligibility",
+    "original H16 differentiable synthetic"
+  ],
+  "checks_sha256": "024578d14c6f05acbdcbbd3c4ba75d95b5cbeaee612e2521ecc530612f885794",
+  "code_manifest_sha256": "8874811c81b67cda8a972ce4fbf7daa3c140feabd83b331855e851f08c771543",
+  "fit_pbs_sha256": "b1c9f6f5137fd3367729b64d25e81c7083461334746df7e28424f7a133b2b5a5",
+  "no_raw_train_validation_or_test_loaded": true,
+  "no_training_run": true,
+  "original_ae123_cause": "undetermined",
+  "original_ae123_exit_status": 265,
+  "original_ae123_job": "4820707.zeus-master",
+  "original_ae456_job_untouched": "4820710.zeus-master",
+  "original_prop123_executed": false,
+  "original_prop123_job": "4820709.zeus-master",
+  "original_protocol_sha256": "4f46bfc4e895adc40860eb6f158b3f79938b1be0e3d92d056c67a64ddc8a8499",
+  "original_run_sha256": "f8f5295ff82e19db137e12fdb2ce04bf258349f192b568582367dbae2286e12c",
+  "original_synthetic_latent_losses": {
+    "free16": 1.2331771850585938,
+    "one_step": 0.5750951170921326
+  },
+  "protocol_sha256": "4f46bfc4e895adc40860eb6f158b3f79938b1be0e3d92d056c67a64ddc8a8499",
+  "retry_plan_sha256": "5176174bb9f84422be319481c310f53bff338a870a498e58c7f7122e97a2bf76",
+  "run_sha256": "737bf05438156df12e4c9bceda6fdc90915d174695db3638476ed78627d65808",
+  "status": "passed",
+  "submit_sha256": "be8e627b3be3ba6525bda01d57fbd7371a862eb3a77983b6d22ec4b792b281cf"
+}

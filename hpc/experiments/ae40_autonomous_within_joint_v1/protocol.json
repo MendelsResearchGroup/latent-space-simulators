@@ -1,0 +1,65 @@
+{
+  "ae_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "arms": [
+    "between",
+    "within_rank",
+    "joint"
+  ],
+  "attempt_cap": 1000,
+  "calibration": "The same response-calibrated high-minus-low physical-p groups from IDs60\u201379, interpolated at prescribed axial progress 2e-5*frame for frames1/5/10/20/50. This is downstream response-informed calibration, not response input or training loss.",
+  "calibration_paths_sha256": "c4cae0e740f9c6d845b9f7d58963755ce30ef3f85315469a1ef6f3b23ce99d44",
+  "calibration_sha256": "4433f58f7669a74e17180cad4c6f6bed27942507e3f619a9e1c3fe2b1dd22279",
+  "comparison": "Source-wise physical p, delta versus paired original and between arm, valid/total for all three development IDs. One frozen model seed and three selected networks do not establish held-out engineering reliability.",
+  "ids": [
+    85,
+    107,
+    115
+  ],
+  "joint_stiffness": "After each attempted node group step, independently compute current between-Q gradient to physical unique undirected spring stiffnesses; try normalized negative additive K step with maximum absolute change .001 original mean K, full plus eight halvings, bounds [max(.5*K0,K0-.2*meanK0),K0+.2*meanK0], accept Q decrease >1e-12. Node group retirement is decided from node proposal before K update; K-only progress cannot prevent retiring blocked group. Reranking after K update. Fixed graph and positions except node edits.",
+  "manifest_sha256": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "models": "The same frozen AE40 seed123 and matching delta_mlp64 propagator selected historically by validation latent-delta loss. Autonomous input is target frame0 and edited reference context only; no observed future target frames.",
+  "objective": "For all arms, edit acceptance minimizes the same frozen between-group response-calibrated Q through frame0-only autonomous 50-step trajectory with live edited reference context. No target future frames, p-ratio, or strain enters model inputs or edit losses.",
+  "optimizer": "All arms use exhausted-group node optimizer with initial top ceil(5% movable), group held while recomputing gradients, retirement for blocked geometry/ML, zero gradient or five consecutive small accepted gains; rerank remaining movable excluding retired nodes. Node move max .01 original mean rest length, full step plus eight halvings, geometry and fixed K, accept Q<=prior Q+1e-12. Cap at 1000 attempted node steps. Between arm must reproduce parent autonomous exhaust terminal raw delta and Q within 1e-10.",
+  "parent_frozen_designs_sha256": "8d57df7ade0bd92dffb6f7480d751c2e2750aab95e6e3c4a4c8c8fe90fe1a026",
+  "parent_global_freeze_sha256": "92c4e554d82e38af24d96f11ac814b7a88d241ff41cdb33d19ca00e00738be6c",
+  "parent_protocol_sha256": "e4944ab43c419d7882dd32d3bf848bbbe0e46c28ac344bfe6391718a61c8cd08",
+  "parent_stage_sha256": {
+    "107": "9566fd35b15c251737baff9fda8048b397a22ef18e8ce6901487dcfa1606c3c3",
+    "115": "af138a3850db4b07069d3a83b4a0798009f178136b25e8530307e37857014212",
+    "85": "d030bc73afa006e8d498c806c0c05ed3f02812b9353fb49cd1b1d87cc64be0eb"
+  },
+  "parent_study": "ae40_highp_autonomous_exhaust_v1",
+  "propagator_sha256": "ca71a47de361316887add56f1d31d99e4b6c977252306c0c7e81659ec1382b2d",
+  "question": "On three fixed high-positive node_low development networks, do within-network motion ranking or joint node and stiffness edits improve physical p versus frozen autonomous between-network ranking?",
+  "ranking": {
+    "between": "Mean per-frame norm of gradient of frozen high-minus-low calibrated direction projection at frames1/5/10/20/50, same autonomous exhaust recipe.",
+    "joint": "Same between-group autonomous node ranking as arm A, with an independent additive physical unique-spring K update after each node group proposal.",
+    "within_rank": "Mean per-frame norm of gradient of (z_t-z_0) dot v_t, where v_t is the normalized original autonomous local tangent z_t-z_(t-1), frozen per network at frames1/5/10/20/50. Ranking only; all proposed moves and acceptance use between Q."
+  },
+  "resources": {
+    "collector": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "merge": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "physical": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "place": "free:shared",
+    "queue": "mendels_q",
+    "stage": {
+      "cpus": 4,
+      "memory_gb": 16,
+      "walltime_hours": 48
+    }
+  },
+  "selection_rule": "Fresh pristine original for each arm and network. Freeze one terminal design for each of three arms on all three IDs plus three originals before any LAMMPS. No physical selection.",
+  "source": "node_low",
+  "split": "heldout_development",
+  "study": "ae40_autonomous_within_joint_v1",
+  "verification": "Globally hash all nine edited designs and three pristine originals before LAMMPS. Use paired original thermal seeds, 51 frames at 200-MD cadence, original-boundary OLS frames10-50 and full51-frame geometry audit. Report every arm and failure, no physics feedback or winner selection."
+}

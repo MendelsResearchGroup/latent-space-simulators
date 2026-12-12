@@ -1,0 +1,21 @@
+{
+  "study":"ae40_highp_coordinate_continue_v1",
+  "cohort":{"source":"node_low","split":"heldout_development","criterion":"original physical p boundary-strain OLS frames10-50 > 0.1","ids":[85,87,89,94,95,96,102,106,107,113,115,117],"count":12,"selection_csv_sha256":"602a46a2756f561151a90044e3e98a4da2a175f12a76f071a1f7ef96fdd90bc3"},
+  "model_sha256":"e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "manifest_sha256":"347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "parent_study":"ae40_matched_inter_exhaust_v1",
+  "parent_protocol_sha256":"bb4748cf06c5cd96405bfb4e94b0beb1f2a32355ec1723e435e88690427ab3ac",
+  "parent_frozen_designs_sha256":"8a2d6d1f6d233449c5ddccc5726735fc0129aa38ffbf2e44a531633484bf657e",
+  "parent_global_freeze_sha256":"9cd7b1d239cb8fa7fae30e19777c8041f9474fff96452146d2a432a303eda0b4",
+  "parent_physical_completion_sha256":"f79583236e04022d749e76efb03509437ff666e6ac3f2fd1b96b80411c831f02",
+  "parent_effects_sha256":"9192767754bbe2befdb4979cea7c27ff0ce3dd9bcc507f41058abe02e2ddc83e",
+  "continuation":"All twelve frozen parent terminal ML designs, including budget-limited ID87; use requested unrounded cumulative delta, verify frozen Q; start choice independent of post-edit physical response",
+  "objective":"Minimize same mean frozen high-minus-low direction dot observed-motion-conditioned AE latent at frames1,5,10,20,50, original observed displacement fixed, gradients to reference positions; K fixed and rest lengths updated",
+  "optimizer":"At each sweep rank all movable nodes by current mean per-frame latent gradient norm, tie node ID; visit each once, recompute current Q gradient. Try full negative node gradient at .01 original mean rest max node displacement with up to8 halvings, original-to-candidate and incremental geometry, strict Q decrease >1e-12. On full failure try x-only then y-only partial-gradient directions with same ladder, choose lower-Q feasible candidate, x tie. No permanent retirement; blocked nodes eligible next sweep; retain all cumulative edits.",
+  "stopping":{"no_accepted_full_sweep":true,"two_small_gain_sweeps_threshold":"max(1e-10,1e-6*abs(Q_at_continuation_start))","sweep_cap":20,"node_attempt_cap":3000},
+  "endpoints":["sweep5","terminal"],
+  "early_terminal":"If stopped before sweep5, carry terminal design to sweep5 with flag",
+  "physical":"Freeze all24 final designs before LAMMPS; original thermal seed, 51 frames and boundary-strain OLS10-50; full trajectory geometry audit; report every design and failure, no physical feedback or winner selection",
+  "comparison":"Both endpoints versus parent terminal and original, valid/total and source-wise physical p, ML-Q gain, moved nodes, budgets, accepted full/x/y moves, termination. Parent path budget sums maximum group increments; continuation path budget sums single-node increments. Their sum is optimization accounting, not the physical distance traveled by all nodes.",
+  "resources":{"queue":"mendels_q","place":"free:shared","stage":{"ncpus":4,"mem_gb":16,"walltime_hours":8},"physical":{"ncpus":2,"mem_gb":8,"workers":2},"collector":{"ncpus":4,"mem_gb":8,"workers":4}}
+}

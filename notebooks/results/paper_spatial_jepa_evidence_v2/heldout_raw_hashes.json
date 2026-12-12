@@ -1,0 +1,1206 @@
+{
+  "node_mixed": {
+    "100": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00100.pt",
+      "sha256": "0e773e347824101aadb3c5c7555c527a3a9d9fe6f28fbe98735516def3a2586a",
+      "source": "node_mixed",
+      "trajectory_id": 100
+    },
+    "101": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00101.pt",
+      "sha256": "1df22107351436609a5c871e7676b5caebb2b11cc638b77081d8fcc2aea5469f",
+      "source": "node_mixed",
+      "trajectory_id": 101
+    },
+    "102": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00102.pt",
+      "sha256": "60a7648c3fee99f5ce8d09166a5d504f6454a9aee62f955961b15fc961e0ad3d",
+      "source": "node_mixed",
+      "trajectory_id": 102
+    },
+    "103": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00103.pt",
+      "sha256": "4d665d798a29bf0ed5720d14fa83ba01977c6d4eb1351aaabe902d94e04fe8ac",
+      "source": "node_mixed",
+      "trajectory_id": 103
+    },
+    "104": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00104.pt",
+      "sha256": "07bd4f83686338fe5b329e3bde741ec29a95dd1370a5a13bafff59f140b673e9",
+      "source": "node_mixed",
+      "trajectory_id": 104
+    },
+    "105": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00105.pt",
+      "sha256": "9fea5fd5347fb4cc0403191c406d912d8052bff0c3d79e3ccccd1474e0a45cb4",
+      "source": "node_mixed",
+      "trajectory_id": 105
+    },
+    "106": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00106.pt",
+      "sha256": "7f0274793f216ab46d02cbb0d1b84f247026a49cb3f4cfd7db0c6f5e8b6fcf2a",
+      "source": "node_mixed",
+      "trajectory_id": 106
+    },
+    "107": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00107.pt",
+      "sha256": "c7404858e7e807ec73e7b278cb5daaca1d0de874984f349222639f68dfe53a6e",
+      "source": "node_mixed",
+      "trajectory_id": 107
+    },
+    "108": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00108.pt",
+      "sha256": "85f15200d2513bfd29f8bea0545782001003a5fd7aafa23474aa85e65046e4df",
+      "source": "node_mixed",
+      "trajectory_id": 108
+    },
+    "109": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00109.pt",
+      "sha256": "7aa7238e201f2799266418a0138230e0e9ab5e288a61f23c4c550f9682d9b684",
+      "source": "node_mixed",
+      "trajectory_id": 109
+    },
+    "110": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00110.pt",
+      "sha256": "5e577e2f796ed1e819053428d7abdc4df4f4debeb5311c15a0db15cdeff19ebc",
+      "source": "node_mixed",
+      "trajectory_id": 110
+    },
+    "111": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00111.pt",
+      "sha256": "048b94d6b19a0d6dd66855b4619afb7d3bed7b62687e01e43c595d38a311a0a1",
+      "source": "node_mixed",
+      "trajectory_id": 111
+    },
+    "112": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00112.pt",
+      "sha256": "d6233d9758fe7eb48e6e5b0bc707197e724134816cc70f3ae41bf488669276b4",
+      "source": "node_mixed",
+      "trajectory_id": 112
+    },
+    "113": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00113.pt",
+      "sha256": "6d4e8028c5371753ecde68143260bf08438f2675b12a805522d9e3b25ac43ecf",
+      "source": "node_mixed",
+      "trajectory_id": 113
+    },
+    "114": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00114.pt",
+      "sha256": "cbaa44f18dcb22b6e1896afe6e1fbdb9a0f43b914ecb44c3a0b84e1f50c6ca81",
+      "source": "node_mixed",
+      "trajectory_id": 114
+    },
+    "115": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00115.pt",
+      "sha256": "801ddab1c9a74525b781d0896d4fda23b9e1f14bc77bc478148d6de2c634f70c",
+      "source": "node_mixed",
+      "trajectory_id": 115
+    },
+    "116": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00116.pt",
+      "sha256": "ae14dbb46e88c81a51fb9911d89c6b138a616c966c75838cfde5c3632a9b345e",
+      "source": "node_mixed",
+      "trajectory_id": 116
+    },
+    "117": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00117.pt",
+      "sha256": "7e124f9b3c1bc04ca74d38d9676fdcc2f736c76062aec64395e1366d23e910a2",
+      "source": "node_mixed",
+      "trajectory_id": 117
+    },
+    "118": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00118.pt",
+      "sha256": "36f03f47b04d4b1147afb04fc181ed4b0cae963c1da1b8d8458d46e3a525c0d7",
+      "source": "node_mixed",
+      "trajectory_id": 118
+    },
+    "119": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00119.pt",
+      "sha256": "84744c1c07c3f1e8cb5bd4473867ef7ac545b8865b13fbd2417288ad77efecc1",
+      "source": "node_mixed",
+      "trajectory_id": 119
+    },
+    "120": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00120.pt",
+      "sha256": "e466810ab688f769d30595d8243852d1d114b58ffe9ae0b9a307f6340a08531a",
+      "source": "node_mixed",
+      "trajectory_id": 120
+    },
+    "121": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00121.pt",
+      "sha256": "26fd9aa0a2d38638b12ed9b1774d82427690cef0e326ffdcdc67363f2f133155",
+      "source": "node_mixed",
+      "trajectory_id": 121
+    },
+    "122": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00122.pt",
+      "sha256": "bd8ff929d136b8faabc70c4db6cff51dfb3e0fdec79199b03b29256fbb64a500",
+      "source": "node_mixed",
+      "trajectory_id": 122
+    },
+    "123": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00123.pt",
+      "sha256": "738e7c73e33365d68f1368d220b3f8d5d9a004e75c45b6cef4f5f59d6f5db914",
+      "source": "node_mixed",
+      "trajectory_id": 123
+    },
+    "124": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00124.pt",
+      "sha256": "912c1dfaff84a2e3f51e2c78bcad1f518fa3582fc564b06cc6dc580934e6d56e",
+      "source": "node_mixed",
+      "trajectory_id": 124
+    },
+    "125": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00125.pt",
+      "sha256": "b4210982c702419ab31cf8c21173641619b49f1394faa9f220c9e781c8e48d7a",
+      "source": "node_mixed",
+      "trajectory_id": 125
+    },
+    "126": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00126.pt",
+      "sha256": "0235c8b0408a98f53677079328e4f3dcfdbb8fa02f024795b6b06c35e421dddf",
+      "source": "node_mixed",
+      "trajectory_id": 126
+    },
+    "127": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00127.pt",
+      "sha256": "0871e28f12409bceb41272c4ec6ceafa30d510f121b8884f190d77a1a95a1b5d",
+      "source": "node_mixed",
+      "trajectory_id": 127
+    },
+    "128": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00128.pt",
+      "sha256": "67c5eaff89057eb06352f844cb5cd794bf090abf588fd35315f931b1a9328bec",
+      "source": "node_mixed",
+      "trajectory_id": 128
+    },
+    "129": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00129.pt",
+      "sha256": "6ccd5f6baae75e9c690cba8dc089ed42b9a2f92e5515f7eb07505c02c50106ea",
+      "source": "node_mixed",
+      "trajectory_id": 129
+    },
+    "130": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00130.pt",
+      "sha256": "623eb99ecce51feb9464cdc576eea68877326b4887c5c8614e1218fb41e196f7",
+      "source": "node_mixed",
+      "trajectory_id": 130
+    },
+    "131": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00131.pt",
+      "sha256": "d254ed7e662918657d40f35169119c772d81a43f25ea13e2ed5c41416756d43c",
+      "source": "node_mixed",
+      "trajectory_id": 131
+    },
+    "132": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00132.pt",
+      "sha256": "1c40014ebee2a0308113f5d89b6ff438edbe2f25cdea6c93001a5cbf0c5392db",
+      "source": "node_mixed",
+      "trajectory_id": 132
+    },
+    "133": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00133.pt",
+      "sha256": "541bd46f51b8697cddf3a0c4368216a8bb83e0c670d6591fbb48374052fd8243",
+      "source": "node_mixed",
+      "trajectory_id": 133
+    },
+    "134": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00134.pt",
+      "sha256": "172d54e6e7991cb9c28c04efff096c6b9502f679b1d3a6e8c2b301f428348fd9",
+      "source": "node_mixed",
+      "trajectory_id": 134
+    },
+    "135": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00135.pt",
+      "sha256": "db327b619d2ac661a452c79ba5b37e84eda8f9cab3a7f30752e03e4e553bd9f4",
+      "source": "node_mixed",
+      "trajectory_id": 135
+    },
+    "136": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00136.pt",
+      "sha256": "ab9fc3ce36567d6a251a7a25ac87797e176ca0ebcd0b317ca758dce9d9daf31a",
+      "source": "node_mixed",
+      "trajectory_id": 136
+    },
+    "137": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00137.pt",
+      "sha256": "edf557dadd8adbbe776c74623f92040dc0ef5685fa32deb45b448459d5f7939c",
+      "source": "node_mixed",
+      "trajectory_id": 137
+    },
+    "138": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00138.pt",
+      "sha256": "477ed81d305b94978e2028c97b361ecadf4b4ed9c2e42fe7787210adfd3f246a",
+      "source": "node_mixed",
+      "trajectory_id": 138
+    },
+    "139": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00139.pt",
+      "sha256": "04c57a450eb5d01444d74f7b124e965cf6dec9d343bc5979274b7d33d1b21efe",
+      "source": "node_mixed",
+      "trajectory_id": 139
+    },
+    "140": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00140.pt",
+      "sha256": "943f0c0d1d8f373933ffa4790b922c1e970e4fe0fc991c6000ccbbaf0c9edc7c",
+      "source": "node_mixed",
+      "trajectory_id": 140
+    },
+    "141": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00141.pt",
+      "sha256": "c3e103c9ffd327e2eb79bb1d5cf91d885a762b00aee7d7de7b52b36c0d86dc5f",
+      "source": "node_mixed",
+      "trajectory_id": 141
+    },
+    "142": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00142.pt",
+      "sha256": "eadcf9b31036cbd48f95efc2704e4d45bedc05f1b58a205868d2b45766bc6837",
+      "source": "node_mixed",
+      "trajectory_id": 142
+    },
+    "143": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00143.pt",
+      "sha256": "70edd0310d67f39f2ad7b4361a05ec6e7df3f9c9a3470f3c8f5f6dafccbe1b8c",
+      "source": "node_mixed",
+      "trajectory_id": 143
+    },
+    "144": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00144.pt",
+      "sha256": "84dfdc1f595ade3be54d4ce86010d4d75368e38fc1fadba72fb7c271646d857b",
+      "source": "node_mixed",
+      "trajectory_id": 144
+    },
+    "145": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00145.pt",
+      "sha256": "2086934990c2fc8921b6614624097b514be51c686e8ea6e43b82a2d7954f2a22",
+      "source": "node_mixed",
+      "trajectory_id": 145
+    },
+    "146": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00146.pt",
+      "sha256": "e09243b53a7af0232787aafb93c555419f1ae96ff6eac74849efad778530c8d4",
+      "source": "node_mixed",
+      "trajectory_id": 146
+    },
+    "147": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00147.pt",
+      "sha256": "7585f54f31eaccb8b1c5dd4f443165d07b3a7763ed84fa70c43d998d927b4bc9",
+      "source": "node_mixed",
+      "trajectory_id": 147
+    },
+    "148": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00148.pt",
+      "sha256": "e6909faefd47d588e1074442135419eb76cb2056c875b8c6934ce895243120d2",
+      "source": "node_mixed",
+      "trajectory_id": 148
+    },
+    "149": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00149.pt",
+      "sha256": "2cbbba6688fd214115f6d8c6f3b31f3e6fc96c77623c6822e799dbc0c4916238",
+      "source": "node_mixed",
+      "trajectory_id": 149
+    },
+    "150": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00150.pt",
+      "sha256": "98084fb5ff7f8a7b09a58026377bfbee87147cc3ab3bcee94119b3027d16185b",
+      "source": "node_mixed",
+      "trajectory_id": 150
+    },
+    "151": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00151.pt",
+      "sha256": "62655858155090e85afec54e9d46b4854fe6fd8788ba19dbcd1c3561d0589e3f",
+      "source": "node_mixed",
+      "trajectory_id": 151
+    },
+    "152": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00152.pt",
+      "sha256": "62737fabbe157eaef5c59d90f20f53c56fdfedd3e479a233cbb2f13f9fa19c5c",
+      "source": "node_mixed",
+      "trajectory_id": 152
+    },
+    "153": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00153.pt",
+      "sha256": "1e544a97517a5e4c2e1751cdf004b0e6eb8f8f6aee2d485f39c44a1a7f45c7cf",
+      "source": "node_mixed",
+      "trajectory_id": 153
+    },
+    "154": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00154.pt",
+      "sha256": "23ef724c6f9e4de5babf855b3def1746ef1a575534b606cc883caf4f939036d0",
+      "source": "node_mixed",
+      "trajectory_id": 154
+    },
+    "155": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00155.pt",
+      "sha256": "4728757923e5a59ef67ad8c1b8564dc113d30250bd047fd603f07252c0c564a1",
+      "source": "node_mixed",
+      "trajectory_id": 155
+    },
+    "156": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00156.pt",
+      "sha256": "230ba357c7d692e429cfc8d31fd2d7f8310ca0c1b6e651c53d9ddadc46ac07b2",
+      "source": "node_mixed",
+      "trajectory_id": 156
+    },
+    "157": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00157.pt",
+      "sha256": "5de5aa04acb9452bc25b2d962f3f42f92adf7436b525adcf0c46534bd38ae6b2",
+      "source": "node_mixed",
+      "trajectory_id": 157
+    },
+    "158": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00158.pt",
+      "sha256": "1381dc3a100e2ea4702ebe95bad64b8b5606e7bf3562df5bed24b99286b3108c",
+      "source": "node_mixed",
+      "trajectory_id": 158
+    },
+    "159": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00159.pt",
+      "sha256": "7a6a53c3c1c2aea1cb102cd237f308d849df997613c79602094cba11971c717d",
+      "source": "node_mixed",
+      "trajectory_id": 159
+    },
+    "160": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00160.pt",
+      "sha256": "d9aaf5acf546bc8129729efcf39e473a5aa6f95d8b99eee1d49e5de5213b382c",
+      "source": "node_mixed",
+      "trajectory_id": 160
+    },
+    "161": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00161.pt",
+      "sha256": "ce468ebc718f42953c4b03c1935576134676573fe11d3c21aa76f47bc922decc",
+      "source": "node_mixed",
+      "trajectory_id": 161
+    },
+    "162": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00162.pt",
+      "sha256": "1fb31f1ce7ba962d0b5e5f7c2a2358020c1208b6a45c8599ff18754e4b27b702",
+      "source": "node_mixed",
+      "trajectory_id": 162
+    },
+    "163": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00163.pt",
+      "sha256": "793a6504fd5b442e6285c165893a7f9ba575bccb8f68f9c8401e4773e8cdbf10",
+      "source": "node_mixed",
+      "trajectory_id": 163
+    },
+    "164": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00164.pt",
+      "sha256": "40b6142a2263333f9aba690130d232b505234a7968168ad6b76d4a44bbca158e",
+      "source": "node_mixed",
+      "trajectory_id": 164
+    },
+    "165": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00165.pt",
+      "sha256": "d03a68a0319a9699b4e7e2d6cd8fb1c629500c6d1c05c9521f7b95b01c05a0e8",
+      "source": "node_mixed",
+      "trajectory_id": 165
+    },
+    "166": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00166.pt",
+      "sha256": "bdbdf86317924f41ce378bc39dd1e4799b3bee0500ee3dfc2907dea4c71a5664",
+      "source": "node_mixed",
+      "trajectory_id": 166
+    },
+    "167": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00167.pt",
+      "sha256": "c57621e4cac8817ed6aea7f4b0e2b847712b7ce0f4af999a56414992fee2c8b3",
+      "source": "node_mixed",
+      "trajectory_id": 167
+    },
+    "168": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00168.pt",
+      "sha256": "d0f7ffa9fdfebaf5524f9e61dc267dccae25ecf6e8e0ccc9d3d7a4774c53cae4",
+      "source": "node_mixed",
+      "trajectory_id": 168
+    },
+    "169": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00169.pt",
+      "sha256": "9633c8a1bbf4d292d70f939d28e46f442ec2fa22386db5f8c77d59cd10e1bed6",
+      "source": "node_mixed",
+      "trajectory_id": 169
+    },
+    "170": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00170.pt",
+      "sha256": "8c42424e59e7530b662bd7f2a83e741c692e9f1a8e98ee82bc2ac4e60049e3bf",
+      "source": "node_mixed",
+      "trajectory_id": 170
+    },
+    "171": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00171.pt",
+      "sha256": "5ffbcfe1d258c4aad5a77c49beab360d0cc3c21f87ff689691ea756ec3f88961",
+      "source": "node_mixed",
+      "trajectory_id": 171
+    },
+    "172": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00172.pt",
+      "sha256": "a11bac28e92c235ee1032d07d6001f5d351be9a7ecd58d461e822eb21384fce8",
+      "source": "node_mixed",
+      "trajectory_id": 172
+    },
+    "173": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00173.pt",
+      "sha256": "14981cda854ec3241c450a7b0fd390c28f5a793b8e67322fb9a9b1c866c26e07",
+      "source": "node_mixed",
+      "trajectory_id": 173
+    },
+    "174": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00174.pt",
+      "sha256": "67855126ba15a3acb4d5c681a34c98f70346bc0b09d4b447c35ed305bb7d6c66",
+      "source": "node_mixed",
+      "trajectory_id": 174
+    },
+    "175": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00175.pt",
+      "sha256": "7cc2ec0d536de6e6f2118af007fd9136ead81819efa4369cd41c78e8d1557d74",
+      "source": "node_mixed",
+      "trajectory_id": 175
+    },
+    "176": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00176.pt",
+      "sha256": "c1bc11a8ac2e54ea211d7da1790e4f94fb1651499578395b7b5e64718ab2521e",
+      "source": "node_mixed",
+      "trajectory_id": 176
+    },
+    "177": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00177.pt",
+      "sha256": "c96694a833b6805c9b0c992aa4cbfa9c880ed3987de599c310587d21e3f5883c",
+      "source": "node_mixed",
+      "trajectory_id": 177
+    },
+    "178": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00178.pt",
+      "sha256": "390cf227d3cb304334b158f83c7bcbe72e4713539d89c38716d2231071f32833",
+      "source": "node_mixed",
+      "trajectory_id": 178
+    },
+    "179": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00179.pt",
+      "sha256": "5946ca691370147c6df0afe5e48c8bc488eef2e40f634ea73e3a7af3dd8042f3",
+      "source": "node_mixed",
+      "trajectory_id": 179
+    },
+    "180": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00180.pt",
+      "sha256": "676ab4c222f42d90295d548ef530daad344dd72dd6406be207fe9df27b7b75fd",
+      "source": "node_mixed",
+      "trajectory_id": 180
+    },
+    "181": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00181.pt",
+      "sha256": "e602b752e3f7970ddc43c5d3c06f2d445c16b6d1edad6c091ecfff68ec2832e1",
+      "source": "node_mixed",
+      "trajectory_id": 181
+    },
+    "182": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00182.pt",
+      "sha256": "6f3343e1babf65df2948aec4a4aa081c3bcb93f2337453bc81ebc71bc490c841",
+      "source": "node_mixed",
+      "trajectory_id": 182
+    },
+    "183": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00183.pt",
+      "sha256": "b6935c13d37d02e6451ec8a9f2b1460522c08e7131d9507faab34617d4f59694",
+      "source": "node_mixed",
+      "trajectory_id": 183
+    },
+    "184": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00184.pt",
+      "sha256": "a538c788a10ad2edd1bdb51b0176366f144c19905f7eb2aa6cf28320ad2f0c18",
+      "source": "node_mixed",
+      "trajectory_id": 184
+    },
+    "185": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00185.pt",
+      "sha256": "a4b85def13edbd687f1d6143b466903b7d901fb1a638848bb0b5c7c9a1193a7f",
+      "source": "node_mixed",
+      "trajectory_id": 185
+    },
+    "186": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00186.pt",
+      "sha256": "6eb75982b9fdbcfba11bdc237ed1c98f309f8ecae64503b2398113d51d17679a",
+      "source": "node_mixed",
+      "trajectory_id": 186
+    },
+    "187": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00187.pt",
+      "sha256": "0e03fa34056bf36f6973f227e009220be71f212ae2a39950c3a6b581745d349f",
+      "source": "node_mixed",
+      "trajectory_id": 187
+    },
+    "188": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00188.pt",
+      "sha256": "4def810399fabe520d6b90ad7e770256e2075d3faaf22413c3161c47d8e04023",
+      "source": "node_mixed",
+      "trajectory_id": 188
+    },
+    "189": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00189.pt",
+      "sha256": "a46840865fd65985e5930e221e6a612470fe03d723bbda570d854ee29fa9b12b",
+      "source": "node_mixed",
+      "trajectory_id": 189
+    },
+    "190": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00190.pt",
+      "sha256": "c8cc75f7e605218b03f6436b0f4ff915ea029c147dbcd7e9e2dd0751c233539d",
+      "source": "node_mixed",
+      "trajectory_id": 190
+    },
+    "191": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00191.pt",
+      "sha256": "a5484353c344b8819c59f5dccfa2dab52b0b710202b6fe8c8c0fe1f5b8d48e80",
+      "source": "node_mixed",
+      "trajectory_id": 191
+    },
+    "192": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00192.pt",
+      "sha256": "78cad69c733d4754481c89a93ff2a6114bd724201f7ef67dd1b97ce8effc7d80",
+      "source": "node_mixed",
+      "trajectory_id": 192
+    },
+    "193": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00193.pt",
+      "sha256": "bd146a2950676d9a817ec0b181dfbd15a2c0c8c86ae9a4ab878e8796b609b35c",
+      "source": "node_mixed",
+      "trajectory_id": 193
+    },
+    "194": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00194.pt",
+      "sha256": "f2608547fce57db5b500a7e3d67bbd1afec87a7820834b23e91c638c32d6d80b",
+      "source": "node_mixed",
+      "trajectory_id": 194
+    },
+    "195": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00195.pt",
+      "sha256": "6cecef66beccd14967ebf93ef681f6a86edc48a37c1767801d6e209f32ad3cf1",
+      "source": "node_mixed",
+      "trajectory_id": 195
+    },
+    "196": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00196.pt",
+      "sha256": "809e9c15632b21417b772b793be9b7adf9c911d901ca4d70f169e051c08b5578",
+      "source": "node_mixed",
+      "trajectory_id": 196
+    },
+    "197": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00197.pt",
+      "sha256": "0d1815203f4803fcd770c164323b431fda67d8798b516abba9b9beed77437388",
+      "source": "node_mixed",
+      "trajectory_id": 197
+    },
+    "198": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00198.pt",
+      "sha256": "764cf39d8cc8fcf6137024a9af7453b9de425e680d832900b9c14fd46407e92b",
+      "source": "node_mixed",
+      "trajectory_id": 198
+    },
+    "199": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/trajectories/network_00199.pt",
+      "sha256": "441a4ee2220945ec6e42a989673ff257c51f9ae27c30ce322744b09114f4e00d",
+      "source": "node_mixed",
+      "trajectory_id": 199
+    }
+  },
+  "stiffness_mixed": {
+    "100": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00100.pt",
+      "sha256": "857f0301bd9dcec03e34e53bb03d42e727652edc3abd5c9caa844e745c5d98cd",
+      "source": "stiffness_mixed",
+      "trajectory_id": 100
+    },
+    "101": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00101.pt",
+      "sha256": "65670349f3d2d80557ee0f513b083f855354b747aa8a331a63feae4589450ab3",
+      "source": "stiffness_mixed",
+      "trajectory_id": 101
+    },
+    "102": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00102.pt",
+      "sha256": "70507cea26abee4ab2137c6684cc7a94f01e526dc7b3b4881968f0e21e2285d0",
+      "source": "stiffness_mixed",
+      "trajectory_id": 102
+    },
+    "103": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00103.pt",
+      "sha256": "a102e8b80c293d3d46a27965dbff58b3aaeaa87234e6f86aa135ce5a9f8f758c",
+      "source": "stiffness_mixed",
+      "trajectory_id": 103
+    },
+    "104": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00104.pt",
+      "sha256": "b248cfab090f96774718b3d7370ac1a6ec0dcea1c6a0ce19566ba0a1619697c6",
+      "source": "stiffness_mixed",
+      "trajectory_id": 104
+    },
+    "105": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00105.pt",
+      "sha256": "bd408b5cdb3e7386bf2221668c15a97eb4fecd66d93c83b6e4c975ee9d4d1f84",
+      "source": "stiffness_mixed",
+      "trajectory_id": 105
+    },
+    "106": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00106.pt",
+      "sha256": "69338456f148a829355c3479d809cce620ef8d2ffa21bf242bca0d2726b26d82",
+      "source": "stiffness_mixed",
+      "trajectory_id": 106
+    },
+    "107": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00107.pt",
+      "sha256": "074a038308293b9c48f65fae89b8241af8251c741304bb8b4323ca53b4ee490c",
+      "source": "stiffness_mixed",
+      "trajectory_id": 107
+    },
+    "108": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00108.pt",
+      "sha256": "15fdcaef90433820b4ff8e5f37359acc4366611c76ef0b5118378761953c1da2",
+      "source": "stiffness_mixed",
+      "trajectory_id": 108
+    },
+    "109": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00109.pt",
+      "sha256": "76b1754f1bdee5ccebaef4fb08890d56ad6715b0886a5b033496c9e109f16410",
+      "source": "stiffness_mixed",
+      "trajectory_id": 109
+    },
+    "110": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00110.pt",
+      "sha256": "3a4729e48450ef234cbf0c1a85d63892da15cbfc0846476a92a22249f239f8ac",
+      "source": "stiffness_mixed",
+      "trajectory_id": 110
+    },
+    "111": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00111.pt",
+      "sha256": "bd85afa5d4c36c313acf01738edc724656258949914abbd7411e22c29bbb729b",
+      "source": "stiffness_mixed",
+      "trajectory_id": 111
+    },
+    "112": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00112.pt",
+      "sha256": "a18fac5d508c1d80531393094aa1665f9fc94fca1fbed79e9706d52274d91623",
+      "source": "stiffness_mixed",
+      "trajectory_id": 112
+    },
+    "113": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00113.pt",
+      "sha256": "b0691e3d2348bbecc3d5081f2c1410a247d089c7f432fc3916bdbd9acda324f8",
+      "source": "stiffness_mixed",
+      "trajectory_id": 113
+    },
+    "114": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00114.pt",
+      "sha256": "a88a9faaf116a3b6a34eaeabf5c71a35cc4b4be57b2974c394d2322fe4b9b406",
+      "source": "stiffness_mixed",
+      "trajectory_id": 114
+    },
+    "115": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00115.pt",
+      "sha256": "9dab8bb38ae4ff7dfa14421ad524865836908f308f215dcc128f12a8d2a75517",
+      "source": "stiffness_mixed",
+      "trajectory_id": 115
+    },
+    "116": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00116.pt",
+      "sha256": "19a41b8c6a391b4ab3ebe35f908062000c51bdeb87312dc85f31f68bc4a84e34",
+      "source": "stiffness_mixed",
+      "trajectory_id": 116
+    },
+    "117": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00117.pt",
+      "sha256": "06781d966c815623105abeed7b33e62f899a779e832a8cac0f1b9fb09ec6bb8d",
+      "source": "stiffness_mixed",
+      "trajectory_id": 117
+    },
+    "118": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00118.pt",
+      "sha256": "8228e03ed8cab13ea9d745f18322ae835fb89ccae362821b1518fbda74afdba8",
+      "source": "stiffness_mixed",
+      "trajectory_id": 118
+    },
+    "119": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00119.pt",
+      "sha256": "fe1b225d92ac79a823ac39c73810823314728ec656b8e6f2781e559da394447d",
+      "source": "stiffness_mixed",
+      "trajectory_id": 119
+    },
+    "120": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00120.pt",
+      "sha256": "215f0e87713d7cac647700922426af6e15ddbc9b7c3f28a1132c20b8fd651221",
+      "source": "stiffness_mixed",
+      "trajectory_id": 120
+    },
+    "121": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00121.pt",
+      "sha256": "aff0092cb97111b1d3e5029a5a4a06e4d59f50031e3a8c4de67295233df27d9c",
+      "source": "stiffness_mixed",
+      "trajectory_id": 121
+    },
+    "122": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00122.pt",
+      "sha256": "5f59f7c3915e42c51a273d135a68cfce323948b0513738d1a9e496c01f5330b7",
+      "source": "stiffness_mixed",
+      "trajectory_id": 122
+    },
+    "123": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00123.pt",
+      "sha256": "8b65fd5cdecb3fde018c334b41c456e6bcb3418a81e023070b5dfe210d15882f",
+      "source": "stiffness_mixed",
+      "trajectory_id": 123
+    },
+    "124": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00124.pt",
+      "sha256": "98aa410176cadcbc3019c5d346e5ad68af66448a41e3999cb606f881bae240cf",
+      "source": "stiffness_mixed",
+      "trajectory_id": 124
+    },
+    "125": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00125.pt",
+      "sha256": "c0dade5d544d69f51813e944ab9c1dea5f0a796064d01e5ec03371b575c870b9",
+      "source": "stiffness_mixed",
+      "trajectory_id": 125
+    },
+    "126": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00126.pt",
+      "sha256": "2e3b7a0619a01113e41c98650b101b2be07b8cdb5c1a01c25c13f9ce97d6128a",
+      "source": "stiffness_mixed",
+      "trajectory_id": 126
+    },
+    "127": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00127.pt",
+      "sha256": "e3fd36b428834d348a8211383b907ebf81a1c9d45d49944fec996da368b380b4",
+      "source": "stiffness_mixed",
+      "trajectory_id": 127
+    },
+    "128": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00128.pt",
+      "sha256": "e58f21cbfc7633ac4d9bce819533e8d4094c7bb97ff046eeca2a774b3f7221ce",
+      "source": "stiffness_mixed",
+      "trajectory_id": 128
+    },
+    "129": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00129.pt",
+      "sha256": "ae1f497d0ccbf6be9d8a06be2d52012baa4478ea07f16aa5f9e5ded192f0097f",
+      "source": "stiffness_mixed",
+      "trajectory_id": 129
+    },
+    "130": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00130.pt",
+      "sha256": "4e8ecb0da5edd0fee40c513fbce5f2b2cdaeb4dcf0c6f2d1cec8bdf280d4e2d1",
+      "source": "stiffness_mixed",
+      "trajectory_id": 130
+    },
+    "131": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00131.pt",
+      "sha256": "7e82918957dc22999d289b70ebba591bf3c4ee1cb0ce34e00fb11b930de4e262",
+      "source": "stiffness_mixed",
+      "trajectory_id": 131
+    },
+    "132": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00132.pt",
+      "sha256": "90263c2fd9f999aaffbbf370299933fa0d1727c86867a846771948dbd3fcced8",
+      "source": "stiffness_mixed",
+      "trajectory_id": 132
+    },
+    "133": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00133.pt",
+      "sha256": "441252e9ac10bb3910cfca6cb29b9c318973a76a40b3ee06549fcf0188a88289",
+      "source": "stiffness_mixed",
+      "trajectory_id": 133
+    },
+    "134": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00134.pt",
+      "sha256": "389c206425e0a6c9c8ba285eed018b9ebce3c9a2405cf16bcbdcab73b655608e",
+      "source": "stiffness_mixed",
+      "trajectory_id": 134
+    },
+    "135": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00135.pt",
+      "sha256": "0ebcb30addef5317cd8f93ba0d59c0ac8f438f5452e539792ca2be98dd0cb2f7",
+      "source": "stiffness_mixed",
+      "trajectory_id": 135
+    },
+    "136": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00136.pt",
+      "sha256": "e5c5eff0a8f44917f2be1de283f1adb84edf15627cc53b27ea6b0c7a146ffe90",
+      "source": "stiffness_mixed",
+      "trajectory_id": 136
+    },
+    "137": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00137.pt",
+      "sha256": "675cbaa73fd57a8b6a945da124ef84a11cf574a4d579a1caa422867a60af013a",
+      "source": "stiffness_mixed",
+      "trajectory_id": 137
+    },
+    "138": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00138.pt",
+      "sha256": "8aff4fdf38c5bbf17f530ebf22db3a8d9651427e2e79497139bc67626618d5bf",
+      "source": "stiffness_mixed",
+      "trajectory_id": 138
+    },
+    "139": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00139.pt",
+      "sha256": "8556daf6074789a5932c05973310543dc18b63b2496d90803d80cd0f2796e3c9",
+      "source": "stiffness_mixed",
+      "trajectory_id": 139
+    },
+    "140": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00140.pt",
+      "sha256": "3f406eaf6591548826237c19d6c0e1c490fcb1d7734b2649d5527c21b8428928",
+      "source": "stiffness_mixed",
+      "trajectory_id": 140
+    },
+    "141": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00141.pt",
+      "sha256": "3baba9fc429b9d808c23894cbd3ce11bed91d2d405b85928cd79b7c36cde5e84",
+      "source": "stiffness_mixed",
+      "trajectory_id": 141
+    },
+    "142": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00142.pt",
+      "sha256": "5be1d73c17b44c0347f2a4da31c91066c4013277b74c27c1ad23a23e361ab514",
+      "source": "stiffness_mixed",
+      "trajectory_id": 142
+    },
+    "143": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00143.pt",
+      "sha256": "c3494555a89a28910bd2bf96a9645bbc499a48fcaad08c07cce897604da20617",
+      "source": "stiffness_mixed",
+      "trajectory_id": 143
+    },
+    "144": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00144.pt",
+      "sha256": "7a9fdd545bd2865ca2223345219270b5bc436d4dbd39f620b5795c8e1050ebbc",
+      "source": "stiffness_mixed",
+      "trajectory_id": 144
+    },
+    "145": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00145.pt",
+      "sha256": "5d0a7020c6ac982f0922f3057456f5b5f990c66186d0528415a5220432c8808c",
+      "source": "stiffness_mixed",
+      "trajectory_id": 145
+    },
+    "146": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00146.pt",
+      "sha256": "be968a0baa3e029ff1af888d5391eeb8b2c2038fbb8e0e426a07863b61b606fa",
+      "source": "stiffness_mixed",
+      "trajectory_id": 146
+    },
+    "147": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00147.pt",
+      "sha256": "68480f97181edd74a19f5e326059940cef5984b831e006a0015f4c5a0892f58d",
+      "source": "stiffness_mixed",
+      "trajectory_id": 147
+    },
+    "148": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00148.pt",
+      "sha256": "e25d1ad10a48ee8fb99b3131da9f631c12bcb509bbfdee25a8dc2ce6d6861e2d",
+      "source": "stiffness_mixed",
+      "trajectory_id": 148
+    },
+    "149": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00149.pt",
+      "sha256": "6946aa8f04505ab20527ab91bb9a5b4f793173c4430564a20529c26e8b589ad4",
+      "source": "stiffness_mixed",
+      "trajectory_id": 149
+    },
+    "150": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00150.pt",
+      "sha256": "69753476a2c0c715af3a716426408fd1a0d32e13ef0209f8c69fb3e10691006d",
+      "source": "stiffness_mixed",
+      "trajectory_id": 150
+    },
+    "151": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00151.pt",
+      "sha256": "6bf68a5d2cb1af9eeb06f445b231f0e3ef5aa84883a66c659443f0047654f762",
+      "source": "stiffness_mixed",
+      "trajectory_id": 151
+    },
+    "152": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00152.pt",
+      "sha256": "d3ce44cbe2e5515b044f71e42bf64757cc020ee2c86a31b61e42db30d870324d",
+      "source": "stiffness_mixed",
+      "trajectory_id": 152
+    },
+    "153": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00153.pt",
+      "sha256": "0b9b1b51bc53bb0414e989218d1a531f3dccffe14c715b5f79d2b17520a58ae4",
+      "source": "stiffness_mixed",
+      "trajectory_id": 153
+    },
+    "154": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00154.pt",
+      "sha256": "dfcff102e1d4f260dc713ab6dffcb724a00ef7dcad399a922a192ebf717b6b81",
+      "source": "stiffness_mixed",
+      "trajectory_id": 154
+    },
+    "155": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00155.pt",
+      "sha256": "839b63f11ffc065b7eda6a3a0b18a53f8dafc01603ceceb8db74baa62d8ac7a3",
+      "source": "stiffness_mixed",
+      "trajectory_id": 155
+    },
+    "156": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00156.pt",
+      "sha256": "23db232181b80e7f331267a9b7ba9b714115f1d1fb3bea15877d701ee57c39fe",
+      "source": "stiffness_mixed",
+      "trajectory_id": 156
+    },
+    "157": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00157.pt",
+      "sha256": "a9c38daa2381c012923947392e5b2af6849a1e83308c757ef7ef98c84c683ba8",
+      "source": "stiffness_mixed",
+      "trajectory_id": 157
+    },
+    "158": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00158.pt",
+      "sha256": "ee9bf2946576b32020fc387d8e7c00f10b62763cc9d577426ba17b398acbb631",
+      "source": "stiffness_mixed",
+      "trajectory_id": 158
+    },
+    "159": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00159.pt",
+      "sha256": "20f46dcdd9f173a61b8631f492551de2bd31f492895c6574fdfb37fd3ade058b",
+      "source": "stiffness_mixed",
+      "trajectory_id": 159
+    },
+    "160": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00160.pt",
+      "sha256": "22a4b2ada01fcc5471c3ef87f767f059f362a1f7f7d2a5de7b2d6b47b79006af",
+      "source": "stiffness_mixed",
+      "trajectory_id": 160
+    },
+    "161": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00161.pt",
+      "sha256": "2439f11cb2111635dc72e5d78d2821c465bf5e60ea02e96867426660552f866f",
+      "source": "stiffness_mixed",
+      "trajectory_id": 161
+    },
+    "162": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00162.pt",
+      "sha256": "1d4b692be2eb4d3f7673d6d2e42bd0cad58896211cd0d09870f2a275c8835d87",
+      "source": "stiffness_mixed",
+      "trajectory_id": 162
+    },
+    "163": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00163.pt",
+      "sha256": "58c1c4c9938371298d5abd2c3556c177c47d5005ae5a86a9df3ec6b951a54430",
+      "source": "stiffness_mixed",
+      "trajectory_id": 163
+    },
+    "164": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00164.pt",
+      "sha256": "d80a823b181373e73634ba0db7ee3682d3e0856e6686e936050f5c82e16e3308",
+      "source": "stiffness_mixed",
+      "trajectory_id": 164
+    },
+    "165": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00165.pt",
+      "sha256": "ebb540f648ce22c2f16b539cb48d14f19679dbe88b97e892d889f33d7d2f636d",
+      "source": "stiffness_mixed",
+      "trajectory_id": 165
+    },
+    "166": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00166.pt",
+      "sha256": "8b1f0adf110df4e1a2c1909169d880ee94cb1fffc2e56abb4bb5d5ac981a348e",
+      "source": "stiffness_mixed",
+      "trajectory_id": 166
+    },
+    "167": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00167.pt",
+      "sha256": "f71d008a4f42c00ffa26851ea641ab2a50425cda199603371a9db5831e4fa2e4",
+      "source": "stiffness_mixed",
+      "trajectory_id": 167
+    },
+    "168": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00168.pt",
+      "sha256": "acce81047edf74fac8644d680989679d07c87649822eadd8d22a5cc9b15a6385",
+      "source": "stiffness_mixed",
+      "trajectory_id": 168
+    },
+    "169": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00169.pt",
+      "sha256": "1791b8241deabe96cd448ed381b88cc0229309987afd37aacb0efaf1337a8a7f",
+      "source": "stiffness_mixed",
+      "trajectory_id": 169
+    },
+    "170": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00170.pt",
+      "sha256": "922e6aa322a5873c01924d5cb72dfcd04661214380fe6ffae69bddb81c24a3de",
+      "source": "stiffness_mixed",
+      "trajectory_id": 170
+    },
+    "171": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00171.pt",
+      "sha256": "101a3575dc9f3e3cc473387ccc13d63abc8834f9837ea8090ec8726aaabbcad6",
+      "source": "stiffness_mixed",
+      "trajectory_id": 171
+    },
+    "172": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00172.pt",
+      "sha256": "5000ece50c8faaa2c865f63f4d8e19f8438209e43b4664b90b58282de02e63ea",
+      "source": "stiffness_mixed",
+      "trajectory_id": 172
+    },
+    "173": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00173.pt",
+      "sha256": "b8cc5e105671af3d63a676f0d4517aa895db51eb5c563a7db13e5f0823eb60c6",
+      "source": "stiffness_mixed",
+      "trajectory_id": 173
+    },
+    "174": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00174.pt",
+      "sha256": "6b8312a5789b26c961b4e326799518f43eeea024c3fb8e22baa275a836b7b7f4",
+      "source": "stiffness_mixed",
+      "trajectory_id": 174
+    },
+    "175": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00175.pt",
+      "sha256": "5b4495b192fb90b1f64a3f5a39935c145ed7801b19f908230a7c3b116bfad9be",
+      "source": "stiffness_mixed",
+      "trajectory_id": 175
+    },
+    "176": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00176.pt",
+      "sha256": "0b7186220666132d53e5e17bf557e59aeb2a6f121ba8693a28faf7ac05a23a87",
+      "source": "stiffness_mixed",
+      "trajectory_id": 176
+    },
+    "177": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00177.pt",
+      "sha256": "162196f53db446fd728dcbab212eed23506d121e4cd3237ed028cdb5adcfd24f",
+      "source": "stiffness_mixed",
+      "trajectory_id": 177
+    },
+    "178": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00178.pt",
+      "sha256": "70ee4db2c41da3f6d95dcea124d1a223ad5e688217366cb39bca2a2d5ebaff2e",
+      "source": "stiffness_mixed",
+      "trajectory_id": 178
+    },
+    "179": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00179.pt",
+      "sha256": "0c2e4da921c8edb68b74d32b36c73a9a4e555c30a0ec212309afb52e44c78d2a",
+      "source": "stiffness_mixed",
+      "trajectory_id": 179
+    },
+    "180": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00180.pt",
+      "sha256": "c886c56cc73f42d11830b5055999992f650a9a6ada84271f0734a69aa18ce32d",
+      "source": "stiffness_mixed",
+      "trajectory_id": 180
+    },
+    "181": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00181.pt",
+      "sha256": "b69db6d37690191a2c2313f5310cdcbebcccec8550c85406715fbdaa1cb0a7fb",
+      "source": "stiffness_mixed",
+      "trajectory_id": 181
+    },
+    "182": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00182.pt",
+      "sha256": "e2d17d13eafc99b4b8b8a46291592ca3c0d64e69fc248d2c4e9496737a354144",
+      "source": "stiffness_mixed",
+      "trajectory_id": 182
+    },
+    "183": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00183.pt",
+      "sha256": "463e47ec67cdc81d250b81f41349c85608154c5e1482a31deec76e442ead78b6",
+      "source": "stiffness_mixed",
+      "trajectory_id": 183
+    },
+    "184": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00184.pt",
+      "sha256": "1427349439a394f9ce4673d2592e82f9f15d6d49c9c83fb38d2d341cfd8efa81",
+      "source": "stiffness_mixed",
+      "trajectory_id": 184
+    },
+    "185": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00185.pt",
+      "sha256": "07919a1f16f5660f8db04c0ddccc7d18367c9389ca3a9003d81f140f2b868a60",
+      "source": "stiffness_mixed",
+      "trajectory_id": 185
+    },
+    "186": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00186.pt",
+      "sha256": "8311ef9f168f3f112dea09304dbb25a9c7757fb7324c1cae440ed914a9416697",
+      "source": "stiffness_mixed",
+      "trajectory_id": 186
+    },
+    "187": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00187.pt",
+      "sha256": "b61469f722b70840491559c8550237ba5ef9f064d42afc1191d82f2c3b4b12c3",
+      "source": "stiffness_mixed",
+      "trajectory_id": 187
+    },
+    "188": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00188.pt",
+      "sha256": "97aeec1bd68b458da6890a8acf4beb58b0108459fdefac79de32e441c2db6895",
+      "source": "stiffness_mixed",
+      "trajectory_id": 188
+    },
+    "189": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00189.pt",
+      "sha256": "46c6b9201053db576d21e18dcadecdeb63dada9a191610ab4384a910577eb751",
+      "source": "stiffness_mixed",
+      "trajectory_id": 189
+    },
+    "190": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00190.pt",
+      "sha256": "0141760601540bed7e2309e046e326f26d1c574e3813b81a40b8ca58ff4f116b",
+      "source": "stiffness_mixed",
+      "trajectory_id": 190
+    },
+    "191": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00191.pt",
+      "sha256": "fcd8a7e17c02eef6b708980b3f090da408abfbd7fff8402c4fd69f832fb256af",
+      "source": "stiffness_mixed",
+      "trajectory_id": 191
+    },
+    "192": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00192.pt",
+      "sha256": "f3f2142f1352fdf0b0b7d8be688f59916d8733d4c3ca29498c88e1ada6c6363c",
+      "source": "stiffness_mixed",
+      "trajectory_id": 192
+    },
+    "193": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00193.pt",
+      "sha256": "0d6992fc35fe4fed7f3f1176aed2e554d9ef44381e88e139e0d8c9bcc4b02d22",
+      "source": "stiffness_mixed",
+      "trajectory_id": 193
+    },
+    "194": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00194.pt",
+      "sha256": "66cee08894e23d3db6956412224adf885043c48ba80246739cdd351931416bb8",
+      "source": "stiffness_mixed",
+      "trajectory_id": 194
+    },
+    "195": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00195.pt",
+      "sha256": "4d6cfee8431d769da29337b84217ddaeccfd83bcd5c11a2e281549226cd715b5",
+      "source": "stiffness_mixed",
+      "trajectory_id": 195
+    },
+    "196": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00196.pt",
+      "sha256": "1c79a06a01cdecb4433f802778bd142c1c8145284688b7fd2bb9b41fcfa78bb4",
+      "source": "stiffness_mixed",
+      "trajectory_id": 196
+    },
+    "197": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00197.pt",
+      "sha256": "68dad98dbc487e83ed6ddb4b19c89e840c1abe0f43d38bb2cd7f3dbe9ae07d7e",
+      "source": "stiffness_mixed",
+      "trajectory_id": 197
+    },
+    "198": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00198.pt",
+      "sha256": "f7d17d9de9b5d5d918eface07c56dfedc74b1e6f7ff85d22f71b614ec7ba39c8",
+      "source": "stiffness_mixed",
+      "trajectory_id": 198
+    },
+    "199": {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/trajectories/network_00199.pt",
+      "sha256": "55a1980b0e7a9e20e0748db8222f582b79c014aadcfbcc1a648ea4ac8dbf8e62",
+      "source": "stiffness_mixed",
+      "trajectory_id": 199
+    }
+  }
+}

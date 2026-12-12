@@ -1,0 +1,21 @@
+{
+  "study": "mixed200_reduced_full_rollout",
+  "question": "Does task-aligned full-200 autonomous physical-position training recover stiffness-mixed response, and does updating the AE help beyond propagator-only training?",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "arms": ["frozen_ae", "joint_ae"],
+  "baseline_ae": "notebooks/results/mixed200_reduced_temperature_ae/h499_d2_raw_s123/ae.pt",
+  "baseline_ae_sha256": "59f5ce7243de9dfc6c5532d1a6df420694e4416a4ae7f69549f876ed621acd17",
+  "baseline_prop": "notebooks/results/mixed200_reduced_prop_focus/h1_k8/model.pt",
+  "baseline_prop_sha256": "6babc48e8847ee54a88d79c5d643c8e8bfed3eef1e636520136875de86e04c52",
+  "split": "notebooks/results/mixed200_horizon_count/split.json",
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "matched_frozen_code": "notebooks/results/mixed200_reduced_matched_rollout/code_v1",
+  "matched_code_manifest_sha256": "72f4d1f9e143ff3d1b475d4ba1882fae88c2449b9e1065324b9d33aaed87dacc",
+  "base_frozen_code": "notebooks/results/mixed200_ae_denoise/code_v1",
+  "base_code_manifest_sha256": "191cd2e791cb4da54e6f17d038eb565e5db20a9232aacff9f242962b8f528085",
+  "train": {"seed": 123, "passes": 200, "batch_graphs": 8, "updates_per_pass": 5, "position_frames": [20, 50, 100, 150, 200], "adam_prop_lr": 0.0001, "adam_joint_ae_lr": 0.00001, "weight_decay": 0.00001, "gradient_clip": 1.0},
+  "checkpoint": {"validation_frames": [50, 100, 200], "every_passes": 5, "include_initial": true, "relative_improvement": 0.000001, "criterion": "equal-source mean autonomous physical-position MSE over all 20 validation networks per source and three frames"},
+  "evaluation": "Development IDs80..119/source only. AE observed-path reconstruction and autonomous rollout scored separately on physical positions at horizons50/100/150/200 using the registered fixed-frame0 q0.1 boundary time-OLS estimator. Save full paths, source metrics and valid/total counts. Final IDs>=120 untouched.",
+  "boundary": "No temperature, source, time, p-ratio, strain, or future observed latent inputs. No response loss or checkpoint selection. Both arms begin with identical 2D reference16 AE and 64-wide one-step propagator; train-only normalizers and latent statistics fixed. Seed physical frames0/1 exactly; encode frame1 and static reference only; recursively predict frames2..200 without detachment or teacher forcing. Future decoded normalized-displacement MSE only, equal graph/frame/xy weighting. Frozen arm updates propagator only; joint arm updates AE and propagator.",
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "24:00:00"}
+}

@@ -1,0 +1,74 @@
+{
+  "absolute_k_route_sha256": "ebec331b196b2481ee3f13d162729deb9c4a73d11e55b040039470f74e248a0e",
+  "ae_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "arms": [
+    "node_then_K_zero_fast"
+  ],
+  "budget": "120 additional full sweeps and max18000 additional attempted nodes per network, stop at cap or first full sweep with no node or K acceptance. Freeze additional60/120 endpoints (total300/360), carry early stop. Count node/K attempts, accepts, bound hits, Q calls/runtime, geometry certifications.",
+  "calibration_paths_sha256": "c4cae0e740f9c6d845b9f7d58963755ce30ef3f85315469a1ef6f3b23ce99d44",
+  "calibration_sha256": "4433f58f7669a74e17180cad4c6f6bed27942507e3f619a9e1c3fe2b1dd22279",
+  "claim_boundary": "Exploratory continuation of all three predetermined ML zero-K sweep240 terminals. Engineering decisions are ML-only; LAMMPS final verification follows a global freeze. No new scientific objective, controls or model.",
+  "completed_parent_stage_sha256": {
+    "115": "001462cbc05d7dc85b42576c5463d1898f2d6926459b5c056fa96540e3d1c6a0",
+    "85": "6dc7f84d4f7cb7ad0bfc65084f887acea6a07c2a8be7e536c3a3410b0fb848df"
+  },
+  "endpoints": [
+    "sweep300",
+    "sweep360"
+  ],
+  "final_selection": "Freeze all six new edited endpoints and three original conditions globally before paired final-only LAMMPS. Report all nine conditions and failures; no physical feedback into search.",
+  "ids": [
+    85,
+    107,
+    115
+  ],
+  "incremental_audit_result_sha256": "bc39916de148c6cfe09ec0ffc1906251b6876330379db2c8b9715f0e6ad7a7a1",
+  "incremental_checker_sha256": "e30ac3680c7ce6307302a8dff2007619115a0a4802379ccbd76921d01ba781c6",
+  "joint_optimizer_sha256": "26c18f3b7ce8f90e4cf60baea81ab9be35b6dc32744b1873dbbc7166b4730c4a",
+  "manifest_sha256": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "optimizer": "Same frozen AE40/propagator Q, node ranking, full/x/y fallback, .01 original mean-rest max step with 8 halvings, after-every-node independent physical spring K update .001 original mean-K max step with 8 halvings. Original-relative K bounds [0,K0+.2 meanK0]. Strict original-to-current and incremental periodic geometry; node proposal calls certified affected-spring checker, final raw/rounded designs use frozen full baseline.",
+  "parent_job_ledger_sha256": "88c32be43f1c8f0e6ef73cf9397b8be58258e533023892b7a579285dfdfa2900",
+  "parent_original_source_sha256": {
+    "115": "9a507260112d148bca86c42d66f6a8d6f10e34e01c6580e120b1e0e5b2921442",
+    "85": "ddc4f711f5ed4d1549869e0be80d59613cee91cb5893f71dfe46061a68a94941"
+  },
+  "parent_stage_jobs": {
+    "107": "4874589.zeus-master",
+    "115": "4874590.zeus-master",
+    "85": "4874588.zeus-master"
+  },
+  "propagator_sha256": "ca71a47de361316887add56f1d31d99e4b6c977252306c0c7e81659ec1382b2d",
+  "question": "Does continuing every predetermined zero-K-bound ML terminal with exact certified affected-spring geometry yield further objective improvement at the same frozen science recipe?",
+  "resources": {
+    "collector": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "freeze_parent": {
+      "cpus": 1,
+      "memory_gb": 8,
+      "walltime_hours": 1
+    },
+    "merge": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "physical": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "place": "free:shared",
+    "queue": "mendels_q",
+    "stage": {
+      "cpus": 4,
+      "memory_gb": 16,
+      "walltime_hours": 72
+    }
+  },
+  "source": "node_low",
+  "split": "heldout_development",
+  "start": "All three raw zero_v1 sweep240 position and physical K deltas, including exact zero K. Freeze and hash parent stage/receipt copies after 107 completes, before any new optimization. No physical result selects a start.",
+  "study": "ae40_coordinate_joint_zero_fast_v1",
+  "verification": "Paired original thermal seeds, 51 frames0..50 at200 MD cadence, original fixed boundary side strain OLS10..50, all51-frame geometry audit.",
+  "zero_exporter_sha256": "cd3796e22b91092aee4f37dcfed53b68f49e2322374a1ca98e2cf41235398ae2"
+}

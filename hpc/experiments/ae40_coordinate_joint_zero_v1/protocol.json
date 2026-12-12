@@ -1,0 +1,71 @@
+{
+  "absolute_k_route_sha256": "ebec331b196b2481ee3f13d162729deb9c4a73d11e55b040039470f74e248a0e",
+  "ae_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "arms": [
+    "node_then_K_zero"
+  ],
+  "audit": "Targeted export audit ID85: one graph edge per physical spring; old additive graph route residual 3.827514648557795e-7 at physical K=0; scoped exporter parses exact zero with unchanged topology/rest. No new model training or broad smoke.",
+  "budget": "120 additional full passes and max18000 additional node attempts per network. Stop at cap or a complete sweep without node or K acceptance. Freeze additional60/120 endpoints (total180/240); carry early stop with flag. Count node/K attempts and acceptances, objective calls/runtime, bound-hit attempts, exact zero physical and exported K counts.",
+  "calibration_paths_sha256": "c4cae0e740f9c6d845b9f7d58963755ce30ef3f85315469a1ef6f3b23ce99d44",
+  "calibration_sha256": "4433f58f7669a74e17180cad4c6f6bed27942507e3f619a9e1c3fe2b1dd22279",
+  "claim_boundary": "Exploratory continuation of all three predetermined development ML terminals after parent verification; no held-out reliability claim. The only deliberate change from long bounded-K joint arm is lower K bound and exact-zero graph/export implementation.",
+  "comparison_effects_sha256": "2c628ba393555991e2eea07a5f02c10d610ddb5d61a6f2661ab824d6acefa1fe",
+  "comparison_frozen_designs_sha256": "eede32e96cbf7a7fe78359b5807456015c4d5d1c2da6b86a529821edbe7bd9c8",
+  "comparison_global_freeze_sha256": "1e27c8997fe77429945c73a015465537c86d83c46a72c46431740e0c7cd724c7",
+  "comparison_physical_completion_sha256": "77d65d3208b1ab2fc94860f682d27f36d0e314b27936cc661b43ec7f9ab027b6",
+  "controls": "Reuse completed coordinate_joint_long_v1 nodes_only and bounded node_then_K physical results by pinned artifacts; no control search or physical rerun. Pair same IDs/endpoints descriptively.",
+  "endpoints": [
+    "sweep180",
+    "sweep240"
+  ],
+  "final_selection": "Freeze all six new edited endpoints and three pristine originals globally before LAMMPS; report all nine and failures. No physics feedback or selection.",
+  "ids": [
+    85,
+    107,
+    115
+  ],
+  "joint_optimizer_sha256": "26c18f3b7ce8f90e4cf60baea81ab9be35b6dc32744b1873dbbc7166b4730c4a",
+  "manifest_sha256": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "model_and_objective": "Frozen AE40 seed123+count40 delta-MLP64; edited original frame0 and live static context, autonomous50 steps, fixed response-calibrated high-minus-low latent projection mean at frames1/5/10/20/50. No expert response in model inputs/training loss.",
+  "optimizer": "Reuse exact long_v1 node ranking, full/x/y fallback, .01 original mean rest max step, 8 halvings, original-to-current/incremental periodic crossing geometry, fixed boundary and incident rest updates. After every node attempt independent physical-spring K negative-gradient update .001 original mean K max absolute step, 8 halvings; K clipped to [0,K0+.2 meanK0]. Node and K each require Q decrease>1e-12. Keep all springs/edges even at K=0. Use study-scoped absolute physical K0+deltaK in every stored graph edge and static context, preventing float32 original graph K residual at physical zero.",
+  "parent_effects_sha256": "0985d39738fe4f3745ac131aa7bdfa22f274b0eee895f4ced130c0b9a26c9109",
+  "parent_frozen_designs_sha256": "f6a7878c6dfc94baa8008319a4fba408e4804f1ecce10466eecc63bcae201ec7",
+  "parent_global_freeze_sha256": "1d754c690acd819b9a969b9ed0fd1bb05460e68566fc4bcbfe8b33ff9b54d5ed",
+  "parent_physical_completion_sha256": "bc726a62921639a6ecfc44dcfcdabd5d469c295b058e1a61b023fa0ecf835828",
+  "parent_stage_sha256": {
+    "107": "d350d533cfbf4e2c1fc20a6aab37768f42d3f0ffcc19363d11f176bbf2ee46b8",
+    "115": "53cc4bb3088780dc7a753ba23b7d662d6b2b0da4b2f391e519dcbee0c41bc1fb",
+    "85": "96f19638027d7134096386575b0a05730ea1977eff8c9c4b958ac1132d138936"
+  },
+  "propagator_sha256": "ca71a47de361316887add56f1d31d99e4b6c977252306c0c7e81659ec1382b2d",
+  "question": "Does removing the bounded-K lower floor in otherwise identical long joint continuation reach lower or negative physical p?",
+  "resources": {
+    "collector": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "merge": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "physical": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "place": "free:shared",
+    "queue": "mendels_q",
+    "stage": {
+      "cpus": 4,
+      "memory_gb": 16,
+      "walltime_hours": 72
+    }
+  },
+  "source": "node_low",
+  "split": "heldout_development",
+  "spring_route_sha256": "e1e407cf3a78dd7dbd276897140379a1147b60f3e18b18ca27ea2792d8bee288",
+  "start": "Same raw requested_delta_xy from all three predeclared parent sweep120 designs. Original K0, original geometry/constraints, same Q. Verify old route parent Q within1e-10; record absolute-K route drift and require <=1e-5. No simulator-selected start; parent measured p descriptive only.",
+  "study": "ae40_coordinate_joint_zero_v1",
+  "verification": "Paired original thermal seeds, 51 frames0..50 at200 MD cadence, original fixed boundary side strain OLS10..50, all51-frame geometry audit.",
+  "zero_export_audit_sha256": "000eab8d626c80b02fc6b0d9fd43adcc0860a2b3298daa7730c55db858115969",
+  "zero_exporter_sha256": "cd3796e22b91092aee4f37dcfed53b68f49e2322374a1ca98e2cf41235398ae2"
+}

@@ -1,0 +1,14 @@
+{
+  "frozen_runner_sha256": "de6cd7026372ef1365405d50f65930903bc03e3f50c7b19834c239272941b5ef",
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "max_parameter_difference": 0.0,
+  "parameter_count": 67,
+  "protocol_sha256": "cd5128108f71adbac3560a2e1c005f13c94e5928e944ebcfc1c5a87eb3dd3602",
+  "python": "3.10.19 | packaged by conda-forge | (main, Oct 22 2025, 22:29:10) [GCC 14.3.0]",
+  "selected_ae_sha256": "332503562c596c2cedd0d83e560bbd7de178ae891082c52fbde929a051996503",
+  "source": "notebooks/results/paper_spatial_jepa_2d_v3/spatial_jepa_s456",
+  "source_ae_receipt_sha256": "38a9fc28a390a3b1f6bef04d32ca2b5987adf4061604c2a65949ee506ac309c4",
+  "torch": "2.8.0+cu128",
+  "warm_ae_sha256": "20b4d8103fe4b843e4d6100280bb41e457483e7dc34d143bd50e4e64174280b1",
+  "wrapper_sha256": "57aadc5e3a33ecadd70427bc0798f891e58dacca6a57095884257add563f921a"
+}

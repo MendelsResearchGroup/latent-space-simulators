@@ -1,0 +1,9 @@
+{
+  "designs_total": 1800,
+  "elapsed_seconds": 426.2176791103557,
+  "environment": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "frozen_designs_sha256": "6df57a739b680188758bacd8f87ceef595f4f73d7a2790f803764516ae494f01",
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "peak_rss_gib": 3.5504837036132812,
+  "status": "globally_frozen_before_lammps"
+}

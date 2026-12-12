@@ -1,0 +1,32 @@
+{
+  "horizon_source_sha256": "99ae8aa2173517c7b4c954d88df0ff1dc9473d3486d6faa925477045bc106ddb",
+  "horizons": [
+    100,
+    150,
+    200
+  ],
+  "ids_inclusive": [
+    60,
+    99
+  ],
+  "main_figure": "thermal_response.pdf",
+  "model_seeds": [
+    123,
+    456
+  ],
+  "parity_source_sha256": "59dc04eb4ca992bf4e3971e7e8f1666b29327c231c48ed4beb4d6ea008b66a56",
+  "supplementary_horizon_figure": "thermal_response_horizons.pdf",
+  "three_thermal_seed_bases": [
+    904297,
+    104729,
+    224737
+  ],
+  "trace_ids": {
+    "node_mixed": 62,
+    "stiffness_mixed": 77
+  },
+  "trace_selection_rule": "Lower median of six cached metadata-selected IDs per source by absolute three-run frame-200 seed-123 p error; traces themselves are original-r0 only.",
+  "trace_selection_sha256": "f9bf91561af0a4e8bc91afe230f628e33b418327ff6e1569e8e670420d5ce0dc",
+  "trace_source_sha256": "60bf286c594c6676183098fa7e5784c07e931a676f8bc96f803e56e5487d55e3",
+  "validation_only": true
+}

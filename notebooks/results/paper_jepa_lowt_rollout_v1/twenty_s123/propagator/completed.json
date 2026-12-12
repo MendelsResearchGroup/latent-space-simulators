@@ -1,0 +1,37 @@
+{
+  "absolute_improvement": 0.0001,
+  "ae_selected_sha256": "d3a23a0a2a8cb850905a0ac90a7966ed8c3b580c785f4aa9b072c5530f59d2fa",
+  "all_500_predicted_positions_finite": true,
+  "earliest_ties": true,
+  "environment": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "heldout_ids": [
+    40,
+    119
+  ],
+  "heldout_opened": true,
+  "heldout_per_network_sha256": "c19b85e82ed9b7bb1d84baed7783fd7359cc149d93c9f4b309d7bf57fa1993fa",
+  "heldout_raw_latents_sha256": "e098e14a4710a1464475c2121934e3dc33de3b7107d83a2a94f68ef6ca6ab4e3",
+  "heldout_summary_sha256": "3b04d995eb87b3cc696704acda76cd106209c5e23ba7c34b777910b6ea33bb09",
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "max_epochs": 200,
+  "patience_epochs": 20,
+  "protocol_sha256": "8f8f434c6deea48a6ba2092a1357704295f3e3356bc370ac4fe4f95252ea57b1",
+  "response_informed_selection": true,
+  "seed_count": 1,
+  "seed_sd_reported": false,
+  "selected_epoch": 4,
+  "selected_propagator_sha256": "d6c1cb8cbf5d6b6944ce8493261da97a2ee7448503f002a74d0c38d9b60fd228",
+  "selected_score": 0.8916765844668781,
+  "selection_split": "validation_ids_20_39",
+  "source_r2": {
+    "node_low": 0.9543272119434835,
+    "stiffness_low": 0.8290259569902727
+  },
+  "status": "completed",
+  "torch": "2.8.0+cu128",
+  "total_per_source": 20,
+  "valid_per_source": {
+    "node_low": 20,
+    "stiffness_low": 20
+  }
+}

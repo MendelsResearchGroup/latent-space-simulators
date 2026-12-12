@@ -1,0 +1,99 @@
+{
+  "study": "mixed200_max2k_thermal3_v1",
+  "question": "Does averaging three independently thermalized position/strain trajectories improve frozen-model physical p-ratio prediction on the existing max-2K validation networks?",
+  "scope": "Validation IDs 60..99 per source only; current max-2K mixed temperatures; no model training, selection, final-test use, or engineered designs.",
+  "source_order": ["node_mixed", "stiffness_mixed"],
+  "source_branches": {
+    "node_mixed": "mini_node_optimized_200_500",
+    "stiffness_mixed": "mini_stiff_optimized_200_1500"
+  },
+  "original_root": "/home/alexander.z/data/mini_temperature_200_1500frames_max2K/mixed",
+  "original_manifest_sha256": {
+    "node_mixed": "931962108ac971fa8fa5341128cd9450f7dd8a6a62f7fadfe8e432f1f23d77c8",
+    "stiffness_mixed": "844f8ce24e698e2f54d36c30e02ec4103d868222acfed7da711d604723b5202b"
+  },
+  "original_recipe_sha256": {
+    "node_mixed": "fe2f62c31614eca31548ff937ae007a8e2fd10856a8212cf785355c8c478c86f",
+    "stiffness_mixed": "f941b276faf196d61e214cf8936655ef6cb6ea30dfb23ff546040a93cbaca33a"
+  },
+  "generation_audit_sha256": "faf9038917496e51bd20aef3fdfd6cac42cc9b133c7ddad628910d45210b2c5e",
+  "graph_utils_source": {
+    "package_path": "/rg/mendels_prj/alexander.z/DL-course-project/.venv/lib/python3.10/site-packages/graph_utils",
+    "version": "No package version metadata used; exact source bytes are pinned.",
+    "sha256_by_file": {
+      "__init__.py": "beca98c15e2f68dd49f4c338c5f9303868f6e71e7124a8c4ea7f31cb396909ea",
+      "box.py": "759ff37b251b1ee47f336206c48ac0d3725e7c1879996dcfed73b5f7c0d70afd",
+      "convert.py": "56fb15a35bc67d4367cb77556a4de8e098a9030392dc5c592560564dc8d7cb3c",
+      "draw.py": "010fc917fb433ea2d129edc7a522567685e3ac6277432beae42cc95bd5527216",
+      "pratio.py": "3c39486956b340ca91e535ffd64dd33e170ec83ad824a64d0f8f23c6af04ff0c",
+      "rollout.py": "15955f5845c3bb1fdfeae5b3912ac79a09b58d5afc8787a65865ac80648104ae"
+    }
+  },
+  "validation_ids_inclusive": [60, 99],
+  "temperature_assignment_seed": 904297,
+  "temperature_grid_K": [0.01, 0.05, 0.1, 0.5, 1.0, 2.0],
+  "thermal_seed_bases": [904297, 104729, 224737],
+  "thermal_seed_rule": "seed_base + 1 + source_index; seed is used by both initial Gaussian velocity and Langevin thermostat",
+  "existing_seed_base": 904297,
+  "new_seed_bases": [104729, 224737],
+  "physics": {
+    "units": "metal",
+    "timestep_ps": 0.01,
+    "equilibration_steps": 20000,
+    "compression_steps": 299800,
+    "frames": 1500,
+    "dump_every_steps": 200,
+    "strain_rate_per_ps": 0.00001,
+    "last_frame_compression_fraction": 0.02998,
+    "mass": 1000000.0,
+    "angle_stiffness": 0.0,
+    "lj_active": false,
+    "thermostat_damping": 10.0,
+    "transverse_pressure": 0.0,
+    "barostat_damping": 1000.0,
+    "single_mpi_rank": true,
+    "openmp_threads": 1,
+    "input_change": "Only the two literal original seed tokens in velocity all create and fix thermostat all langevin change; archived network.lmp and all other in.compression bytes are preserved."
+  },
+  "lammps": {
+    "version_from_original_log": "LAMMPS (2 Aug 2023 - Update 3)",
+    "binary": "/rg/mendels_prj/alexander.z/DL-course-project/.runtime/lammps/bin/lmp",
+    "binary_sha256": "0f80557a681e4c72ff347ba229929471c1c0a729fdc23d4b708270314e19aa76"
+  },
+  "generation": {
+    "worker_count": 8,
+    "networks_per_worker": 20,
+    "worker_id_order": "source_order x new_seed_bases x [60..79,80..99]",
+    "outputs": "notebooks/results/mixed200_max2k_thermal3_v1/physics/<source>/seed_<base>/network_<id:05d>/",
+    "no_seed_replacement": true,
+    "retain_raw_lammps_dump_and_log": true,
+    "convert_using": "Frozen MetaForge auxetic.compression.compression_dump_to_trajectory with old trajectory frame0 only as dtype/topology/stiffness template; its positions are never used to create the new LAMMPS input.",
+    "failed_condition": "Save failure.json and keep all raw artifacts; failed seed is not replaced or scored as success."
+  },
+  "resources_provisional": {
+    "queue": "mendels_q",
+    "place": "free:shared",
+    "cpus_per_worker": 1,
+    "memory_gb_per_worker": 4,
+    "walltime_per_worker": "02:00:00",
+    "related_running_job_cap": 16,
+    "measure_first_real_worker_rss": true
+  },
+  "frozen_evaluation": {
+    "models": {
+      "ae_2d_60_terminal_sha256": "20b4d8103fe4b843e4d6100280bb41e457483e7dc34d143bd50e4e64174280b1",
+      "history_attention_seed123_selected_sha256": "476ba6ced4d4415cd256c679f561bee721181610ec4e84490418be58bdf0b604",
+      "history_attention_seed456_selected_sha256": "faa942c4c7e897f40a83def47620107ab02cc4fedd22d3cc9fbeca1273266f63"
+    },
+    "horizons": [100, 150, 200],
+    "observed_rollout_frames": [0, 1, 2],
+    "boundary_groups": "Frame-0 q=0.1 in physical coordinates, separately for each realization; same groups for its ground truth and predictions.",
+    "estimator": "Average all three physical axial/transverse strain curves by network and model, then two-intercept time OLS of the averaged curves on frames 0..h. Require >=8 finite frames and absolute fitted axial total strain >=0.001; incomplete three-realization network is invalid.",
+    "primary_comparison": "Existing single realization seed_base904297 versus three-realization position/strain-curve mean, evaluated on the common-valid networks where both approaches are valid. Also report full 40-network validity and each arm's all-valid R2. AE reconstruction ceiling separate from autonomous rollout.",
+    "diagnostic": "For each model, score the frozen r0 prediction against the three-realization mean ground-truth strain curve on the same common-valid network set. This GT-only averaging diagnostic does not change model selection or the primary comparison.",
+    "validity": "All three input realizations and their prediction/ground-truth position and strain paths must be complete and finite through the reported horizon. No network or seed is dropped for a poor physical response, and no individual-realization p-ratio validity gate is imposed before curve averaging. Apply the two-intercept OLS gate to the averaged curves.",
+    "reporting": "Source-wise physical p-ratio R2 at each horizon with valid/40 networks and common-valid counts; attention-model seed123/456 mean and sample SD, with missing or invalid outcomes retained. No averaging of per-realization p-ratios.",
+    "selection": "All models and seeds frozen before new LAMMPS generation; validation is diagnostic and no final-test use."
+  },
+  "status": "Scientific recipe approved by primary; generator freezing authorized, no physics jobs submitted"
+}

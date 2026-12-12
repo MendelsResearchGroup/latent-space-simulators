@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#PBS -N ae40_nodejoint_prep
+#PBS -q mendels_q
+#PBS -l select=1:ncpus=4:mem=16gb
+#PBS -l place=free:shared
+#PBS -l walltime=04:00:00
+#PBS -j oe
+set -euo pipefail
+cd /rg/mendels_prj/alexander.z/latent-space-simulators
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 LSS_LAMMPS_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR="/tmp/ae40-nodejoint-prep-${PBS_JOBID}"
+mkdir -p "${MPLCONFIGDIR}" notebooks/results/mini_temperature200_ae40_node_joint10/logs
+exec >"notebooks/results/mini_temperature200_ae40_node_joint10/logs/prepare_${PBS_JOBID}.log" 2>&1
+/rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python -u hpc/experiments/mini_temperature200_ae40_node_joint10/prepare.py

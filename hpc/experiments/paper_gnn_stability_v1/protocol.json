@@ -1,0 +1,178 @@
+{
+  "baseline_config": "h1_acc_w64_d4_lr1e4",
+  "baseline_repeat_config": {
+    "depth": 4,
+    "horizon": 1,
+    "lr": 0.0001,
+    "mode": "acceleration",
+    "width": 64
+  },
+  "baseline_seed123_selected_sha256": "c7bfa7061bff107817a514726b4793141dadde963e0dd49c79d1cd838ee57f6c",
+  "baseline_seed456_selected_sha256": "7f7b1ceaa6a52ecd8198dd6a864414c5e1e9b6c9071fca4cb1f8241c0d8a9d15",
+  "candidate_union": "After all original eight and new three seed123 screens complete, rank the union plus frozen old H1acc64d4 seed123 baseline by the same eligible old-temperature validation mean-source h200 p R2. Top2 repeat seeds456/786; reuse frozen baseline456 if selected. Final configuration by complete three-seed validation mean, ties fewer parameters then fixed order baseline+original8+new3. Missing or failed seed makes a finalist incomplete; no transfer selection until complete. No max2K transfer/final response used.",
+  "claim_boundary": "Development validation on previously inspected structures. New stability screen augments original tuning matrix; max2K thermal3 is reused transfer evidence only after selection, not pristine final test.",
+  "config_order": [
+    "h16_clean_w64_d4_lr3e4",
+    "h8_noise_f01_w64_d4_lr3e4",
+    "h8_noise_f03_w64_d4_lr3e4"
+  ],
+  "configs": {
+    "h16_clean_w64_d4_lr3e4": {
+      "depth": 4,
+      "horizon": 16,
+      "lr": 0.0003,
+      "mode": "acceleration",
+      "noise_factor": 0.0,
+      "width": 64
+    },
+    "h8_noise_f01_w64_d4_lr3e4": {
+      "depth": 4,
+      "horizon": 8,
+      "lr": 0.0003,
+      "mode": "acceleration",
+      "noise_factor": 0.1,
+      "width": 64
+    },
+    "h8_noise_f03_w64_d4_lr3e4": {
+      "depth": 4,
+      "horizon": 8,
+      "lr": 0.0003,
+      "mode": "acceleration",
+      "noise_factor": 0.3,
+      "width": 64
+    }
+  },
+  "data": "Reuse frozen old0.01\u20136K train/validation 500-frame cache from paper_matched_gnn60_v1; no new raw data or train/validation split.",
+  "diagnostic_sha256": "3aaa2487efc64d7aedabe9bffd99cb9d630032d9e7b601e2d3f4ad8b2d1abac1",
+  "final_transfer": "Freeze all selected checkpoints, then evaluate top configuration on existing max2K thermal3 cohort using same three observed frames, physical coordinate inversion, averaged three complete strain curves, OLS p estimator/horizons100/150/200 and valid/total counts. This cohort has previously been inspected and is a reused transfer set, not pristine final test.",
+  "loss": "Acceleration output and same train-only acc_std position loss as paper_gnn_tuning_v1, equal weight per graph/horizon. H16 clean unrolls16 steps. H8 noise factors.1/.3 add independent per-node/xy Gaussian eta1,eta2 scaled by train-only next-velocity std to local three-frame history offsets [0,eta1,eta1+eta2]; frame0 reference remains clean, future targets are clean, no noise after initial history and no teacher forcing. Full gradients.",
+  "maximum_epochs": 200,
+  "old_cache_files_sha256": {
+    "statistics": "24efddd5484f314c7e3cd520cebf9fcfa48310540b17db7bdf2db84a26cb7e98",
+    "training": "1a73b70f26b98fbf3ad440d1b7bf70ec41f537fbaaa815c5f3057d035b18b8ad",
+    "validation": "c019c5b24816d2b779c568c443e14777a4fecd53fd626e64c0ec571aa84b0d66"
+  },
+  "old_cache_receipt_sha256": "cf31d153b26199c9c8a120fa2ab3075843eb1982114ee37dba70bef818732339",
+  "old_code_manifest_sha256": "f4b453226e3533ab00b0dfbc0013a32621b78cd1f3e8b68c41b7089b8864c977",
+  "old_gnn_run_sha256": "4dd7891b6c29f801612b902fdfd1c8e54222cb805b3aa6f67bd06e634a17d86e",
+  "optimization": "Adam LR3e-4, wd1e-5, clip1, effective batch64, microbatch8; every complete window once per epoch, maximum200, same resume state and no optimizer-update cap.",
+  "prior_config_order": [
+    "h8_acc_w64_d4_lr1e4",
+    "h8_acc_w64_d4_lr3e4",
+    "h8_acc_w64_d4_lr3e5",
+    "h8_acc_w128_d4_lr1e4",
+    "h8_acc_w64_d8_lr1e4",
+    "h8_acc_w32_d2_lr1e4",
+    "h1_acc_w128_d4_lr1e4",
+    "h8_vel_w64_d4_lr1e4"
+  ],
+  "prior_configs": {
+    "h1_acc_w128_d4_lr1e4": {
+      "depth": 4,
+      "horizon": 1,
+      "lr": 0.0001,
+      "mode": "acceleration",
+      "width": 128
+    },
+    "h8_acc_w128_d4_lr1e4": {
+      "depth": 4,
+      "horizon": 8,
+      "lr": 0.0001,
+      "mode": "acceleration",
+      "width": 128
+    },
+    "h8_acc_w32_d2_lr1e4": {
+      "depth": 2,
+      "horizon": 8,
+      "lr": 0.0001,
+      "mode": "acceleration",
+      "width": 32
+    },
+    "h8_acc_w64_d4_lr1e4": {
+      "depth": 4,
+      "horizon": 8,
+      "lr": 0.0001,
+      "mode": "acceleration",
+      "width": 64
+    },
+    "h8_acc_w64_d4_lr3e4": {
+      "depth": 4,
+      "horizon": 8,
+      "lr": 0.0003,
+      "mode": "acceleration",
+      "width": 64
+    },
+    "h8_acc_w64_d4_lr3e5": {
+      "depth": 4,
+      "horizon": 8,
+      "lr": 3e-05,
+      "mode": "acceleration",
+      "width": 64
+    },
+    "h8_acc_w64_d8_lr1e4": {
+      "depth": 8,
+      "horizon": 8,
+      "lr": 0.0001,
+      "mode": "acceleration",
+      "width": 64
+    },
+    "h8_vel_w64_d4_lr1e4": {
+      "depth": 4,
+      "horizon": 8,
+      "lr": 0.0001,
+      "mode": "velocity",
+      "width": 64
+    }
+  },
+  "prior_tuning_job_ledger_sha256": "efa49c45c6844181d519698acf591aed76f42b85adae352dcc2ae6726de3b1ef",
+  "prior_tuning_protocol_sha256": "969ab32c10a2d859d05d75cc41de317b3f8ec48a3e254d6e3127720b7d18f150",
+  "prior_tuning_snapshot_hashes_sha256": "45fdccb4a462219b9f1f22a31885529b1ff9f5bfa78d7cbe8c6f6a05c8ca9ef8",
+  "question": "Do longer autonomous training or noisy initial history stabilize direct-GNN physical response on old-temperature validation?",
+  "repeat_execution": "If a prior-tuning or baseline config is a finalist, repeat in the new stability study output with its original loss and microbatch (H8 2, H1 16); new stability configs use microbatch8. All use effective batch64 and same old cache/validation. Existing original tuning results remain untouched.",
+  "repeat_seeds": [
+    456,
+    786
+  ],
+  "resources": {
+    "place": "free:shared",
+    "preflight": {
+      "cpus": 8,
+      "memory_gb": 16,
+      "walltime_hours": 1
+    },
+    "queue": "mendels_q",
+    "screen": {
+      "cpus": 8,
+      "memory_gb": 16,
+      "walltime_hours": 72
+    }
+  },
+  "screen_seed": 123,
+  "sources": [
+    "node_mixed",
+    "stiffness_mixed"
+  ],
+  "split": {
+    "final_test_used_for_selection": false,
+    "train_ids_per_source": [
+      0,
+      59
+    ],
+    "validation_ids_per_source": [
+      60,
+      99
+    ]
+  },
+  "study": "paper_gnn_stability_v1",
+  "training_starts": {
+    "h16": [
+      2,
+      483
+    ],
+    "h8": [
+      2,
+      491
+    ]
+  },
+  "validation_selection": "Every two epochs plus epoch0: autonomous physical p R2 through h200, equal mean of node/stiffness source R2 on old validation IDs60\u201399; 40/40 true/pred valid per source required, >1e-4 strict improvement, earliest tie; ReduceLROnPlateau factor.5 patience3 after first eligible, early stop20 epochs after best eligible, max200. Response-informed validation only. Validation has no history noise."
+}

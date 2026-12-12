@@ -1,0 +1,26 @@
+{
+  "study": "mixed200_horizon_count",
+  "question": "How do mixed-temperature training-network count and observed training horizon affect autonomous response prediction through frame 200?",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "split": {
+    "train_pool_ids": [0, 59],
+    "temperature_balanced_shuffle_seed": 20261015,
+    "train_counts_per_source": [10, 20, 40],
+    "validation_ids": [60, 79],
+    "development_ids": [80, 119],
+    "reserved_final_ids_start": 120
+  },
+  "training_last_frames_inclusive": [50, 100, 200],
+  "model": "2D reference16 MP2 AE and frozen one-step deltaMLP, with a 4D central control",
+  "tasks": "seed123 2D full 3x3 count/horizon matrix; seeds456,786 2D central 20/H100 replications; seed123 4D central control",
+  "selection": "Position-only AE validation and one-step latent-delta validation on the same training prefix; no p-ratio, strain, temperature, or source-label input/loss/selection",
+  "evaluation": {
+    "frames": [0, 200],
+    "horizons": [10, 20, 50, 75, 100, 150, 200],
+    "primary_estimator": "Physical fixed-frame0 q=0.10 boundary groups; two separate intercept OLS fits of normalized x/y boundary strains against frame index 0..h; p=-slope_y/slope_x; >=8 finite frames and |fitted axial span|>=0.001",
+    "secondary_estimator": "Physical fixed-frame0 q=0.10 endpoint p-ratio at each horizon",
+    "modes": ["ae_reconstruction", "autonomous_delta_mlp", "teacher_forced_one_step"],
+    "noise_diagnostics": ["truth_prefix_vs_true_full_h200", "predicted_prefix_vs_true_full_h200"]
+  },
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "08:00:00", "array_concurrency": 4}
+}

@@ -1,0 +1,3 @@
+# Frozen receipts and notebook inputs are verified byte for byte.
+notebooks/results/** -text
+docs/snapshots/**/artifacts.sha256.gz binary

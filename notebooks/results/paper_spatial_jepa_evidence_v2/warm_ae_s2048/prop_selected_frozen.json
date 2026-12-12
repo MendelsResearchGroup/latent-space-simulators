@@ -1,0 +1,7 @@
+{
+  "checkpoint_sha256": "fa296b24229de66b04dad015222c4a88263cfb0df13f5aad64c19ef006402161",
+  "heldout_evaluated": false,
+  "response_informed_validation_selection": true,
+  "selected_epoch": 60,
+  "validation_h200_mean_r2": 0.7435783526931043
+}

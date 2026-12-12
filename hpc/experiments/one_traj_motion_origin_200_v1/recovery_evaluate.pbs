@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+#PBS -N otm200_recover
+#PBS -q mendels_q
+#PBS -l select=1:ncpus=8:mem=16gb
+#PBS -l place=free:shared
+#PBS -l walltime=06:00:00
+#PBS -j oe
+set -euo pipefail
+cd /rg/mendels_prj/alexander.z/latent-space-simulators
+export LSS_PROJECT_ROOT=/rg/mendels_prj/alexander.z/latent-space-simulators
+export PYTHONPATH="${LSS_CODE_ROOT}/src:${LSS_CODE_ROOT}"
+export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR="/tmp/otm200-recover-${PBS_JOBID}"
+mkdir -p notebooks/results/one_traj_motion_origin_200_v1/recovery_v1/logs
+exec >"notebooks/results/one_traj_motion_origin_200_v1/recovery_v1/logs/recover_${PBS_JOBID}.log" 2>&1
+LSS_RECOVERY_PYTHON=/rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python
+"${LSS_RECOVERY_PYTHON}" -u "${LSS_RECOVERY_CODE_ROOT}/recover_evaluation.py" check
+"${LSS_RECOVERY_PYTHON}" -u "${LSS_RECOVERY_CODE_ROOT}/recover_evaluation.py" evaluate
+exec "${LSS_RECOVERY_PYTHON}" -u "${LSS_RECOVERY_CODE_ROOT}/recover_evaluation.py" collect

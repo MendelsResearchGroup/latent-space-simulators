@@ -1,0 +1,22 @@
+{
+  "study": "ae40_highp_autonomous_vs_observed_v1",
+  "question": "Can autonomous frozen AE40/delta rollout guide initial node edits better than original observed-path AE encoding on three high-positive node_low development networks?",
+  "source": "node_low",
+  "split": "heldout_development",
+  "ids": [85, 107, 115],
+  "arms": ["rollout", "observed"],
+  "ae_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "propagator_sha256": "ca71a47de361316887add56f1d31d99e4b6c977252306c0c7e81659ec1382b2d",
+  "manifest_sha256": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "calibration_sha256": "4433f58f7669a74e17180cad4c6f6bed27942507e3f619a9e1c3fe2b1dd22279",
+  "calibration_paths_sha256": "c4cae0e740f9c6d845b9f7d58963755ce30ef3f85315469a1ef6f3b23ce99d44",
+  "selection": "Three IDs fixed before new evaluation from the prior original-p>0.1 node_low 12-network cohort; no response-based choice among this study's designs.",
+  "models": "Frozen original AE40 seed123 and its matching delta_mlp64 propagator. Historical propagator checkpoint selected by validation latent-delta loss, not physical response.",
+  "calibration": "Response-calibrated high-minus-low physical p group latent direction from original IDs60-79. At frames1/5/10/20/50 interpolate the frozen calibration path at prescribed axial progress 2e-5*frame, computed from timestep0.01, x erate-1e-5 and dump cadence200 MD steps. Both arms share these frozen directions.",
+  "objective": "Minimize mean directional latent projection at frames1/5/10/20/50. Rollout arm encodes target frame0 only and autonomously propagates with live edited reference context through50. Observed diagnostic arm encodes original observed target frames at those five times conditioned on the edited reference. Neither p-ratio nor strain enters model inputs or losses.",
+  "optimizer": "Fresh original per arm; ten group steps. Rerank top ceil(5% movable nodes) by mean per-frame gradient norm every step, node-ID tie. Normalize full negative group gradient to maximum node step .01 original mean spring rest length. Up to eight halvings; accept only original-to-current and incremental physical/model geometry feasible edits with Q improvement >1e-12; retain prior accepted edits on a blocked step. Fixed K, incident rest lengths updated. No physics feedback.",
+  "selection_rule": "Each arm's step10 cumulative design is final even if no steps accepted; no choice by physical result.",
+  "verification": "Globally hash and freeze all six final designs and three pristine originals before LAMMPS. Reuse original thermal seeds and same 51-frame 200-MD-cadence physical runs; physical boundary-strain OLS frames10-50, fixed original side groups, full51-frame geometry audit. Report each predeclared condition and failure. No revision or winner selection after verification.",
+  "diagnostic": "Record unedited autonomous latent and position-derived physical p using the frozen model as a prediction diagnostic, not an optimization gate.",
+  "resources": {"queue": "mendels_q", "place": "free:shared", "stage": {"cpus": 4, "memory_gb": 16}, "physical": {"cpus": 4, "memory_gb": 8}, "collector": {"cpus": 4, "memory_gb": 8}}
+}

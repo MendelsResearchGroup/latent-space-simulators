@@ -1,0 +1,21 @@
+{
+  "study": "mixed200_reduced_heldout_expansion",
+  "question": "Does the frozen reduced-T baseline AE stiffness parity result persist on different networks not used for this checkpoint's training or coordinate validation?",
+  "status": "evaluation_only",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "frozen_ae": "notebooks/results/mixed200_reduced_temperature_ae/h499_d2_raw_s123/ae.pt",
+  "frozen_ae_sha256": "59f5ce7243de9dfc6c5532d1a6df420694e4416a4ae7f69549f876ed621acd17",
+  "frozen_ae_job_id": 4800140,
+  "split": "notebooks/results/mixed200_horizon_count/split.json",
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "matched_frozen_code": "notebooks/results/mixed200_reduced_matched_rollout/code_v1",
+  "matched_code_manifest_sha256": "72f4d1f9e143ff3d1b475d4ba1882fae88c2449b9e1065324b9d33aaed87dacc",
+  "base_frozen_code": "notebooks/results/mixed200_ae_denoise/code_v1",
+  "base_code_manifest_sha256": "191cd2e791cb4da54e6f17d038eb565e5db20a9232aacff9f242962b8f528085",
+  "original_prefix": "notebooks/results/mixed200_reduced_matched_rollout/latent/ae_reconstruction/development/per_network_prefix.csv",
+  "original_ids": "80..119 inclusive per source, previously evaluated; preserve unchanged",
+  "additional_ids_rule": "sorted(set(range(60)) - set(split['train_ids_by_count']['20']))",
+  "additional_ids": [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 20, 21, 22, 23, 26, 27, 29, 32, 34, 35, 36, 38, 39, 40, 44, 45, 47, 49, 50, 51, 52, 55, 56, 57, 58],
+  "evaluation": "Frozen baseline AE only; no retraining, response supervision or checkpoint selection. Encode observed frames0..200; decode physical positions with saved reference scales; exact frame0 source coordinates for GT. Primary registered fixed-frame0 q.1 boundary groups, time-OLS separate strain slopes 0..h, p=-slope_y/slope_x, >=8 finite frames and abs fitted axial span>=.001. Report original40, additional40, and combined80 source-wise at horizons10/20/50/100/150/200; save additional physical positions, per-network rows, and stiffness parity original/additional/combined with equal axes and identity lines, no regression line. Test frame0 topology SHA overlap against fit/validation/original cohorts, retain and flag any duplicates; do not silently exclude. All IDs>=120 remain untouched. Additional40 are newly evaluated held-out for this checkpoint, not an untouched confirmatory final test.",
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "06:00:00", "jobs": 1}
+}

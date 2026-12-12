@@ -1,0 +1,23 @@
+{
+  "study": "paper_spatial_jepa_evidence_v2",
+  "question": "Did same-frame spatial JEPA learn a representation that improves physical autonomous response prediction over both the common warm AE and matched masked reconstruction?",
+  "arms": ["warm_ae", "masked_ae", "spatial_jepa"],
+  "seeds": [123, 456, 786, 1024, 2048],
+  "paired_seed_scope": "Propagator seeds are paired; all five use the same warm AE pretraining, so these are not independent AE pretraining seeds.",
+  "frozen_spatial_study": "paper_spatial_jepa_2d_v3",
+  "warm_cache_alias": "Reuse spatial_jepa_s456 train and validation caches only if every selected epoch-0 AE state tensor exactly equals the widened warm AE and the source receipt/hash checks pass. The warm AE is not fit again. Link shared immutable cache/statistics files without duplicating them. Its validation reconstruction metrics are a single shared AE result.",
+  "train_ids": [0, 59],
+  "validation_ids": [60, 99],
+  "heldout_ids": [100, 199],
+  "heldout_note": "Held out from training and selection in this study; these IDs may have been examined by other project studies.",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "training_frames": [0, 499],
+  "evaluation_frames": [0, 200],
+  "horizons": [50, 100, 150, 200],
+  "primary": "Autonomous physical p-ratio R2 at horizon 200, source-wise; stiffness_mixed is central to the representation question. Other horizons and AE reconstruction are secondary.",
+  "prop_recipe": "Exactly frozen paper_spatial_jepa_2d_v3.run.fit_propagator, including H8 attention, source-balanced training, Adam1e-4 weight_decay1e-5 clip1, all train starts2..491, validation autonomous h200 p-ratio R2 every two epochs, strict >1e-4 tie rule, 20-epoch patience, max200. The warm arm alone is newly fit; no heldout response is used in selection.",
+  "evaluation": "After all 15 propagator checkpoints are frozen, evaluate each on the same source IDs100..199, first201 frames. Physical-coordinate inversion and fixed-q=0.1 OLS estimator from frozen H8 evaluator. Save per-network actual/predicted p-ratios and predictions, source/horizon R2 with valid/total and true_valid counts, seed mean/sample SD, and paired per-seed JEPA minus warm/masked deltas. Report invalid trajectories and failed arms.",
+  "diagnostics": "Report selected AE epochs, exact warm parameter deltas and validation hidden MSE relative to epoch0; inspect regional loss drift. Epoch0 JEPA is explicitly no JEPA representation learning.",
+  "host": "alexz@132.68.141.139",
+  "environment": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python"
+}

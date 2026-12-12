@@ -1,0 +1,26 @@
+{
+  "study": "mixed200_ae_denoise",
+  "purpose": "Separate training trajectory duration from coordinate-target noise in 200-MD mixed-temperature trajectories, with a fixed 2D AE.",
+  "data_manifest": "notebooks/results/mixed200_horizon_count/data_manifest.json",
+  "split": "notebooks/results/mixed200_horizon_count/split.json",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "train_per_source": 20,
+  "training_last_frames_inclusive": [200, 499],
+  "validation_ids": [60, 79],
+  "development_ids": [80, 119],
+  "reserved_final_ids_start": 120,
+  "seed": 123,
+  "cells": [
+    {"train_horizon": 200, "latent_dim": 2, "target": "raw"},
+    {"train_horizon": 200, "latent_dim": 2, "target": "local_mean9"},
+    {"train_horizon": 499, "latent_dim": 2, "target": "raw"},
+    {"train_horizon": 499, "latent_dim": 2, "target": "local_mean9"}
+  ],
+  "encoder_input": "Observed raw frame normalized node displacement and current compact stored edge features; no averaging of inputs.",
+  "local_mean9_target": "Arithmetic mean of preprocessed frame0-reference normalized displacement at max(0,t-4)..min(training_last_frame,t+4) within each train/validation trajectory; target at t=0 exactly zero.",
+  "normalizers": "All arms use raw training-prefix position/node/edge statistics from exact selected train trajectories; no validation/future rows.",
+  "training": "Same canonical 2D reference16 MP2 AE, one arm-specific warmup epoch then exactly 60 uniformly weighted epochs; Adam lr 1e-4 weight_decay 1e-5, batch32, seed123; select minimum own-target source-mean coordinate validation loss among epoch0..60; retain final epoch strictly diagnostic. Epoch budget is matched but gradient-update count differs across horizons.",
+  "evaluation": "Frozen selected AE, observed-frame reconstruction only, held-out development IDs80..119; physical fixed-frame0 q=.10 side groups and each path's own frame0 spans; primary two-intercept time-OLS p=-slope_y/slope_x over0..h with >=8 finite frames and |fitted axial span|>=.001; endpoint p separate; horizons10/20/50/100/150/200.",
+  "exclusions": "No p-ratio, strain, temperature, or source ID in model inputs, losses, checkpoint selection, or normalization. No propagator or simulator feedback.",
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "36:00:00", "array_concurrency_max": 3}
+}

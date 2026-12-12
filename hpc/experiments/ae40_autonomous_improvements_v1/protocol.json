@@ -1,0 +1,57 @@
+{
+  "ae_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "arms": [
+    "baseline",
+    "direct_p",
+    "group5",
+    "local_direction"
+  ],
+  "budget": "3000 attempted node slots per arm and network, at most 20 complete movable-node sweeps. Group attempt costs its number of node slots. Stop on slot cap or no accepted full sweep; never compare successive local objectives for stopping. Count optimizer objective calls, invalid direct p, runtime, accepted edits, and node slots.",
+  "calibration_paths_sha256": "c4cae0e740f9c6d845b9f7d58963755ce30ef3f85315469a1ef6f3b23ce99d44",
+  "calibration_sha256": "4433f58f7669a74e17180cad4c6f6bed27942507e3f619a9e1c3fe2b1dd22279",
+  "constraints": "Fixed boundary atoms, fixed K, updated incident rest lengths, parent original-to-current and incremental strict geometry including periodic crossings. Full vector then x/y fallback, 8 halvings, require objective decrease>1e-12; group zero-gradient nodes stay still.",
+  "endpoints": [
+    "terminal"
+  ],
+  "final_selection": "Exactly one terminal design per arm per original, 12 designs plus three pristine originals. Freeze and hash all globally before any LAMMPS. No physics feedback.",
+  "ids": [
+    85,
+    107,
+    115
+  ],
+  "manifest_sha256": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "model": "Frozen source AE40 seed123 and count40 delta-MLP64 propagator, 50 autonomous steps from edited original frame0 and edited reference context only; no training or target future observations.",
+  "objectives": {
+    "baseline": "Mean projection at frames1,5,10,20,50 onto fixed high-minus-low normalized direction from frozen calibration top/bottom five physical-p networks. Response-calibrated downstream objective.",
+    "direct_p": "Physical-position decoded autonomous OLS10..50 p=-slope_y/slope_x, fixed original quantile .1 side IDs, frame0 edited baseline spans, canonical normalized-delta target inversion, physical half-extent and center. Reject bx>=-1e-8 per frame or nonfinite; no surrogate clamp.",
+    "group5": "Same fixed between-Q as baseline, consecutive ranked movable groups of five, final short group. Joint full gradient proposal with per-node .01 mean-rest cap.",
+    "local_direction": "At each full sweep, nearest five IDs from each calibration-only median-p half of IDs60..79 by mean squared standardized latent distance over frames1,5,10,20,50 to current autonomous path, stable ID ties. Recompute normalized high-minus-low directions, freeze for ranking, proposals, and acceptance in that sweep; report objective jump at each reset."
+  },
+  "propagator_sha256": "ca71a47de361316887add56f1d31d99e4b6c977252306c0c7e81659ec1382b2d",
+  "question": "Which of direct decoded p, coordinated five-node groups, or locally calibrated latent directions improves pristine-start autonomous engineering over fixed between-Q single-node baseline?",
+  "resources": {
+    "collector": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "merge": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "physical": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "place": "free:shared",
+    "queue": "mendels_q",
+    "stage": {
+      "cpus": 4,
+      "memory_gb": 16,
+      "walltime_hours": 72
+    }
+  },
+  "source": "node_low",
+  "split": "heldout_development",
+  "study": "ae40_autonomous_improvements_v1",
+  "verification": "Paired original thermal seeds, 51 frames0..50 at200 MD cadence; original fixed side IDs, boundary strain OLS10..50, all-frame geometry audit. Every predeclared condition and failure retained."
+}

@@ -1,0 +1,15 @@
+{
+  "question": "Does actual graph training-mode forward/backward cost depend on CPU denormal handling?",
+  "scope": "training_only_no_optimizer_or_parameter_update",
+  "seeds": [123, 456],
+  "arm": "neighbor_mp",
+  "checkpoint_epoch": 6,
+  "training_batch": "16 networks: IDs 0..7 from each source, H64; starts 2 and 250 tested separately",
+  "settings": {"threads": 6, "flush_denormal": [false, true]},
+  "warmup_forward_backward_per_condition": 1,
+  "timed_forward_backward_per_condition": 1,
+  "objective": "second value from frozen graph fit.losses(model,batch,stats,64,truncated=True)",
+  "prior_manifest_sha256": "f32dffa161be990855da4e366a3fe3a4ce1b61be991b61a9bd0d5fafc68a1ce6",
+  "prior_receipt_sha256": "f39bfbf795722903b4c7f3af9d4c6ea2b472b8cf2fcaa1a53197cc740cb8509b",
+  "resources": {"queue": "mendels_q", "place": "free:shared", "cpus": 6, "memory_gb": 16, "walltime_hours": 2}
+}

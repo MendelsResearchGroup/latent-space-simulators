@@ -1,0 +1,10 @@
+{
+  "changed_tensor_count": 63,
+  "max_abs_parameter_change_from_warm": 0.010288256220519543,
+  "representation_changed": true,
+  "response_informed_selection": false,
+  "selected_ae_sha256": "5dc61c89b5b8226acda4e16e0fb2b1cc63d8299a6d0559a34d59ffbab188e417",
+  "selected_epoch": 2,
+  "validation_hidden_mse": 0.019328798322048764,
+  "warm_ae_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0"
+}

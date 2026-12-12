@@ -1,0 +1,35 @@
+{
+  "study": "mixed200_max2k_good_paths_v1",
+  "purpose": "Post-hoc validation-only illustrations of raw 2D latent paths for frozen max-2K transfer attention seed 123; not model selection or cohort accuracy evidence",
+  "source_study": "mixed200_max2k_frozen_validation_v1",
+  "source_mode": "attention_s123",
+  "model_seed": 123,
+  "validation_ids": [60, 99],
+  "frames": [0, 200],
+  "observed_frames": [0, 1, 2],
+  "autonomous_frames": [3, 200],
+  "horizon": 200,
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "display_filter": "Both saved physical responses valid and absolute saved h200 p-ratio prediction error <= 0.05; post-hoc illustration only",
+  "display_filter_max_absolute_p_error": 0.05,
+  "expected_passing_ids": {
+    "node_mixed": [63, 65, 69, 72, 73, 74, 84, 85, 86, 98],
+    "stiffness_mixed": [61, 62, 64, 66, 68, 76, 77, 78, 80, 83, 92, 96, 99]
+  },
+  "display_rank": "Within each passing source family, ascending sqrt(mean frames3..200 ||z_auto-z_GT||^2) / sqrt(mean frames3..200 ||z_GT-z_GT_frame2||^2), raw latent units, no fitting/rotation/alignment/smoothing; earliest trajectory ID breaks exact ties",
+  "display_count_per_source": 3,
+  "source_artifact_sha256": {
+    "attention_s123_per_network": "75cd46bfbfbf28c6aa8d49d7d64a79d7cdbcc8e51d6fc06d0acf9521bc5b76a9",
+    "ae_reconstruction_per_network": "1b779889d434b9b35d420f6b854cde1bafd864fafc1534cddd193ead471cdeb8",
+    "frozen_transfer_code_manifest": "16e89728dbe3f80754ce2e5ad65774c79436cf52a6baa0b62eabfb614c050f83",
+    "frozen_trace_export_code_manifest": "12915edb03d92856bacae57e6ff34c4324eccc006301e331be8930c24e4f3ec7",
+    "aggregation_recovery_receipt": "fb6fb94e6b80f5f9e4f788e4a45fbc758cb8a42584cadf4f31d678308c1f9de0"
+  },
+  "physical_parity_absolute_tolerance": 1e-5,
+  "editorial_style_source": "src/lss/plotting.py",
+  "editorial_style_sha256": "f0eadd91db9ece54390ca533b60c5d63818eec49aa928529bf5be4f075b61408",
+  "resources": {"queue": "mendels_q", "place": "free:shared", "cpus": 4, "memory_gb": 8, "walltime": "01:00:00"},
+  "outputs": ["selection.csv", "ranked_paths.csv", "latent_paths.csv", "gallery.png", "receipt.json"],
+  "training_or_checkpoint_selection": false,
+  "final_test_used": false
+}

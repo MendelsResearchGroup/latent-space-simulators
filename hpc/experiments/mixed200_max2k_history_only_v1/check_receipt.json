@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "PBS import order resolves frozen source loader, rich rollout, and evaluator",
+    "history-only forward accepts only z[B,3,2]",
+    "paired same-seed GRU initialization and unequal recorded capacities",
+    "finite one-step and full differentiable H16 losses with nonzero GRU/head gradients",
+    "poisoned z[3:] leaves autonomous history-only future bit-identical",
+    "frozen AE parameters have no gradients",
+    "PBS log/output leaf lifecycle: logs may exist, cache and fit leaves absent"
+  ],
+  "checks_sha256": "85d503a1e9df0563ced34b941bd01c9c05984d43c4e85cf3ee397a84ca371c80",
+  "initial_state_sha256": {
+    "context_on": "dfad541050fbc4fa6baf37d9d0e9d0eea9f7dad38d1894e7190f458fe54a0fcf",
+    "history_only": "0aacdb5b11806e6014aebd2ab5d1b1ae2154d142d5245f51bad15fe656df2155",
+    "paired_gru": "3563bdce0473dd9adff12c78ca512c332280806b5be7dedb69691e9acf5976ec"
+  },
+  "no_training_or_final_test": true,
+  "parameter_counts": {
+    "context_on": 68514,
+    "history_only": 38402
+  },
+  "protocol_sha256": "047c6681d4b80cd74ffa1fad12123fec6574b643358a7e58e017d2120c09ad89",
+  "run_sha256": "0cbb86e37cf74bb7c80eeaa216edc250695ce9331c165e7aa37f02f1a9943916",
+  "status": "passed"
+}

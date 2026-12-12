@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#PBS -N paper_gnn60
+#PBS -q mendels_q
+#PBS -l select=1:ncpus=8:mem=16gb
+#PBS -l place=free:shared
+#PBS -l walltime=36:00:00
+#PBS -j oe
+set -euo pipefail
+export LSS_PROJECT_ROOT=/rg/mendels_prj/alexander.z/latent-space-simulators
+cd "$LSS_PROJECT_ROOT"
+export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="${LSS_CODE_ROOT}/dependencies/src:${LSS_CODE_ROOT}/dependencies/frozen:${LSS_CODE_ROOT}:${LSS_PROJECT_ROOT}:${LSS_PROJECT_ROOT}/src:/rg/mendels_prj/alexander.z/MetaForge/src"
+export MPLCONFIGDIR="/tmp/paper-gnn60-${PBS_JOBID}"
+mkdir -p notebooks/results/paper_matched_gnn60_v1/logs
+exec >"notebooks/results/paper_matched_gnn60_v1/logs/${PBS_JOBID}.log" 2>&1
+if [[ "$LSS_MODE" == "gnn" ]]; then
+    exec /rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python -u "${LSS_CODE_ROOT}/run.py" fit --seed "$LSS_SEED"
+fi
+if [[ "$LSS_MODE" == "latent" ]]; then
+    exec /rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python -u "${LSS_CODE_ROOT}/run_latent.py" "$LSS_SEED"
+fi
+if [[ "$LSS_MODE" == "prepare" ]]; then
+    exec /rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python -u "${LSS_CODE_ROOT}/run.py" prepare
+fi
+echo "Invalid LSS_MODE: $LSS_MODE" >&2
+exit 2

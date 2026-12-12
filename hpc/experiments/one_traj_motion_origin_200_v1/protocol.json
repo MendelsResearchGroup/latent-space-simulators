@@ -1,0 +1,80 @@
+{
+  "study": "one_traj_motion_origin_200_v1",
+  "question": "Does deformation-frame training add initial latent response ordering beyond the same graph-conditioned random/static start?",
+  "sources": ["node_low", "stiffness_low"],
+  "train_ids_per_source": [0],
+  "validation_ids_per_source": [20, 39],
+  "initial_latent_evaluation_ids_per_source": [40, 119],
+  "readout_calibration_ids_per_source": [40, 59],
+  "development_evaluation_ids_per_source": [80, 119],
+  "reserved_final_test_ids_per_source": [120, 199],
+  "cadence_md_steps": 200,
+  "frozen_evaluator_sha256": {
+    "code_v6": "fb698f6ef582c9ee2f259d25813d07d045711a24573c390ec3d0396a1032c825",
+    "code_v5": "4ee20da4c873cb6dcf2dac4c6bc59350fce9ece0b8306e3c307162f9e944d183"
+  },
+  "arms": {
+    "frame0_only": [0],
+    "short": [0, 1],
+    "full": "all integer frames 0 through 499"
+  },
+  "model_seeds": [123, 456, 786],
+  "random_initialization_control": "The exact seed-matched pre-training state is evaluated alongside every arm. No p-ratio enters training or checkpoint selection.",
+  "architecture": {
+    "class": "NodeDeltaMessagePassingReference16AutoEncoder",
+    "pos_dim": 2,
+    "node_feature_dim": 2,
+    "edge_dim": 4,
+    "hidden_size": 96,
+    "reference_dim": 16,
+    "latent_dim": 2,
+    "latent_tokens": 32,
+    "message_passing_steps": 2,
+    "node_feature_mode": "normalized_delta",
+    "edge_mode": "compact_stored",
+    "target_mode": "normalized_delta"
+  },
+  "normalization": {
+    "static_reference_edges": "Fit only on train ID0 frame0 graph from each source; do not fit on deformation frames.",
+    "dynamic_node_mean": [0, 0],
+    "dynamic_node_std": [0.01, 0.01],
+    "dynamic_edge_mean": [0, 0, 0, 0],
+    "dynamic_edge_std": [1, 1, 1, 1],
+    "target_mean": [0, 0],
+    "target_std": [0.01, 0.01],
+    "note": "Fixed dimensionless normalized-box coordinate scale, shared by all arms/seeds. Frame0 target is identically zero; its arm is a descriptive control, not a meaningful dynamic reconstruction task."
+  },
+  "training": {
+    "batch_graphs": 32,
+    "graphs_per_source_per_update": 16,
+    "sampling": "Uniform with replacement over allowed frames, source-balanced every update",
+    "objective": "Mean per-graph normalized displacement coordinate MSE",
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.00001,
+    "gradient_clip_norm": 1,
+    "validation": "Equal-source mean coordinate MSE on each arm's allowed frames only; ID20-39/source",
+    "validation_every_updates": 32,
+    "early_stop_patience_validation_checks": 20,
+    "minimum_absolute_improvement": 1e-10,
+    "max_validation_checks": 200,
+    "max_updates": 6400,
+    "tie_rule": "Earliest checkpoint; step0 eligible"
+  },
+  "post_fit_evaluation": {
+    "initial_raw_latent": "Both signed and absolute Pearson and Spearman per source/seed/arm; stronger absolute raw axis descriptive only",
+    "physical_label": "Frame499 physical endpoint p-ratio, fixed frame0 q=0.10 side groups, min-magnitude reciprocal rule",
+    "postfit_readout": "Source-specific affine p=a*z0+b*z1+c fit ID40-59, applied unchanged ID80-119; response-calibrated association only",
+    "primary_association_contrast": "Paired per-seed held-out affine readout R2 differences full-frame0_only, full-short, short-frame0_only, separately by source; report all three seeds and mean/sample SD. No response-based arm or seed selection. A frame0 zero-target result does not establish that dynamic training is necessary.",
+    "ae_reconstruction_horizons": [20, 50, 199, 499],
+    "reconstruction_scope": "Observed frame input at each horizon, decoded physical positions, same endpoint estimator, source-wise R2/MAE/valid-total",
+    "final_test": false
+  },
+  "resources": {
+    "queue": "mendels_q",
+    "place": "free:shared",
+    "fit_cpus": 8,
+    "fit_memory_gb": 16,
+    "fit_walltime_hours": 12
+  }
+}

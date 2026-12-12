@@ -1,0 +1,142 @@
+{
+  "baseline_config": "h1_acc_w64_d4_lr1e4",
+  "baseline_repeat_config": {
+    "depth": 4,
+    "horizon": 1,
+    "lr": 0.0001,
+    "mode": "acceleration",
+    "width": 64
+  },
+  "baseline_seed123_selected_sha256": "c7bfa7061bff107817a514726b4793141dadde963e0dd49c79d1cd838ee57f6c",
+  "baseline_seed456_selected_sha256": "7f7b1ceaa6a52ecd8198dd6a864414c5e1e9b6c9071fca4cb1f8241c0d8a9d15",
+  "claim_boundary": "Development validation tuning over previously inspected structures; max2K thermal3 transferred evaluation is reused and not a pristine final test. No architecture change beyond direct-GNN width/depth and output dynamics mode.",
+  "config_order": [
+    "h8_acc_w64_d4_lr1e4",
+    "h8_acc_w64_d4_lr3e4",
+    "h8_acc_w64_d4_lr3e5",
+    "h8_acc_w128_d4_lr1e4",
+    "h8_acc_w64_d8_lr1e4",
+    "h8_acc_w32_d2_lr1e4",
+    "h1_acc_w128_d4_lr1e4",
+    "h8_vel_w64_d4_lr1e4"
+  ],
+  "configs": {
+    "h1_acc_w128_d4_lr1e4": {
+      "depth": 4,
+      "horizon": 1,
+      "lr": 0.0001,
+      "mode": "acceleration",
+      "width": 128
+    },
+    "h8_acc_w128_d4_lr1e4": {
+      "depth": 4,
+      "horizon": 8,
+      "lr": 0.0001,
+      "mode": "acceleration",
+      "width": 128
+    },
+    "h8_acc_w32_d2_lr1e4": {
+      "depth": 2,
+      "horizon": 8,
+      "lr": 0.0001,
+      "mode": "acceleration",
+      "width": 32
+    },
+    "h8_acc_w64_d4_lr1e4": {
+      "depth": 4,
+      "horizon": 8,
+      "lr": 0.0001,
+      "mode": "acceleration",
+      "width": 64
+    },
+    "h8_acc_w64_d4_lr3e4": {
+      "depth": 4,
+      "horizon": 8,
+      "lr": 0.0003,
+      "mode": "acceleration",
+      "width": 64
+    },
+    "h8_acc_w64_d4_lr3e5": {
+      "depth": 4,
+      "horizon": 8,
+      "lr": 3e-05,
+      "mode": "acceleration",
+      "width": 64
+    },
+    "h8_acc_w64_d8_lr1e4": {
+      "depth": 8,
+      "horizon": 8,
+      "lr": 0.0001,
+      "mode": "acceleration",
+      "width": 64
+    },
+    "h8_vel_w64_d4_lr1e4": {
+      "depth": 4,
+      "horizon": 8,
+      "lr": 0.0001,
+      "mode": "velocity",
+      "width": 64
+    }
+  },
+  "data": "Reuse frozen old0.01\u20136K train/validation 500-frame cache from paper_matched_gnn60_v1; no new raw data or train/validation split.",
+  "final_transfer": "Freeze all selected checkpoints, then evaluate top configuration on existing max2K thermal3 cohort using same three observed frames, physical coordinate inversion, averaged three complete strain curves, OLS p estimator/horizons100/150/200 and valid/total counts. This cohort has previously been inspected and is a reused transfer set, not pristine final test.",
+  "loss": "H1 acceleration exact original standardized acceleration MSE. H8 acceleration/velocity fully autonomous eight predicted next positions from true three-frame prefix; mean squared normalized-position error equal per graph and forecast step, divided by train-only acc_std or train-only next-velocity std respectively. No p/strain/temperature inputs or training loss.",
+  "maximum_epochs": 200,
+  "old_cache_files_sha256": {
+    "statistics": "24efddd5484f314c7e3cd520cebf9fcfa48310540b17db7bdf2db84a26cb7e98",
+    "training": "1a73b70f26b98fbf3ad440d1b7bf70ec41f537fbaaa815c5f3057d035b18b8ad",
+    "validation": "c019c5b24816d2b779c568c443e14777a4fecd53fd626e64c0ec571aa84b0d66"
+  },
+  "old_cache_receipt_sha256": "cf31d153b26199c9c8a120fa2ab3075843eb1982114ee37dba70bef818732339",
+  "old_code_manifest_sha256": "f4b453226e3533ab00b0dfbc0013a32621b78cd1f3e8b68c41b7089b8864c977",
+  "old_gnn_run_sha256": "4dd7891b6c29f801612b902fdfd1c8e54222cb805b3aa6f67bd06e634a17d86e",
+  "optimization": "Adam LR per config, weight decay1e-5, clip norm1, effective batch64. Microbatch2 for H8,16 for H1. Every eligible training window once per epoch shuffled by seed, no optimizer update cap; resumable optimizer/scheduler/RNG/cursor.",
+  "question": "Can autonomous H8 position training and bounded direct-GNN capacity/LR changes improve max2K physical p prediction compared with the frozen latent pipeline?",
+  "repeat_seeds": [
+    456,
+    786
+  ],
+  "resources": {
+    "place": "free:shared",
+    "queue": "mendels_q",
+    "resource_check": {
+      "cpus": 8,
+      "memory_gb": 16,
+      "walltime_hours": 1
+    },
+    "screen": {
+      "cpus": 8,
+      "memory_gb": 16,
+      "walltime_hours": 72
+    }
+  },
+  "screen_and_repeat": "Screen eight new configs seed123 against frozen H1w64d4 seed123 by same old validation score. Choose top2 configurations; ties by fewer parameters, then fixed config order. Repeat selected configurations at seeds456 and786 (reuse frozen baseline456 if selected); final ranking uses mean source validation score averaged over three seeds, same tie rule. No max2K thermal3 or final-test response used in configuration selection. Missing or failed repeat seed makes that finalist incomplete; no final transfer is selected until all three validation seed scores exist.",
+  "screen_seed": 123,
+  "sources": [
+    "node_mixed",
+    "stiffness_mixed"
+  ],
+  "split": {
+    "final_test_used_for_selection": false,
+    "train_ids_per_source": [
+      0,
+      59
+    ],
+    "validation_ids_per_source": [
+      60,
+      99
+    ]
+  },
+  "study": "paper_gnn_tuning_v1",
+  "training_starts": {
+    "h1": [
+      2,
+      498
+    ],
+    "h8": [
+      2,
+      491
+    ]
+  },
+  "validation_selection": "Every two epochs plus epoch0: autonomous physical p R2 through h200, equal mean of node/stiffness source R2 on old validation IDs60\u201399; 40/40 true/pred valid per source required, >1e-4 strict improvement, earliest tie; ReduceLROnPlateau factor.5 patience3 after first eligible, early stop20 epochs after best eligible, max200. Response-informed validation only."
+}

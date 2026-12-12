@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#PBS -N otm200_prepare
+#PBS -q mendels_q
+#PBS -l select=1:ncpus=4:mem=8gb
+#PBS -l place=free:shared
+#PBS -l walltime=02:00:00
+#PBS -j oe
+set -euo pipefail
+cd /rg/mendels_prj/alexander.z/latent-space-simulators
+export LSS_PROJECT_ROOT=/rg/mendels_prj/alexander.z/latent-space-simulators
+export PYTHONPATH="${LSS_CODE_ROOT}/src:${LSS_CODE_ROOT}"
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR="/tmp/otm200-${PBS_JOBID}"
+mkdir -p notebooks/results/one_traj_motion_origin_200_v1/logs
+exec >"notebooks/results/one_traj_motion_origin_200_v1/logs/prepare_${PBS_JOBID}.log" 2>&1
+exec /rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python -u "${LSS_CODE_ROOT}/run.py" prepare

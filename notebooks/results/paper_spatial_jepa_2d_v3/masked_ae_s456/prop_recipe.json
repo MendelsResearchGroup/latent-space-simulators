@@ -1,0 +1,23 @@
+{
+  "arm": "masked_ae",
+  "cuda": null,
+  "frozen_h8_runner_sha256": "38c84abbc4cdfac22cc40a49f4857cabe435ed4db8039c6ac958b40992e8434a",
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "input_hashes": {
+    "selected_ae_sha256": "7e8f35add07c905fc85bed721bdf5f7a2e4905ac4b6a3b67780bca293723db88",
+    "train_cache_sha256": "b45c6c9bbad322b8c6af331ebf11fb168b8cdfb70896f91cca253fc90439d951",
+    "train_statistics_sha256": "adeab35415e762d59b2da0be1bb539495d902b03cb6b0ca490c98b5f750087f3",
+    "validation_cache_sha256": "593839db463e4dfd25a841c3ebb94904dc6bbb1b758736534542559af0301df7"
+  },
+  "manifest_sha256": "12102eb4cff1b61b4f4c6879983f48d21f80569e1f0cc6412b7911dc769fb5d5",
+  "protocol_sha256": "d7adc47f120157a3c83c33b23c9d9d3ddbb1902a989597d933ff152412bc43e7",
+  "python": "3.10.19 | packaged by conda-forge | (main, Oct 22 2025, 22:29:10) [GCC 14.3.0]",
+  "runner_sha256": "de6cd7026372ef1365405d50f65930903bc03e3f50c7b19834c239272941b5ef",
+  "seed": 456,
+  "spatial_helper_sha256": "076bfa2b1221ae4e49638ba9e9c3cf3873f2b155afe5f635a5f3ce4a2a942981",
+  "stage": "prop",
+  "study": "paper_spatial_jepa_2d_v3",
+  "temporal_data_helper_sha256": "ae7c8507ddd9bf08af9be93ade421adb6e246f8ad5b4fe2c4f19d98bd5b65ab1",
+  "torch": "2.8.0+cu128",
+  "warm_ae_sha256": "20b4d8103fe4b843e4d6100280bb41e457483e7dc34d143bd50e4e64174280b1"
+}

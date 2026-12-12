@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#PBS -N mixed200_history_fit
+#PBS -q mendels_q
+#PBS -l select=1:ncpus=6:mem=16gb
+#PBS -l place=free:shared
+#PBS -l walltime=96:00:00
+#PBS -j oe
+set -euo pipefail
+export LSS_PROJECT_ROOT=/rg/mendels_prj/alexander.z/latent-space-simulators
+cd "$LSS_PROJECT_ROOT"
+export OMP_NUM_THREADS=6 OPENBLAS_NUM_THREADS=6 MKL_NUM_THREADS=6 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="${LSS_TRANSFER_CODE}:${LSS_SOURCE_GRAD_CODE}:${LSS_EVAL_CODE}:${LSS_RICH_CODE}:${LSS_MATCHED_CODE}:${LSS_BASE_CODE}:${LSS_BASE_CODE}/src:/rg/mendels_prj/alexander.z/MetaForge/src"
+mkdir -p notebooks/results/mixed200_max2k_history_only_v1/retry_v2/logs
+exec >"notebooks/results/mixed200_max2k_history_only_v1/retry_v2/logs/${LSS_ARM}_s${LSS_SEED}_${PBS_JOBID}.log" 2>&1
+exec /rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python -u "${LSS_CODE_ROOT}/fit_history.py" fit "$LSS_ARM" "$LSS_SEED"

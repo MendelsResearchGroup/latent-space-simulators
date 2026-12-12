@@ -1,0 +1,32 @@
+{
+  "study": "mixed200_reduced_ae_adaptation",
+  "question": "Can matched warm-start adaptation of the frozen-successful 2D AE and latent propagator recover autonomous stiffness response using known temperature or a decoded-future-position training term?",
+  "claim_boundary": "Three one-seed warm-start diagnostic arms, not fresh AE training or a clean architecture superiority test. Stop after these arms; no automatic sweep or response-based model selection.",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "arms": {
+    "control": {"temperature_conditioned": false, "future_position_loss": false},
+    "temperature": {"temperature_conditioned": true, "future_position_loss": false},
+    "dynamics_aware": {"temperature_conditioned": false, "future_position_loss": true}
+  },
+  "baseline_ae": "notebooks/results/mixed200_reduced_temperature_ae/h499_d2_raw_s123/ae.pt",
+  "baseline_ae_sha256": "59f5ce7243de9dfc6c5532d1a6df420694e4416a4ae7f69549f876ed621acd17",
+  "baseline_ae_job_id": 4800140,
+  "baseline_prop": "notebooks/results/mixed200_reduced_prop_focus/h1_k8/model.pt",
+  "baseline_prop_sha256": "6babc48e8847ee54a88d79c5d643c8e8bfed3eef1e636520136875de86e04c52",
+  "baseline_prop_job_id": 4802150,
+  "prop_cache_receipt": "notebooks/results/mixed200_reduced_prop_focus/cache/cache_manifest.json",
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "split": "notebooks/results/mixed200_horizon_count/split.json",
+  "matched_frozen_code": "notebooks/results/mixed200_reduced_matched_rollout/code_v1",
+  "matched_code_manifest_sha256": "72f4d1f9e143ff3d1b475d4ba1882fae88c2449b9e1065324b9d33aaed87dacc",
+  "prop_frozen_code": "notebooks/results/mixed200_reduced_prop_focus/code_v1",
+  "prop_code_manifest_sha256": "3cbcece53e138b4d83514fac985ba91fc060383eb17a443398242b2431977f9b",
+  "base_frozen_code": "notebooks/results/mixed200_ae_denoise/code_v1",
+  "base_code_manifest_sha256": "191cd2e791cb4da54e6f17d038eb565e5db20a9232aacff9f242962b8f528085",
+  "data": "Exact20/source train IDs, raw trajectories frames0..499; validation60..79/source and development80..119/source; final IDs>=120 untouched. Temperature_K comes only from verified (source,trajectory ID) raw manifest, same .01/.1/1/2/4/6K grid. No source/strain/p/time input.",
+  "temperature_edit": "Temperature arm only: one scalar T standardized by mean/std across the 40 training networks is mapped through zero-initialized Linear(1,16,bias=False) and added to each node's h0 before encode_latent and decode; the conditioned h0 mean forms static propagator context. Expanded propagator first-layer T column is zero-initialized after copying all baseline columns/weights, giving zero-edit output parity at initialization. T is known simulation condition, not inferred. AE/base normalizers unchanged.",
+  "training": "All arms initialize identically from AE4800140 and prop h1_k8 job4802150 weights; 2D canonical architecture otherwise unchanged. Fixed32 unique integer times from rounded linspace1..491 per each of40 training networks give1280 windows/pass; 20 adaptation passes, batch32, Adam AE1e-5 and prop1e-4, weight decay1e-5, global gradient clip1, seed123. Reconstruction at observed t uses baseline standardized normalized-displacement target MSE. Latent k8 free-run loss mean_k ((pred_z(t+k)-stopgrad(true encoded z(t+k)))/frozen train dz_std)^2, no teacher forcing. For all arms seed z_t and static context are detached on the latent-loss branch, and target encodings are stop-gradient, so this branch trains only prop. In dynamics-aware arm only, add unit-weight mean decoded future-position MSE at k1,4,8 in exactly the same frozen normalized-displacement/target_std units as reconstruction, with gradients through AE seed/context/decoder and prop. Control/T AE learns reconstruction only. Frozen baseline target, node/edge/reference and train z/dz/context normalizers; T statistics train-only. No p/strain loss or input.",
+  "checkpoint": "Every adaptation epoch0..19, jointly save AE, optional T adapter, and prop at earliest relative1e-6 minimum equal-source autonomous physical-position MSE on validation60..79/source at frames50/100/200, seeded from exact observed frames0,1; no p/strain selection.",
+  "evaluation": "On development80..119/source, report AE reconstruction and autonomous two-frame rollout separately from saved physical positions using registered fixed-frame0 boundary time-OLS p-ratio at primary horizons100/150/200, source-wise valid/total and fitted axial/transverse span errors. The shared evaluator also saves diagnostic horizons10/20/50; low fitted-strain validity there does not support early-response claims. Final IDs>=120 untouched.",
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "36:00:00", "maximum_concurrent_new": 3, "total_concurrent_limit": 10}
+}

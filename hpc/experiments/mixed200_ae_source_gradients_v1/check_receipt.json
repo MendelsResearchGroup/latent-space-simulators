@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "scope": "Focused analytical checks and import/syntax gates; no data-loaded smoke job",
+  "protocol_sha256": "04079767a0eea8df5da449bf92629d1a9a0598ad25f97071001a94acb6b39d95",
+  "run_sha256": "74c4c7217a04da431f4ce1a1ce66b5f37c72df83f3f848747b34b04de6e09da9",
+  "pbs_sha256": "f34d63417b4de77116159f6d6c893aff2a4152bae653c35f2a0fb9d81a6807d8",
+  "submit_sha256": "d3450d20964d62d05b171c1a6d2fd5d0789dba6dff810cb4cff5bf4668d8a69b",
+  "checks_sha256": "270a8307e87021472f2246aa2d7bc5442bca8d83fb02f6a8dd7963f5ed50a2a1",
+  "pcgrad_frozen_module": "lss.dynamics._compat.training",
+  "pcgrad_actual_path_and_sha256_verified": true,
+  "pcgrad_cases": {
+    "opposing": [0.25, 0.75],
+    "nonopposing": [1.0, 0.5],
+    "zero": [0.5, 0.0]
+  },
+  "ordinary_mean_gradient_parity": true,
+  "python_syntax": "passed",
+  "pbs_shell_syntax": "passed"
+}

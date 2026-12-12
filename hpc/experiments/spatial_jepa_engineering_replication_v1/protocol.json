@@ -1,0 +1,49 @@
+{
+  "study": "spatial_jepa_engineering_replication_v1",
+  "question": "Do two frozen spatial JEPA seeds guide signed physical p-ratio edits on the next five IDs per source?",
+  "cohort": "IDs 105..109 per source, held out from these models' training and pilot edit optimization; fixed before outcomes, no response filter",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "ids": [105, 106, 107, 108, 109],
+  "models": {
+    "spatial_jepa_s123": {
+      "path": "notebooks/results/paper_spatial_jepa_2d_v3/spatial_jepa_s123",
+      "selected_ae.pt": "19265c181d2cfd9ab9283f0320d4cfaeabd6665fcc4bb5479e83936390b9b576",
+      "selected_prop.pt": "754c8dabd9ef2635eac86759a236cf30fb731e9dbce92a36c50c72c386dd6580",
+      "train_statistics.pt": "69af2fb8fda2b228f86aa2a597e46fd74b9ad76fbff907d2eeae9ae3f9635c39"
+    },
+    "spatial_jepa_s786": {
+      "path": "notebooks/results/paper_spatial_jepa_2d_v3/spatial_jepa_s786",
+      "selected_ae.pt": "d3656063d5035941fc9baf1c00e16f236a805df39377d6f7f76989aad1abd4b7",
+      "selected_prop.pt": "384387674b3023307d8bbd43bb3db580df0a40ab90117579efdf777e6731c5e1",
+      "train_statistics.pt": "24ede21bbad12cceaa6dfa119ac5448d99682c51f7430426c8063b3e9540b82c"
+    }
+  },
+  "history": "Frozen v1: three native observed frames; preserve displacements from frame zero on edited reference, then autonomous H8 rollout to frame 200",
+  "response": "Frozen v1: physical boundary span strain OLS with intercept on all 201 frames; p=-slope_y/slope_x, fitted axial strain <= -0.001",
+  "optimizer": {
+    "directions": ["lower", "raise"],
+    "support_fraction_movable": 0.1,
+    "max_updates": 20,
+    "max_step_fraction_mean_rest": 0.01,
+    "max_displacement_fraction_mean_rest": 0.1,
+    "max_halvings": 8,
+    "strict_improvement": 1e-8,
+    "selection": "Frozen v1 terminal feasible ML iterate; stop at first blocked update or 20; initial gradient rank, ID tie; native swept geometry gate, fixed boundaries and stiffness; update incident rest lengths"
+  },
+  "physics": {
+    "lammps": "/usr/bin/lmp",
+    "lammps_version": "4 Feb 2025",
+    "lammps_sha256": "77383b10ec3a03f886b284715dbda9c3582ea6c2cbcabaa1a0a4628d35c9af0f",
+    "data_root": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed",
+    "temperature_rule": "Read each source/ID temperature_K from trajectory frame zero and assert both native Langevin temperature tokens match it",
+    "thermal_seed_bases": [904297, 104729, 224737],
+    "seed_rule": "base+1+ID for velocity and Langevin, paired across designs",
+    "schedule": "Frozen v1 native input; run 40000 after native minimization and 20000 equilibration; dump every 200 steps; all 201 frames audited",
+    "geometry_primary": "Frozen v1 wrapped-position winding and physical crossing/overlap gate; retain all flagged failures",
+    "threads_per_lammps": 1,
+    "workers": 6
+  },
+  "final_designs": 50,
+  "final_simulations": 150,
+  "freeze": "Freeze and hash all 50 identities including failed rows, every viable network and script, before any verification; no simulator-informed proposal, stopping, or winner selection"
+}

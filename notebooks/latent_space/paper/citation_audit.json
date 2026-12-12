@@ -1,0 +1,16 @@
+{
+  "checked_on": "2026-11-03",
+  "scope": "References newly added to manuscript.tex; publication status and claim support checked against publisher or arXiv records.",
+  "references": [
+    {"key": "mendels2023", "url": "https://www.science.org/doi/10.1126/sciadv.adf7541", "status": "published, Science Advances 9, eadf7541 (2023)", "claim": "Single-system learned collective variables can guide mechanical-function modification."},
+    {"key": "salman2025", "url": "https://pubs.aip.org/aip/jcp/article-pdf/doi/10.1063/5.0282871/20712044/124115_1_5.0282871.pdf", "status": "published, Journal of Chemical Physics 163, 124115 (2025)", "claim": "Dynamical data enabled structure-property prediction from limited disordered-network examples."},
+    {"key": "shteingolts2026initialization", "url": "https://arxiv.org/abs/2605.09495", "status": "active preprint, v1; no journal publication verified", "claim": "Structure-only initialization and out-of-distribution generalization for GNN molecular dynamics."},
+    {"key": "shteingolts2026design", "url": "https://arxiv.org/abs/2609.06655", "status": "active preprint, v1; no journal publication verified", "claim": "Differentiable GNN molecular-dynamics inverse design of out-of-distribution elastic networks."},
+    {"key": "reid2018", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5816187/", "status": "published, PNAS 115, E1384-E1390 (2018); doi:10.1073/pnas.1717442115", "claim": "Disordered-network pruning as context for auxetic mechanical design."},
+    {"key": "reid2019", "url": "https://pubs.rsc.org/en/content/articlelanding/2019/sm/c9sm01241a", "status": "published, Soft Matter 15, 8084-8091 (2019); doi:10.1039/C9SM01241A", "claim": "Random-network structure and bond strengths as context for isotropic auxetic design."}
+  ],
+  "excluded": [
+    {"key": "salman2026spectral", "url": "https://arxiv.org/abs/2601.05860", "status": "withdrawn in v2 on 2026-01-21", "reason": "Author reports a code bug and incorrect presented data; removed from manuscript and bibliography."}
+  ],
+  "provenance_boundary": "The cited design papers establish scientific context, not that this manuscript's archived networks are the exact published structures. Upstream archive ancestry remains unverified."
+}

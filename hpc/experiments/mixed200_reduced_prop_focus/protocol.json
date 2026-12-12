@@ -1,0 +1,29 @@
+{
+  "study": "mixed200_reduced_prop_focus",
+  "question": "With the completed reduced-T raw 2D AE fixed, can latent history and a short free-run training loss improve stiffness-source autonomous physical response without losing node performance?",
+  "pilot": "one model seed123 per arm, four-arm factorial; no seed SD or final-test claim",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "arms": {
+    "h1_k1": {"history": 1, "loss_horizon": 1},
+    "h1_k8": {"history": 1, "loss_horizon": 8},
+    "h2_k1": {"history": 2, "loss_horizon": 1},
+    "h2_k8": {"history": 2, "loss_horizon": 8}
+  },
+  "frozen_ae": "notebooks/results/mixed200_reduced_temperature_ae/h499_d2_raw_s123/ae.pt",
+  "frozen_ae_sha256": "59f5ce7243de9dfc6c5532d1a6df420694e4416a4ae7f69549f876ed621acd17",
+  "frozen_ae_job_id": 4800140,
+  "historical_propagator": "notebooks/results/mixed200_reduced_matched_rollout/latent",
+  "historical_propagator_job_id": 4801789,
+  "historical_propagator_note": "Distinct t1..498 and one-step physical validation checkpoint rule; report separately, never as a factorial arm.",
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "split": "notebooks/results/mixed200_horizon_count/split.json",
+  "base_frozen_code": "notebooks/results/mixed200_ae_denoise/code_v1",
+  "base_manifest_sha256": "191cd2e791cb4da54e6f17d038eb565e5db20a9232aacff9f242962b8f528085",
+  "matched_frozen_code": "notebooks/results/mixed200_reduced_matched_rollout/code_v1",
+  "matched_code_manifest_sha256": "72f4d1f9e143ff3d1b475d4ba1882fae88c2449b9e1065324b9d33aaed87dacc",
+  "cache": "Single frozen-AE encoding of all train IDs20/source frames0..499, validation IDs60..79/source frames0..499, and separate development IDs80..119/source frames0..200 for post-selection AE reconstruction/autonomous scoring only. Cache has SHA256 and source/ID/frame checks; training statistics and checkpoint selection use train/validation cache only.",
+  "training": "All arms seed123, train starts t1..491 inclusive on the same 20/source trajectories (19,640 unique starts/pass), 60 full passes, batch32, Adam1e-4 weight decay1e-5, clip norm1. Frozen AE no gradients. Train-only z/dz/context mean/std. History1 canonical deltaMLP64 with static mean16 reference context. History2 minimal two-GELU hidden64 MLP on [standardized current z2, standardized previous latent difference2, standardized static context16], output standardized delta2. Loss horizon1 is standardized next-latent MSE; horizon8 is mean standardized z error over eight recursively predicted steps, no teacher forcing within the horizon. All four share starts and optimizer exposure; horizon8 has eight-step backprop compute. No temperature/source/time/strain/p inputs or losses.",
+  "checkpoint": "For every epoch0..59 select minimum autonomous physical next-position MSE on validation IDs60..79/source at rollout frames50,100,200, equal weighting per frame/network/source; earliest within relative tolerance1e-6. Seed from exact observed frames0,1 only. No p-ratio or strain checkpoint selection.",
+  "evaluation": "Development IDs80..119/source; autonomous latent frames2..200 from true observed frames0,1 only, recursively using predicted history for history2. AE reconstruction separate. Physical fixed-frame0 q0.10 side groups, post-fit OLS strain slopes 0..h with >=8 finite frames and abs fitted axial span>=.001 at h50/100/150/200. Source-wise physical p R²/MAE valid/total, axial/transverse fitted-span errors, physical coordinate MSE, saved physical paths; report node regression explicitly. Final IDs>=120 untouched. Preferred arm if any by coordinate validation only, never development p.",
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "36:00:00", "maximum_arm_concurrent": 3, "total_concurrent_limit": 10, "throttle": "fourth arm h2_k8 waits afterany h1_k1 and afterok shared cache; still runs if h1_k1 training fails"}
+}

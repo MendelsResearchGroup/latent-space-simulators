@@ -1,0 +1,13 @@
+{
+  "study": "paper_jepa_lowt_engineering_dose_v1",
+  "parent": "paper_jepa_lowt_engineering_v1",
+  "question": "How does the physical lower-p response and feasibility change when the frozen calibrated-between lower-p edit is scaled without reranking or repair?",
+  "source": "node_low",
+  "ids": [80, 119],
+  "doses": [0.5, 1, 2, 3, 4, 6, 8, 10],
+  "conditions": "Forty pristine baselines plus every dose times forty networks times one guided lower-p edit and its ten already-frozen lower-p uniform controls: 3560 requested conditions.",
+  "rule": "Start every dose from the pristine original. Apply the frozen calibrated-between negative-polarity ranking vectors at the nominal amplitude 0.05 times mean original rest length times dose. Do not inherit a reduced parent geometry factor, rerank nodes, redraw controls, change K, repair geometry, or use physics to select a dose.",
+  "reuse": "Baselines are exact parent references. A parent 1x design/result is reused only when its frozen geometry factor is 1 and an independently regenerated nominal export has the identical network hash. Every other feasible dose, including nominal 1x after a reduced parent factor, is newly frozen before any new LAMMPS verification.",
+  "failure": "Check geometry first on requested floating-point moves and again on exporter-rounded actual moves. Every infeasible requested or rounded condition remains in the planned denominator; no replacement or geometry halving.",
+  "physics": "Same exact low-T native shortened script, fixed original side OLS10-50 estimator, all-51-frame crossing/overlap audit, and ML-only freeze boundary as the parent."
+}

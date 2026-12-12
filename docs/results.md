@@ -1,5 +1,9 @@
 # Results and provenance
 
+The [2026-12-12 snapshot](snapshots/2026-12-12/README.md) separates curated
+evidence in Git from the complete local run trees. Older tracked tables that
+were absent from the PC remain available in commit `d359b2a0`.
+
 `notebooks/results/` stores split manifests, frozen recipes and source
 snapshots, source-wise tables, diagnostics, job records, and model artifacts.
 Its directory names preserve experiment identity; they do not make a recipe a

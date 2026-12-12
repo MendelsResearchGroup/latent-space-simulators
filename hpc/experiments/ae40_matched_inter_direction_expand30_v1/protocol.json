@@ -1,0 +1,107 @@
+{
+  "study": "ae40_matched_inter_direction_expand30_v1",
+  "date": "2026-10-27",
+  "question": "Across fixed node_low development IDs90–119, do the previously frozen matched-compression direction and edit rule steer physical p-ratio more reliably than equal-budget uniform random edits?",
+  "frozen_calibration": {
+    "source_study": "ae40_matched_inter_direction_v1",
+    "receipt": "notebooks/results/ae40_matched_inter_direction_v1/calibration.json",
+    "receipt_sha256": "4433f58f7669a74e17180cad4c6f6bed27942507e3f619a9e1c3fe2b1dd22279",
+    "paths_npz": "notebooks/results/ae40_matched_inter_direction_v1/calibration_paths.npz",
+    "paths_npz_sha256": "c4cae0e740f9c6d845b9f7d58963755ce30ef3f85315469a1ef6f3b23ce99d44",
+    "paths_csv": "notebooks/results/ae40_matched_inter_direction_v1/calibration_paths.csv",
+    "paths_csv_sha256": "13f54644f0725a84b63cc3b01e6dd92153bc55ec98267be90649ec90b1f79bc5",
+    "prior_protocol_sha256": "3a6cae699d510377833006c5e954ad855367d83e109796e0883fe1118c430d4d",
+    "reuse": "Read exact prior calibration paths and low/high groups without rerunning calibration or reselecting groups"
+  },
+  "source": "node_low",
+  "model": {
+    "checkpoint": "notebooks/results/mini_temperature200_bend_scaling/count40_seed123/ae.pt",
+    "checkpoint_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+    "recipe": "notebooks/results/mini_temperature200_bend_scaling/count40_seed123/recipe.json",
+    "recipe_sha256": "0f56d78bad63c33f44e630895370d1760eae3d181af06ca5678c08b191886490",
+    "description": "Frozen reference16 MP2 AE, latent2, seed123, trained40 node +40 stiffness low-T originals",
+    "new_training": false,
+    "propagator_used": false,
+    "response_inputs_or_training_losses": false
+  },
+  "data": {
+    "manifest": "notebooks/results/mini_temperature200_frames500/data_manifest.json",
+    "manifest_sha256": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+    "temperature_K": 1e-7,
+    "md_steps_between_frames": 200,
+    "observed_frames": [0, 50],
+    "calibration_ids": [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79],
+    "evaluation_ids": [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119],
+    "selection": "Fixed ascending original IDs90–119, distinct from prior engineering IDs80–89; no engineering-response screening; previously explored development cohort, not pristine final test",
+    "reserved_ids_accessed": false
+  },
+  "direction": {
+    "frames": [1, 5, 10, 20, 50],
+    "calibration_group_size": 5,
+    "calibration_response": "Fixed original frame0 q0.1 side boundary strains, separate-intercept frame-time OLS10..50, p=-slope_y/slope_x",
+    "group_rule": "Sort calibration IDs by (p, ID); lowest5 form low group, highest5 high group; freeze before ranking evaluation networks",
+    "progress": "c(t)=1-Lx(t)/Lx(0) from the original ground-truth simulation box",
+    "matching": "At each evaluation original's frame-specific c, linearly interpolate each selected calibration path in compression; common monotone-domain check; clamp only endpoint roundoff <=1e-9",
+    "vector": "d_f=normalize(mean_high z(c_f)-mean_low z(c_f)); raw absolute z, not initial-subtracted motion; no rotation, whitening, tangent projection, or direction fitting on evaluation responses",
+    "objective": "Q(delta)=mean_f d_f dot z_edited(f); d_f and original c_f remain detached and fixed",
+    "positive_expected_effect": "Higher physical p-ratio",
+    "negative_expected_effect": "Lower physical p-ratio",
+    "calibration_boundary": "Response-calibrated latent direction, not response-blind discovery; labels never alter the AE or its checkpoint",
+    "conditional_route": "Shift initial/reference and every observed position by the same node edit, update geometry-derived features with independent delta_K=0; observed motion is conditioned on, not predicted after editing"
+  },
+  "edits": {
+    "gradient_ranking": "Mean per-frame node-gradient norm; descending score then ascending node ID",
+    "signed_vector": "Mean signed per-frame gradient of the fixed-direction projections",
+    "top_fraction_of_movable": 0.05,
+    "top_count_rule": "ceil(0.05 * movable node count)",
+    "max_displacement_fraction_mean_original_rest": 0.05,
+    "relative_magnitudes": "Divide selected vectors by their global maximum node norm; preserve slotwise relative magnitudes",
+    "polarities": [-1, 1],
+    "iterations": 1,
+    "mechanics": "Only node positions change; reset incident rest lengths from edited periodic geometry; original physical spring stiffness K remains fixed, no 1/L recomputation",
+    "controls_per_polarity": 10,
+    "control_sampling": "Unique uniform groups without replacement within group from movable nodes excluding only this study's selected top nodes; no degree or boundary-margin matching; identical ordered vector multiset transplanted slotwise; same groups for both signs",
+    "control_rng": "Python random.Random(20261026 + original network ID)",
+    "baseline": "One fresh pristine-original replay per network; no simulator-selected initialization or reuse of engineered designs",
+    "designs_per_network": 23,
+    "total_planned_designs": 690,
+    "selection_rule": "Keep both signed guided edits, every predeclared control and baseline; no outcome-based winner selection or resampling"
+  },
+  "constraints": {
+    "fixed_nodes": "Original boundary mask; original measurement side IDs never re-quantiled",
+    "geometry": "Existing fixed-side physical/model length, separation, box, periodic image, planarity and swept-path constraints unchanged",
+    "amplitude": "One geometry-only factor shared by both signs and all controls per network; try1 then successive halves",
+    "minimum_factor": 0.2,
+    "failure_rule": "No network replacement or outcome-guided repair. Failure to freeze any required design blocks all LAMMPS work and is reported explicitly."
+  },
+  "verification": {
+    "global_freeze": "Hash frozen prior calibration, new rankings, rounded final networks/scripts and all690 designs before any LAMMPS; any network freeze failure prevents all physics",
+    "lammps_wrapper": "/rg/mendels_prj/alexander.z/DL-course-project/.runtime/lammps/bin/lmp",
+    "lammps_binary": "/rg/mendels_prj/alexander.z/DL-course-project/.runtime/lammps-2023/lammps/lmp",
+    "script": "Exact original network-specific low-T thermal script and seed; retain20000 equilibration and dump200; replace only compression run299800 with run10000",
+    "saved_frames": 51,
+    "fit_frames": [10, 50],
+    "physical_response": "Physical fixed-original-q0.1 boundary width/height strains, own frame0 spans, separate-intercept frame-time OLS10..50; p=-slope_y/slope_x; retain all41 frames and nondegenerate axial slope",
+    "baseline_tolerance": {"position_max_abs": 0.00001, "box_max_abs": 1e-10},
+    "trajectory_geometry": "Check all51 frames for physical spring crossing/overlap and changed periodic edge winding; any failure remains invalid in total counts",
+    "ml_diagnostic": "Re-encode every exported rounded node edit under the same observed-motion condition and record predicted deltaQ and per-frame latent shifts; never use these or physical results to change the selected edits",
+    "primary_metrics": [
+      "Guided positive delta_p>0 and negative delta_p<0, success/60 planned signed arms plus valid/total",
+      "Paired p_plus>p_minus, success/30 planned networks plus valid pairs/total",
+      "Both intended physical directions correct, success/30 planned networks",
+      "Polarity*delta_p compared with the median of10 uniform controls at the same polarity and budget"
+    ],
+    "secondary_metrics": ["Absolute delta_p versus uniform-control median", "Conditional predicted deltaQ polarity agreement"],
+    "direction_tolerance": 0.0,
+    "uncertainty": "One frozen AE seed and one original thermal seed per network; signed arms are paired, not independent networks; report new30 separately from old10, optionally pooled40 clearly as development; no model-seed or thermal-seed SD claim",
+    "feedback_prohibited": true
+  },
+  "resources": {
+    "queue": "mendels_q",
+    "place": "free:shared",
+    "rank": {"ncpus": 4, "mem_gb": 8},
+    "prepare": {"ncpus": 4, "mem_gb": 16},
+    "physics": {"ncpus": 6, "mem_gb": 8, "single_thread_workers": 6},
+    "collector": {"ncpus": 2, "mem_gb": 8}
+  }
+}

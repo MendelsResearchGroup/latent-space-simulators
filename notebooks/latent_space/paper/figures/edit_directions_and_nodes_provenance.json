@@ -1,0 +1,56 @@
+{
+  "actual_edits": "Within physical delta_xy from pooled original-ten intra/top/- row; between actual_delta_xy from frozen-designs top/- row; arrows enlarged uniformly, original geometry and nonperiodic graph edges shown",
+  "between_calibration": "Five low-p and five high-p calibration trajectories, IDs 60\u201379, interpolated at network-90 frame-5 compression progress; arrow joins high-p group mean to low-p group mean in raw z",
+  "between_design_id": "node_low_00090_002",
+  "between_node_ids": [
+    149,
+    82,
+    142,
+    49,
+    88,
+    69,
+    126
+  ],
+  "edit_polarity": -1,
+  "figure": "edit_directions_and_nodes.pdf",
+  "figure5_pdf_sha256_before_after": "f3c419502a253f8f20ae6508277c44c2fa56b31718817a4d64c3389ec6ea56b8",
+  "latent_tangent": "Frame-4 to frame-5 chord, drawn in the opposite direction at 1.3\u00d7 from frame 5 for visibility; not a physical node edit or complete objective",
+  "model_seed": 123,
+  "model_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "network_id": 90,
+  "original_network_sha256": "60190928a249519a26ef983e8eeccbb76c6e54d98e893f85a7f6dc71c3ed1980",
+  "output_sha256": {
+    "pdf": "a29b83dea99db9fae758be5767bb30c4596db7df4904f5e380e9ecf34f4fbfb4",
+    "png": "def585d9e5ac969f4cad8648b61b556202790e649118372b315cc56e82195640"
+  },
+  "physical_arrow_enlargement_factor": 20,
+  "physical_p_between_edit": -0.0308266106033911,
+  "physical_p_original": -0.029375247859248,
+  "physical_p_within_edit": -0.0319715315711019,
+  "shared_node_ids": [
+    49,
+    142
+  ],
+  "source": "Frozen AE40 node_low network 90; frame-5 top row illustrates opposite directions for two distinct objective constructions; bottom row shows frozen actual negative node edits on the same original network",
+  "source_sha256": {
+    "notebooks/results/ae40_matched_inter_direction_expand30_v1/frozen_designs.json": "d166a0684726773b867969df1860885fe660cb98927e72bafe7a839c431b5125",
+    "notebooks/results/ae40_matched_inter_direction_expand30_v1/frozen_inputs/node_low_00090_000/network.lmp": "60190928a249519a26ef983e8eeccbb76c6e54d98e893f85a7f6dc71c3ed1980",
+    "notebooks/results/ae40_matched_inter_direction_expand30_v1/physical_effects.csv": "9e6aab1545eb8034ce6352825dea6257f081ace33a537978f00c19b9e47e6753",
+    "notebooks/results/ae40_matched_inter_direction_expand30_v1/stage1/network_00090/selection.json": "5273f8cbb2dedfad54564caaf37bdfb77299b78ee9b26627f86f4f1a0c746198",
+    "notebooks/results/ae40_matched_inter_direction_v1/calibration_paths.csv": "13f54644f0725a84b63cc3b01e6dd92153bc55ec98267be90649ec90b1f79bc5",
+    "notebooks/results/mini_temperature200_ae40_node_fixedk40/physical_results_pooled40.csv": "59f3aa8acbb5ebd076f79324d454da8520e3cc18a36ad34ceb126fef50e9ef29",
+    "notebooks/results/mini_temperature200_frames500/data_manifest.json": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+    "notebooks/results/narrative03_200md/physical_to_latent_20_vs_40/latent40.csv": "e69b8745516da0cc5730115001ed3594ea3cb22541992484a34f2045d9d18eaf"
+  },
+  "trajectory_sha256": "8e5d15e565f0cd28a571adabe1e2c2556dba7afd596f5927d28545b2a6c8c955",
+  "within_design_id": "node_low_00090_001",
+  "within_node_ids": [
+    19,
+    142,
+    185,
+    104,
+    167,
+    103,
+    49
+  ]
+}

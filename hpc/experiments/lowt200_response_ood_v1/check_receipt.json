@@ -1,0 +1,15 @@
+{
+  "ae_objective": 0.017835380509495735,
+  "checks_sha256": "8677a99e2ae6a3e91da01a0dbf125e7879481e6d16a154b06e960ff682b3b472",
+  "phase_h16": 1.031231164932251,
+  "phase_one_step": 0.04988255724310875,
+  "physical_truth_frames": 201,
+  "protocol_sha256": "84c18f0be7cb6d197815f4e950a90c77eada98dd5bb5bf299c158f034aa60981",
+  "raw_graphs_loaded": 2,
+  "run_sha256": "f039b3281826777a2d2262f5281a63ae5fd1bbf31028f7838f721bb7897eb89b",
+  "split_manifest_sha256": "4202c88f128f10aa9dd25de96190138dfac9378061a0ffa67b2c32307f95c37e",
+  "status": "passed",
+  "train_network": 8,
+  "training_performed": false,
+  "validation_network": 13
+}

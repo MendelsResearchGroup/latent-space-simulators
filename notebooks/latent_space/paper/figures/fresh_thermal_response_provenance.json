@@ -1,0 +1,37 @@
+{
+  "cadence_md_steps": 200,
+  "estimator": "p=-OLS_slope_y/OLS_slope_x on the mean of three physical strain curves over frames 0\u2013200; not endpoint p",
+  "figure": "fresh_thermal_response.pdf",
+  "fresh_final_test": true,
+  "h8_selection": "Primary H8 frozen before fresh test physics and evaluation",
+  "horizon_frames": 200,
+  "input_sha256": {
+    "model_seed_summary": "d51b7ac6a22eec99f3a2e22f2be4af3d7cb3fe983c57ceca16af45ef62b72736",
+    "per_network": "20ef8a918f79285fcae1f0cd76d46a2f0127f8176f090ae9a6ff652b7f6b158d",
+    "source_horizon_summary": "b81ca6ae04ff449069a4127ef2b19f15cd0aed61cd11b58f59839bbd1b9143f3"
+  },
+  "model_seeds": [
+    123,
+    456
+  ],
+  "modes": [
+    "ae_reconstruction",
+    "latent_h8_s123",
+    "latent_h8_s456"
+  ],
+  "output_sha256": {
+    "pdf": "fd372b3288b9d36c3cbe69c536d35677a119b191349fd70119afe012b20ae519",
+    "png": "07d57a0e60a975047c651c0ceb9b6574975fff312cb93be300886faa521ded16"
+  },
+  "receipt_sha256": "5f97eb274eeb14dd51c65abee5a0b644e0d2dec9bac5089b3768c6c9925b064c",
+  "sources": [
+    "node_mixed",
+    "stiffness_mixed"
+  ],
+  "thermal_realizations_per_network": 3,
+  "trajectory_ids_inclusive": [
+    200,
+    229
+  ],
+  "valid_per_source_per_mode": "30/30"
+}

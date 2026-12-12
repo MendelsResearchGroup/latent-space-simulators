@@ -1,0 +1,11 @@
+{
+  "study": "paper_five_seed_extension_gnn",
+  "question": "Do H16 clean and H8 noise 0.1 GNN validation and max2K transfer metrics remain stable across five model seeds?",
+  "parent_study": "paper_gnn_5090_repeats_v1",
+  "parent_protocol_sha256": "e64d717051ebca7cd78c991cc9c0d4f8ce0175ea2053e01683edfe7b79aef2e9",
+  "configs": ["h16_clean_w64_d4_lr3e4", "h8_noise_f01_w64_d4_lr3e4"],
+  "existing_seeds": [123, 456, 786],
+  "additional_seeds": [1024, 2048],
+  "training": "Call the frozen parent run.fit(config, seed) without changing model, cache, splits, training, validation checkpoint selection, or numerical settings. Wait for all original repeat fits and RTX5090 inference benchmark before taking the shared GPU.",
+  "evaluation": "For every new validation-frozen checkpoint, evaluate both separate max2K thermal3 cohorts with the existing physical strain-curve estimator at h100/150/200. No transfer score selects a checkpoint or configuration; reserved final-test IDs100-199 remain untouched."
+}

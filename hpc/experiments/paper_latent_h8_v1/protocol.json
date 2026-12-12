@@ -1,0 +1,69 @@
+{
+  "study": "paper_latent_h8_v1",
+  "status": "specified; not yet submitted",
+  "question": "Does eight-step autonomous latent training recover old-validation stiffness p-ratio accuracy after the matched one-step propagator weakened it?",
+  "claim_boundary": "Fresh H8 propagators only; same frozen AE and architecture as H1. H1, H8, and historical H16 use different valid-window counts and are not optimizer-update-matched. These are response-selected old-temperature validation results, not max2K thermal3 or fresh-network final-test scores.",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "seeds": [123, 456],
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "data_manifest_sha256": "344989d476326ed115c97b454a3df9603483231c370db99043d799b341832e10",
+  "training_temperature_K": [0.01, 0.1, 1, 2, 4, 6],
+  "train_ids_inclusive_per_source": [0, 59],
+  "validation_ids_inclusive_per_source": [60, 99],
+  "training_frames_inclusive": [0, 499],
+  "observed_frames": [0, 1, 2],
+  "forecast_frames_inclusive": [3, 200],
+  "training_starts_inclusive": [2, 491],
+  "training_horizon": 8,
+  "training_windows_per_trajectory": 490,
+  "training_windows_per_epoch": 58800,
+  "validation_starts": "32 rounded linspace starts2..491 per validation network",
+  "frozen_h1_snapshot": {
+    "code_root": "notebooks/results/paper_matched_gnn60_v1/code_v1",
+    "manifest": "notebooks/results/paper_matched_gnn60_v1/code_v1/manifest.json",
+    "manifest_sha256": "f4b453226e3533ab00b0dfbc0013a32621b78cd1f3e8b68c41b7089b8864c977",
+    "dependency_policy": "Reference this immutable H1 source/dependency snapshot by verified manifest; never copy or modify it."
+  },
+  "latent_predictor": {
+    "architecture": "Fresh RollingHistoryGraphPropagator attention=True; same GRU64, four-head reference-token attention and latent-delta head as frozen H1.",
+    "frozen_ae": "notebooks/results/mixed200_reduced_ae_expansion/expanded60_terminal/ae_terminal.pt",
+    "frozen_ae_sha256": "20b4d8103fe4b843e4d6100280bb41e457483e7dc34d143bd50e4e64174280b1",
+    "cached_latents": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/cache",
+    "cache_receipt": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/cache/receipt.json"
+  },
+  "training": {
+    "loss": "Mean across eight predicted future latent positions of squared latent-state error divided by train-only dz_std squared. Full BPTT through eight steps; feed each predicted state into the next rolling three-frame window, without ground-truth reset or detach. No response, strain, p-ratio, or temperature in model inputs or loss.",
+    "effective_batch_graph_windows": 64,
+    "microbatch_graph_windows": 16,
+    "gradient_accumulation": "Weight each microbatch by its window count divided by actual effective-batch count, including final partial batch.",
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.00001,
+    "gradient_clip_norm": 1.0,
+    "maximum_epochs": 200,
+    "sampling": "All 120*490 valid windows once per epoch, shuffled by training seed.",
+    "validation_state_diagnostic": "Every two epochs and epoch0, record one-step and autonomous H8 latent-state losses on 32 fixed starts per validation network."
+  },
+  "selection": {
+    "check_epochs": "0 and every two completed epochs",
+    "score": "Equal arithmetic mean of node_mixed and stiffness_mixed autonomous physical p-ratio R2 at horizon200 on old-temperature validation IDs60..99/source.",
+    "eligibility": "All40 true and all40 predicted p estimates valid per source; both source R2 finite.",
+    "estimator": "Physical-coordinate inversion, fixed physical frame0 q=.1 boundary groups shared by truth and prediction, fractional spans relative to own frame0, separate-intercept time OLS on0..200, p=-slope_y/slope_x, at least8 finite pairs and absolute fitted axial span at least .001.",
+    "improvement_strictly_greater_than": 0.0001,
+    "tie_rule": "earliest",
+    "patience_epochs_after_best_eligible": 20,
+    "before_first_eligible": "No scheduler/patience advance; maximum_epochs still applies.",
+    "ineligible_after_first_eligible": "Counts as nonimprovement.",
+    "scheduler": {"name": "ReduceLROnPlateau", "mode": "max", "factor": 0.5, "patience_checks": 3, "min_lr": 0.000001},
+    "disclosure": "Response-informed validation selection; no development, thermal3 transfer or final-test response used for checkpoint selection. Freeze selected checkpoint before held-out evaluation."
+  },
+  "operations": {
+    "queue": "mendels_q",
+    "place": "free:shared",
+    "ncpus": 8,
+    "mem_gb": 16,
+    "walltime": "36:00:00",
+    "resource_check_reason": "H8 full BPTT can increase activation memory; run one real microbatch with finite gradients and final valid start491→499 locally before submission, and record first real effective-batch time/RSS in each fit.",
+    "interruption": "Resume optimizer, scheduler, RNG, epoch, shuffled rows, cursor, accumulated epoch loss, and selection history. Walltime is not an early-stop rule."
+  }
+}

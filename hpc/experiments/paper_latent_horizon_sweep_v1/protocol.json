@@ -1,0 +1,146 @@
+{
+  "claim_boundary": "H1/H4/H16 are new matched fits; H8 seeds123/456 reuse original frozen study and seeds786/1024/2048 reuse already launched extension. All 20 propagator seeds share one frozen AE and represent conditional propagator variation. Validation is response-informed; held-out transfer scores never select checkpoints. Different horizons have different valid-window counts and are not optimizer-update-matched.",
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "data_manifest_sha256": "344989d476326ed115c97b454a3df9603483231c370db99043d799b341832e10",
+  "forecast_frames_inclusive": [
+    3,
+    200
+  ],
+  "frozen_h1_snapshot": {
+    "code_root": "notebooks/results/paper_matched_gnn60_v1/code_v1",
+    "dependency_policy": "Reference this immutable H1 source/dependency snapshot by verified manifest; never copy or modify it.",
+    "manifest": "notebooks/results/paper_matched_gnn60_v1/code_v1/manifest.json",
+    "manifest_sha256": "f4b453226e3533ab00b0dfbc0013a32621b78cd1f3e8b68c41b7089b8864c977"
+  },
+  "horizon_windows": {
+    "1": {
+      "training_starts_inclusive": [
+        2,
+        498
+      ],
+      "training_windows_per_epoch": 59640,
+      "training_windows_per_trajectory": 497,
+      "validation_starts": "32 rounded linspace starts2..498 per validation network"
+    },
+    "16": {
+      "training_starts_inclusive": [
+        2,
+        483
+      ],
+      "training_windows_per_epoch": 57840,
+      "training_windows_per_trajectory": 482,
+      "validation_starts": "32 rounded linspace starts2..483 per validation network"
+    },
+    "4": {
+      "training_starts_inclusive": [
+        2,
+        495
+      ],
+      "training_windows_per_epoch": 59280,
+      "training_windows_per_trajectory": 494,
+      "validation_starts": "32 rounded linspace starts2..495 per validation network"
+    },
+    "8": {
+      "training_starts_inclusive": [
+        2,
+        491
+      ],
+      "training_windows_per_epoch": 58800,
+      "training_windows_per_trajectory": 490,
+      "validation_starts": "32 rounded linspace starts2..491 per validation network"
+    }
+  },
+  "horizons": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "latent_predictor": {
+    "architecture": "Fresh RollingHistoryGraphPropagator attention=True; same GRU64, four-head reference-token attention and latent-delta head as frozen H1.",
+    "cache_receipt": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/cache/receipt.json",
+    "cached_latents": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/cache",
+    "frozen_ae": "notebooks/results/mixed200_reduced_ae_expansion/expanded60_terminal/ae_terminal.pt",
+    "frozen_ae_sha256": "20b4d8103fe4b843e4d6100280bb41e457483e7dc34d143bd50e4e64174280b1"
+  },
+  "observed_frames": [
+    0,
+    1,
+    2
+  ],
+  "operations": {
+    "interruption": "Resume optimizer, scheduler, RNG, epoch, shuffled rows, cursor, accumulated epoch loss, and selection history. Walltime is not an early-stop rule.",
+    "mem_gb": 8,
+    "ncpus": 6,
+    "place": "free:shared",
+    "queue": "mendels_q",
+    "resource_check_reason": "H8 first real batch peak RSS1.7GiB and finished runs peak about1.9GiB; H16 may increase activation memory. Run one finite backward and last-window shape check per changed horizon before submission; first real batch timing/RSS recorded in every fit.",
+    "walltime": "36:00:00"
+  },
+  "question": "Under one shared frozen 2D AE and identical propagator/selection recipe, how does training horizon 1, 4, 8, or 16 affect physical p-ratio prediction?",
+  "seeds": [
+    123,
+    456,
+    786,
+    1024,
+    2048
+  ],
+  "selection": {
+    "before_first_eligible": "No scheduler/patience advance; maximum_epochs still applies.",
+    "check_epochs": "0 and every two completed epochs",
+    "disclosure": "Response-informed validation selection; no development, thermal3 transfer or final-test response used for checkpoint selection. Freeze selected checkpoint before held-out evaluation.",
+    "eligibility": "All40 true and all40 predicted p estimates valid per source; both source R2 finite.",
+    "estimator": "Physical-coordinate inversion, fixed physical frame0 q=.1 boundary groups shared by truth and prediction, fractional spans relative to own frame0, separate-intercept time OLS on0..200, p=-slope_y/slope_x, at least8 finite pairs and absolute fitted axial span at least .001.",
+    "improvement_strictly_greater_than": 0.0001,
+    "ineligible_after_first_eligible": "Counts as nonimprovement.",
+    "patience_epochs_after_best_eligible": 20,
+    "scheduler": {
+      "factor": 0.5,
+      "min_lr": 1e-06,
+      "mode": "max",
+      "name": "ReduceLROnPlateau",
+      "patience_checks": 3
+    },
+    "score": "Equal arithmetic mean of node_mixed and stiffness_mixed autonomous physical p-ratio R2 at horizon200 on old-temperature validation IDs60..99/source.",
+    "tie_rule": "earliest"
+  },
+  "sources": [
+    "node_mixed",
+    "stiffness_mixed"
+  ],
+  "status": "predeclared matched-horizon sweep",
+  "study": "paper_latent_horizon_sweep_v1",
+  "train_ids_inclusive_per_source": [
+    0,
+    59
+  ],
+  "training": {
+    "effective_batch_graph_windows": 64,
+    "gradient_accumulation": "Weight each microbatch by its window count divided by actual effective-batch count, including final partial batch.",
+    "gradient_clip_norm": 1.0,
+    "learning_rate": 0.0001,
+    "loss": "Mean across H predicted future latent positions of squared latent-state error divided by train-only dz_std squared; H in {1,4,8,16}. Full BPTT through H steps, each predicted state fed into the next rolling three-frame window, without ground-truth reset or detach. No response, strain, p-ratio or temperature in model inputs or loss.",
+    "maximum_epochs": 200,
+    "microbatch_graph_windows": 16,
+    "optimizer": "Adam",
+    "sampling": "All valid windows once per epoch, shuffled by training seed; count depends only on horizon as declared in horizon_windows.",
+    "validation_state_diagnostic": "At epoch0 and every two completed epochs, record one-step and autonomous H-step latent-state losses on 32 fixed starts per validation network.",
+    "weight_decay": 1e-05
+  },
+  "training_frames_inclusive": [
+    0,
+    499
+  ],
+  "training_temperature_K": [
+    0.01,
+    0.1,
+    1,
+    2,
+    4,
+    6
+  ],
+  "validation_ids_inclusive_per_source": [
+    60,
+    99
+  ]
+}

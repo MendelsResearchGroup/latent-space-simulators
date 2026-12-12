@@ -1,0 +1,41 @@
+{
+  "all_201_frames_finite": true,
+  "autonomous_frames": [
+    3,
+    200
+  ],
+  "cache_sha256": "86fd25a855a263ef79937d84cc4d2215c6e56a9aed369cf6d3d6eadea2c7c923",
+  "csv_sha256": "5259a492091fd8feeb20b3a7a6e391447b0afc4730e6449229763b7555ad67ca",
+  "examples": {
+    "node_mixed": {
+      "id": 62,
+      "raw_sha256": "97d269bb89dfa863f4d212899b0e53d5d7fbb837d47a2be3d4da31696cecccc7",
+      "temperature_K": 0.1,
+      "thermal_seed": 904360
+    },
+    "stiffness_mixed": {
+      "id": 77,
+      "raw_sha256": "ecf9ab50ccad6331d692523f2adff4cc7cdc58c155e641ee07aa0e5e5a2957d0",
+      "temperature_K": 0.5,
+      "thermal_seed": 904375
+    }
+  },
+  "figure_sha256": {
+    "thermal_latent_paths.pdf": "e7534262b4cd53d59cb656a14bbb7ab64b64a599334e17d185f70413e10dacff",
+    "thermal_latent_paths.png": "5f2c376be89dc443a7aee1b3a5ea36f6c58957364d2f59718b2b95a44f27006e",
+    "thermal_latent_traces.pdf": "0ec333f7d14930e1767e9718a02d160244f637df68d7b9400f60e214dd45cb8f",
+    "thermal_latent_traces.png": "d645d261eb846d580534d71ed788aef3f1bad7166a3fff4ed2ff71c99e6d8b76"
+  },
+  "first_three_frames_exact": true,
+  "observed_frames": [
+    0,
+    1,
+    2
+  ],
+  "prop_code_sha256": "3aa6cada7aed42917fff72a4ae535d3eed884302b13defeb3a318c8155fdbb76",
+  "prop_epoch": 6,
+  "prop_sha256": "476ba6ced4d4415cd256c679f561bee721181610ec4e84490418be58bdf0b604",
+  "source": "epoch-0 warm AE validation cache on original max2K thermal data",
+  "stats_sha256": "bbf5ef7088199f2d65378e0408d1cdadd01f57455e3e024c2659fc4a2903aac0",
+  "status": "regenerated; original untracked figure bytes unavailable"
+}

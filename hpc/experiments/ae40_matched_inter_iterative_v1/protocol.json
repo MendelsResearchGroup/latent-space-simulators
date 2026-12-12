@@ -1,0 +1,39 @@
+{
+  "cohort": {
+    "ids_first": 80,
+    "ids_last": 119,
+    "source": "node_low",
+    "split": "heldout_development"
+  },
+  "comparison": "Reuse existing one-shot nominal 2x,4x,8x dose results with achieved amplitudes reported",
+  "direction": "Existing matched-compression high-minus-low calibration at frames1,5,10,20,50; fixed per original",
+  "fixed_dose_effects_sha256": "e6eb136021a73f14f4a4c3215b664805884b83e09b0c13418fcc6cef05cefb10",
+  "manifest_sha256": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "model_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "objective": "Minimize mean frozen direction dot observed-motion-conditioned AE latent with original displacement fixed",
+  "physics": "All three guided designs and ten final-vector controls each; freeze all forty stages before any LAMMPS; physical fixed-side OLS10..50 on 51 frames, source thermal seed; failures retained; no physical feedback",
+  "resources": {
+    "physical": {
+      "mem_gb": 8,
+      "ncpus": 6
+    },
+    "place": "free:shared",
+    "queue": "mendels_q",
+    "stage": {
+      "mem_gb": 16,
+      "ncpus": 4
+    }
+  },
+  "steps": {
+    "acceptance": "original-to-candidate and preceding-to-candidate geometry feasible and Q nonincrease; stop path on failure, repeat last accepted at later milestones",
+    "increment_max_node_fraction_mean_rest": 0.01,
+    "max_halvings": 8,
+    "milestones": [
+      10,
+      20,
+      40
+    ]
+  },
+  "study": "ae40_matched_inter_iterative_v1",
+  "support": "Freeze original top5%-movable nodes and ten uniform non-top groups"
+}

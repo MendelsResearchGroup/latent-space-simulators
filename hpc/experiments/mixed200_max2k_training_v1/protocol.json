@@ -1,0 +1,32 @@
+{
+  "study": "mixed200_max2k_training_v1",
+  "question": "Can fresh 2D AE and attention-GRU fits on the completed <=2K mixed trajectories improve reconstruction and autonomous physical response?",
+  "interpretation": "New-data-only training, not an isolated causal temperature ablation. Validation response selects checkpoints; no test response is used.",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "source_directories": {
+    "node_mixed": "/home/alexander.z/data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500",
+    "stiffness_mixed": "/home/alexander.z/data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500"
+  },
+  "source_manifest_sha256": {"node_mixed": "931962108ac971fa8fa5341128cd9450f7dd8a6a62f7fadfe8e432f1f23d77c8", "stiffness_mixed": "844f8ce24e698e2f54d36c30e02ec4103d868222acfed7da711d604723b5202b"},
+  "source_recipe_sha256": {"node_mixed": "fe2f62c31614eca31548ff937ae007a8e2fd10856a8212cf785355c8c478c86f", "stiffness_mixed": "f941b276faf196d61e214cf8936655ef6cb6ea30dfb23ff546040a93cbaca33a"},
+  "temperature_K": [0.01, 0.05, 0.1, 0.5, 1.0, 2.0],
+  "seeds": [123, 456],
+  "train_ids": [0, 59], "validation_ids": [60, 99], "reserved_ids": [100, 199],
+  "frames_used": [0, 499], "source_frames": 1500, "md_steps_between_frames": 200,
+  "horizons": [100, 150, 200], "physical_estimator": "q=.1 fixed-boundary frame-time OLS, frozen rich-prop scoring.py",
+  "selection": "Highest equal-source mean validation physical p-ratio R2 at h200, only with all40 true/pred valid per source and all201 physical position frames finite; epoch0/every2, strict improvement >1e-4, earliest ties. Patience20 completed epochs after first eligible improvement. No eligible checkpoint is explicit failure.",
+  "ae": {"latent_dim": 2, "architecture": "fresh canonical reference16MP2", "objective": "equal-source mean normalized raw displacement reconstruction MSE, batch16/source", "batch_per_source": 16, "optimizer": "Adam", "lr": 0.00003, "weight_decay": 0.00001, "clip": 1.0, "max_epochs": 100, "scheduler_nonimproving_checks": 6, "scheduler_factor": 0.5, "min_lr": 0.000001},
+  "prop": {"architecture": "fresh RollingHistoryGraphPropagator(attention=True), GRU64, context cross-attention64, head128", "observed_frames": [0, 1, 2], "training_starts": [2, 483], "horizon": 16, "examples": 57840, "batch": 64, "objective": "full differentiable autonomous 16-step mean dz-standardized latent MSE over all predicted states", "optimizer": "Adam", "lr": 0.0001, "weight_decay": 0.00001, "clip": 1.0, "max_epochs": 200, "scheduler_nonimproving_checks": 3, "scheduler_factor": 0.5, "min_lr": 0.000001},
+  "frozen_helpers": {
+    "dimension_run": ["notebooks/results/mixed200_reduced_latent_dimension_followup/code_v1/run.py", "7da4eedbd3dc766184000069cdd221ba902926e4081bb00b4cf7eb58fed32fcf"],
+    "matched_common": ["notebooks/results/mixed200_reduced_matched_rollout/code_v1/common.py", "f7f06af714cd96a22058e1c487aa1a1d2abfd682eb05c33eaa1384c9e83b58fc"],
+    "matched_latent": ["notebooks/results/mixed200_reduced_matched_rollout/code_v1/latent.py", "bd1cc6bee6edbc24df572fc4dc612f854445457e047354cfc0784e4d316b283d"],
+    "rich_run": ["notebooks/results/mixed200_reduced_rich_prop_60_40_100/code_v1/run.py", "6f83b2c7274de936f0f63c870baf49cc2c585c776149b4a7d7235de22909b19f"],
+    "rich_scoring": ["notebooks/results/mixed200_reduced_rich_prop_60_40_100/code_v1/scoring.py", "253f1c8a716ad7d03219db293cb42e9694ee284c04a17dcff6f378d95795f2b6"],
+    "rich_history_model": ["notebooks/results/mixed200_reduced_rich_prop_60_40_100/code_v1/history_graph_propagator.py", "3aa6cada7aed42917fff72a4ae535d3eed884302b13defeb3a318c8155fdbb76"],
+    "base_manifest": ["notebooks/results/mixed200_ae_denoise/code_v1/manifest.json", "191cd2e791cb4da54e6f17d038eb565e5db20a9232aacff9f242962b8f528085"]
+  },
+  "resources": {"queue": "mendels_q", "place": "free:shared", "ae": {"ncpus": 8, "mem_gb": 16, "walltime": "96:00:00"}, "prop": {"ncpus": 6, "mem_gb": 16, "walltime": "96:00:00"}},
+  "planned_dependencies": {"ae123": "afterok:new Phase-A frozen-transfer validation job appended afterany:4820521.zeus-master, independent of response score", "prop123": "afterok:ae123", "ae456": "afterany:4820524.zeus-master", "prop456": "afterok:ae456"},
+  "submission": "Disabled until primary review and Phase-A job identity is known; no existing job is modified."
+}

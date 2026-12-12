@@ -1,0 +1,23 @@
+{
+  "study": "mixed200_reduced_one_ae",
+  "question": "Can one mixed-temperature trajectory per source produce initial latent coordinates associated with physical fitted p-ratio on new reduced-temperature trajectories?",
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "reference_split": "notebooks/results/mixed200_horizon_count/split.json",
+  "frozen_base": "notebooks/results/mixed200_ae_denoise/code_v1",
+  "frozen_base_run_sha256": "46116760b8989e306d663b49593e2fb2952d7063fe9c679488394e6dd97e2a8c",
+  "train_ids_per_source": [59],
+  "train_id_rule": "First 2 K ID in the existing count-20 training order, using reduced-temperature metadata only",
+  "validation_ids": [60, 79],
+  "development_ids": [80, 119],
+  "reserved_final_ids_start": 120,
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "seeds": [123, 456, 786],
+  "latent_dim": 2,
+  "target": "raw",
+  "training_last_frame": 499,
+  "training": "Canonical reference16 MP2 AE; raw normalized displacement target and train-only raw normalizers; one warmup plus 60 uniform epochs, Adam 1e-4/1e-5, batch32; minimum source-mean raw coordinate validation loss selects the checkpoint.",
+  "evaluation": "Development IDs80..119, both sources, all temperatures. Initial and frame1 raw z0/z1 correlate coordinate-wise with true physical time-OLS p-ratio at h200 and h499. Fixed frame0 physical q=.10 side groups, each path own frame0 spans, >=8 finite frames and fitted axial span>=.001. Observed-frame AE reconstruction p-ratio R2 through h200 is separate; no propagator or supervised held-out readout.",
+  "baseline": "For seed123, score the existing reduced-temperature 20/source h499 raw checkpoint after fit_completed and checkpoint hash verification; otherwise record pending. Never use a mid-fit checkpoint.",
+  "exclusions": "No p-ratio, strain, temperature, or source label in AE inputs, loss, normalizers, or checkpoint selection. Final IDs>=120 untouched.",
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "36:00:00", "array_concurrency_max": 3, "site_running_task_cap": 10}
+}

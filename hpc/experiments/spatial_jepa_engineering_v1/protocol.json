@@ -1,0 +1,49 @@
+{
+  "study": "spatial_jepa_engineering_v1",
+  "question": "Does the learned spatial-JEPA predictor guide more effective signed physical p-ratio node edits than the warm-AE predictor at a matched edit budget?",
+  "cohort": "Fixed IDs 100..104 per source, reserved from both predictors' fitting and checkpoint selection. No response filter.",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "ids": [100, 101, 102, 103, 104],
+  "model_seed": 123,
+  "models": {
+    "warm_ae": {
+      "path": "notebooks/results/paper_spatial_jepa_evidence_v2/warm_ae_s123",
+      "selected_ae.pt": "332503562c596c2cedd0d83e560bbd7de178ae891082c52fbde929a051996503",
+      "selected_prop.pt": "79da5ea4bfdc2bb3deebc6eab973b6f8bb478020d9cfd368a221d3a691ec66f9",
+      "train_statistics.pt": "cd4a1f8a48e0f98b87e7cfdb007f0cc0a6ee4d136e7167216c17af0404c851a9"
+    },
+    "spatial_jepa": {
+      "path": "notebooks/results/paper_spatial_jepa_2d_v3/spatial_jepa_s123",
+      "selected_ae.pt": "19265c181d2cfd9ab9283f0320d4cfaeabd6665fcc4bb5479e83936390b9b576",
+      "selected_prop.pt": "754c8dabd9ef2635eac86759a236cf30fb731e9dbce92a36c50c72c386dd6580",
+      "train_statistics.pt": "69af2fb8fda2b228f86aa2a597e46fd74b9ad76fbff907d2eeae9ae3f9635c39"
+    }
+  },
+  "history": "Use archived original thermal frames 0,1,2 only. Keep their physical displacements relative to frame 0 and apply them to the edited reference. Rebuild all reference and current geometric features. No physics or future true position enters optimization.",
+  "response": "Physical boundary span strains, common fixed original thermal frame-0 q=.1 nodes, each path's own initial spans. Fit OLS with intercept versus all frames 0..200 separately for axial and transverse strains. p=-slope_y/slope_x. Require all 201 frames and fitted axial strain <= -0.001.",
+  "optimizer": {
+    "directions": ["lower", "raise"],
+    "support_fraction_movable": 0.1,
+    "max_updates": 20,
+    "max_step_fraction_mean_rest": 0.01,
+    "max_displacement_fraction_mean_rest": 0.1,
+    "max_halvings": 8,
+    "strict_improvement": 1e-8,
+    "selection": "Terminal feasible ML iterate, including unchanged original on no accepted step. Stop at first blocked update or 20 updates. Rank by initial gradient norms, ties by node ID. Use existing swept geometry gates in thermal and native archive locations. Keep boundary nodes and K fixed and update incident rest lengths on export."
+  },
+  "physics": {
+    "lammps": "/usr/bin/lmp",
+    "lammps_version": "4 Feb 2025",
+    "lammps_sha256": "77383b10ec3a03f886b284715dbda9c3582ea6c2cbcabaa1a0a4628d35c9af0f",
+    "data_root": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed",
+    "temperature_assignments_K": [0.05, 1.0, 2.0, 0.1, 0.05],
+    "thermal_seed_bases": [904297, 104729, 224737],
+    "seed_rule": "base+1+ID for both velocity initialization and Langevin",
+    "schedule": "Original native archived thermal inputs, change two seed tokens and compression run from 299800 to 40000. Preserve minimization, 20000 equilibration steps, timestep, strain rate, temperatures, and 200 MD steps/frame. Audit all 201 saved frames for actual spring crossings, overlaps and changed winding.",
+    "threads_per_lammps": 1,
+    "workers": 6
+  },
+  "final_designs": 50,
+  "final_simulations": 150,
+  "freeze": "Hash every viable final native network and all seed scripts and save a row for every failed design before any simulation. Replays never select designs or modify optimization."
+}

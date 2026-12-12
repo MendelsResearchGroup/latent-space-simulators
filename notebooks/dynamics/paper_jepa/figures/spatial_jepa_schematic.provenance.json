@@ -1,0 +1,39 @@
+{
+  "downstream": [
+    "separately trained propagator for autonomous decoded positions",
+    "frozen-encoder response-calibrated objective on observed motion for a position-gradient one-step edit"
+  ],
+  "figure": "spatial_jepa_schematic",
+  "inputs": [
+    {
+      "path": "hpc/experiments/paper_spatial_jepa_2d_v3/protocol.json",
+      "sha256": "d7adc47f120157a3c83c33b23c9d9d3ddbb1902a989597d933ff152412bc43e7"
+    },
+    {
+      "path": "hpc/experiments/paper_jepa_lowt_v1/protocol.json",
+      "sha256": "7e7a0eb7390323f807ed6d0b0d60a8b79440d5eb10927b4fafc6accb1fa9fff3"
+    },
+    {
+      "path": "paper_spatial_jepa_revision/main.tex",
+      "sha256": "2397c07565d551ba7141bb57b1c1859375247f1904091cd20812b6188d20eb2e"
+    }
+  ],
+  "kind": "illustrative vector workflow; no simulation, measurement, or result data",
+  "losses": [
+    "hidden-node displacement reconstruction",
+    "predictor regional latent-displacement target"
+  ],
+  "outputs": [
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/spatial_jepa_schematic.pdf",
+      "sha256": "6a6f866bc1acf1636a32291b912cb39818bef997731f4f3e2f41b1b14db12e98"
+    },
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/spatial_jepa_schematic.png",
+      "sha256": "bcf55765c6f5ab0a169374ab484d3523311e1012aec0f3fbbf2bdb0945f46e49"
+    }
+  ],
+  "scope": "common architecture with study-specific fitted weights and checkpoints",
+  "teacher_target": "stop-gradient EMA-teacher hidden-region pooled latent displacement at frame t relative to frame 0; not a global or future target",
+  "training_boundary": "same-frame spatial masking; connected 25% hidden dynamic region; static reference graph visible"
+}

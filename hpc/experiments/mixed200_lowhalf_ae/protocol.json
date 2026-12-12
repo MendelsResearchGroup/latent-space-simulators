@@ -1,0 +1,24 @@
+{
+  "study": "mixed200_lowhalf_ae",
+  "purpose": "Test whether lower-temperature-only trajectories improve a 2D AE's lower-temperature physical response reconstruction, with all-temperature development comparison.",
+  "data_manifest": "notebooks/results/mixed200_horizon_count/data_manifest.json",
+  "split": "notebooks/results/mixed200_lowhalf_ae/split.json",
+  "base_frozen_code": "notebooks/results/mixed200_ae_denoise/code_v1",
+  "base_run_sha256": "46116760b8989e306d663b49593e2fb2952d7063fe9c679488394e6dd97e2a8c",
+  "base_manifest_sha256": "191cd2e791cb4da54e6f17d038eb565e5db20a9232aacff9f242962b8f528085",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "train_per_source": 20,
+  "train_id_rule": "Retain all10 lower-T IDs in the existing all-T20 training split, then fill to0.1K7/1K7/5K6 from independently seeded shuffled remaining bins within pool0..59; metadata only, same IDs both families.",
+  "training_last_frames_inclusive": [200, 499],
+  "training_temperatures_K": [0.1, 1.0, 5.0],
+  "validation": "Only 0.1/1/5K IDs in60..79 are selected for coordinate-loss checkpoint choice; higher-T validation never selects.",
+  "development": "All IDs80..119; report lower/higher and each temperature separately by source. Compare saved all-T raw baselines on exactly matching IDs.",
+  "cells": [
+    {"train_horizon": 200, "latent_dim": 2, "target": "raw"},
+    {"train_horizon": 499, "latent_dim": 2, "target": "raw"}
+  ],
+  "training": "Identical frozen canonical 2D AE, raw observed frame inputs and raw displacement targets, train-only raw normalizers, one warmup plus60 uniform epochs, Adam1e-4, own lower-T validation coordinate-loss selection, seed123; no propagator or response-based selection.",
+  "evaluation": "Frozen selected AE observed-frame reconstruction0..200; physical time-OLS and endpoint p definitions identical to mixed200_ae_denoise; source/temperature group counts retained.",
+  "comparison_caveat": "All-T baseline uses a different validation composition (all six temperatures), so training composition and selection cohort both differ. Epochs match, not gradient updates.",
+  "resources": {"queue":"mendels_q","placement":"place=free:shared","ncpus":8,"mem_gb":16,"walltime":"36:00:00","array_concurrency_max":2}
+}

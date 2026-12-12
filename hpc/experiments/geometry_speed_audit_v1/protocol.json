@@ -1,0 +1,43 @@
+{
+  "constraints": "Exact first-failure order and original-to-current plus incremental physical/model periodic path checks. Only immutable original tensors/lengths/pairs cached; model position/length and physical lengths vectorized. Last previous model position cache keyed by exact previous delta. No relaxation.",
+  "edge_cases_per_id": 12,
+  "ids": [
+    85,
+    107,
+    115
+  ],
+  "original_network_sha256": {
+    "107": "76106d00663449c97066844f36ca78fa9939d2067e613a8639c427c915452d89",
+    "115": "9a507260112d148bca86c42d66f6a8d6f10e34e01c6580e120b1e0e5b2921442",
+    "85": "ddc4f711f5ed4d1549869e0be80d59613cee91cb5893f71dfe46061a68a94941"
+  },
+  "parent_frozen_designs_sha256": "f6a7878c6dfc94baa8008319a4fba408e4804f1ecce10466eecc63bcae201ec7",
+  "parity_total": 516,
+  "question": "Can immutable geometry caches remove repeated model-graph and physical-length work without changing any frozen geometry decision or first failure reason?",
+  "realistic_per_id": 160,
+  "repeats": 5,
+  "resources": {
+    "cpus": 4,
+    "memory_gb": 8,
+    "place": "free:shared",
+    "queue": "mendels_q",
+    "walltime_hours": 4
+  },
+  "sampling": "Per ID 16 evenly spaced accepted and144 evenly spaced rejected node attempts from completed long_v1 joint traces, one actual full/axis halving candidate each; extra fixed/nonfinite/collapse, six .25/1.75 length-threshold neighbors, archived model/physical planarity, and valid proposal. Reconstruct cumulative node deltas and verify terminal raw delta within1e-10. K irrelevant to geometry.",
+  "source_sha256": {
+    "hpc/experiments/ae40_matched_inter_exhaust_v1/prepare.py": "20221f7eaff549873b56a051146b273d387a5423c533d630073f638b5600297d",
+    "hpc/experiments/mini_temperature200_ae40_node_geometry_fixed_boundary_v2/prepare.py": "380af270cb679abd9ba805050c38fb6c79a3b9215965ceb0664983e5b1a2ac7f",
+    "hpc/experiments/mini_temperature200_frames500/prepare_rc_node_geometry.py": "b442c14234654f6de84d1416ccc528c446adc7ec90f8f9b71e8dcdc31dab2d27",
+    "src/lss/engineering/fast_geometry.py": "5eb9b2d0666e71830292fc0b4d30b6dacd16a318087c1d87c261107095a9d97e",
+    "src/lss/engineering/geometry.py": "aa549022e863a0929f97d47c88287eec73388740cb4c3706ccb28f39e0bd0523",
+    "src/lss/engineering/planarity.py": "53422fce64eb85b431d1881c68ed87134297e776c5f6c716e616a5b3be303523"
+  },
+  "source_stage": "ae40_coordinate_joint_long_v1 node_then_K traces and frozen coordinate_120_v1 raw initial delta",
+  "stage_sha256": {
+    "107": "c32f820505b78bcc474d9e3395738de53fcedf0a3f190f5562bc6cddce80e4df",
+    "115": "ab26d802247469e0cae052d13b99367a51fa1012ff902b8330125638c5390fd1",
+    "85": "9caa9f40f5c612f820a3135485b01821387d2e7db1f84e6b87014adae4d6bf6c"
+  },
+  "study": "geometry_speed_audit_v1",
+  "timing": "Five alternating-order warmed full passes over480 realistic proposals. Measure baseline and new checker with same info per ID; cache construction excluded. Report median duration/speedup and cProfile gate hotspots on ID85 subset. No model training, optimization or LAMMPS."
+}

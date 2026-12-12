@@ -1,0 +1,20 @@
+{
+  "files_sha256": {
+    "hpc/experiments/paper_jepa_2d_v1/protocol.json": "c0ffce47a7cae39178701b9496601d550117368e6dc289bc4f904575a87a0f43",
+    "hpc/experiments/paper_jepa_2d_v1/run_v3.py": "ae7c8507ddd9bf08af9be93ade421adb6e246f8ad5b4fe2c4f19d98bd5b65ab1",
+    "hpc/experiments/paper_latent_h8_v1/run.py": "38c84abbc4cdfac22cc40a49f4857cabe435ed4db8039c6ac958b40992e8434a",
+    "hpc/experiments/paper_spatial_jepa_2d_v1/ae_worker.py": "9b7bf45c84a96f556c12b0f92972e2b728d93bb1aa0fdfb49d6090217b600a23",
+    "hpc/experiments/paper_spatial_jepa_2d_v1/check.py": "f08ba3244e1171c275f2df6402bcc662bbe0772a220334d232e4db77cb47bce2",
+    "hpc/experiments/paper_spatial_jepa_2d_v1/check_stage2.py": "f319e7bb680c23bc1e634d57b746cc5896298376b18b0f9be4add8f6e8dda93a",
+    "hpc/experiments/paper_spatial_jepa_2d_v1/prop_worker.py": "bf829fa691c62ac1fa0589507e0a842c900223eb609559162c4fa09676cc4c97",
+    "hpc/experiments/paper_spatial_jepa_2d_v1/protocol.json": "340cb9ccc02d3c26b3c342e5589abd23a6278b0e01533655b4ebc582897a5168",
+    "hpc/experiments/paper_spatial_jepa_2d_v1/queue_controller.py": "5a4c538cff9d46149063110039c69da08f02d121ea706654539a8ec205979ab2",
+    "hpc/experiments/paper_spatial_jepa_2d_v1/run.py": "ced1390455d6e818d68f58cc4ca34cf4216ddfc1d020182e3ae32c14fe4f73d1",
+    "src/lss/dynamics/autoencoder.py": "6cb9f8adf53fb9f431ea1850d054a383bc19b579cc31d7187e6f966abe325601",
+    "src/lss/dynamics/canonical.py": "23f06bf7f360f9035ea1922086ef49a8471afad7a829f8379faf50c3eeba7eb5",
+    "src/lss/dynamics/history_graph_propagator.py": "3aa6cada7aed42917fff72a4ae535d3eed884302b13defeb3a318c8155fdbb76",
+    "src/lss/dynamics/simulation.py": "18e0ec4f8930b584898e93bd2dc1ce5f51d06b7c1c1429950a4cfcfaf2eeabfc",
+    "src/lss/dynamics/spatial_jepa.py": "076bfa2b1221ae4e49638ba9e9c3cf3873f2b155afe5f635a5f3ce4a2a942981",
+    "tools/remote.py": "db85347a426a7e3ee3acb52ecf3db92265b5d2578343b7fedd3bfab25c60f8c3"
+  }
+}

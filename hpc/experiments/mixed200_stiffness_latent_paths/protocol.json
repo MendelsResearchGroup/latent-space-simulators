@@ -1,0 +1,19 @@
+{
+  "study": "mixed200_stiffness_latent_paths",
+  "source": "stiffness_mixed",
+  "development_ids": "80..119",
+  "frames": "0..200",
+  "frozen_ae": "notebooks/results/mixed200_reduced_ae_expansion/expanded60_terminal/ae_terminal.pt",
+  "frozen_ae_sha256": "20b4d8103fe4b843e4d6100280bb41e457483e7dc34d143bd50e4e64174280b1",
+  "frozen_prop": "notebooks/results/mixed200_reduced_ae_expansion/expanded60_terminal/prop_terminal.pt",
+  "frozen_prop_sha256": "8bc6180d414436c5e5b9f93e5877fd9663c9b3433505f74e742984f9631b967a",
+  "reference_ae": "notebooks/results/mixed200_reduced_ae_expansion/expanded60_terminal/ae_reconstruction/development",
+  "reference_rollout": "notebooks/results/mixed200_reduced_ae_expansion/expanded60_terminal/latent/development",
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "data_manifest_sha256": "344989d476326ed115c97b454a3df9603483231c370db99043d799b341832e10",
+  "split": "notebooks/results/mixed200_horizon_count/split.json",
+  "split_sha256": "3013ba2ae1f3ba334594979d7b2e75d3b419f6db8e2375a3170274e42d217076",
+  "reference_ae_summary_sha256": "050340be78b92bd5c9195bbe4b66a9bc2e9b3f7fd3fac3efcebfc7699dc6a045",
+  "reference_rollout_summary_sha256": "c38a3ffd147747819b2ffb8e3fce263b04158104460778f0a2269ca224f89428",
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 8, "walltime": "01:00:00"}
+}

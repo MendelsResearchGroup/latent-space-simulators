@@ -1,0 +1,18 @@
+{
+  "study": "paper_gnn_horizon_sweep_v1",
+  "question": "How does clean direct-GNN training horizon 1, 4, 8, or 16 affect physical autonomous response at fixed architecture and validation rule?",
+  "parent_study": "paper_gnn_5090_repeats_v1",
+  "parent_protocol_sha256": "e64d717051ebca7cd78c991cc9c0d4f8ce0175ea2053e01683edfe7b79aef2e9",
+  "seeds": [123, 456, 786, 1024, 2048],
+  "horizons": [1, 4, 8, 16],
+  "reused_h16_config": "h16_clean_w64_d4_lr3e4",
+  "new_configs": {
+    "h1_clean_w64_d4_lr3e4": {"depth": 4, "horizon": 1, "lr": 0.0003, "mode": "acceleration", "noise_factor": 0.0, "width": 64},
+    "h4_clean_w64_d4_lr3e4": {"depth": 4, "horizon": 4, "lr": 0.0003, "mode": "acceleration", "noise_factor": 0.0, "width": 64},
+    "h8_clean_w64_d4_lr3e4": {"depth": 4, "horizon": 8, "lr": 0.0003, "mode": "acceleration", "noise_factor": 0.0, "width": 64}
+  },
+  "training": "Exactly the frozen parent run.fit recipe on old0.01–6K train IDs0–59/source and validation IDs60–99/source, 500 frames, three observed frames, acceleration outputs, width64 depth4, Adam LR3e-4 wd1e-5, clip1, effective batch64, each valid training window once per epoch, maximum200. Clean full-BPTT autonomous position loss normalized by train-only acc_std with equal graph/horizon weights, including H1; do not call one_step_acceleration_loss for H1. Microbatch selected solely by bounded gradient/loss/timing audit before fitting. No optimizer-budget matching.",
+  "selection": "Validation autonomous physical p-ratio R2 at h200 every two epochs plus epoch0; equal node/stiffness source mean, 40/40 valid each required, strict >1e-4 improvement, earliest tie, patience20, parent ReduceLROnPlateau. Response-informed validation only; no development transfer or final test used for selection.",
+  "transfer": "After validation checkpoint freeze, evaluate all five seeds/horizons on existing40 development-transfer IDs60–99/source and previously evaluated held-out archive30 IDs200–229/source separately, max2K three thermal replicas, observed3 frames, h100/150/200, average physical strain curves before unchanged boundary OLS p fit. Reserved final-test IDs100–199 untouched. Transfer never changes checkpoints or selects a winner.",
+  "resources": "Single RTX5090 GPU, six CPU threads, sequential fits after existing parent repeats, GPU benchmark, and four additional GNN extension fits/evaluations complete. Poll every five minutes."
+}

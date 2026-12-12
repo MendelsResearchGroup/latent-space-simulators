@@ -1,0 +1,9 @@
+{
+  "host": "alexz@132.68.141.139",
+  "bridge_host": "zeus",
+  "identity_file": "~/.ssh/id_ed25519_cpu_server",
+  "agent_socket": "~/.ssh/cpu-server-agent.sock",
+  "project_root": "/home/alexz/latent-space-simulators",
+  "python": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "default_cpu_threads": 6
+}

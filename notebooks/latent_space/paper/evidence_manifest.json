@@ -1,0 +1,513 @@
+{
+  "scope": "Manuscript figure/table-to-evidence map, checked 2026-11-02; paths are relative to repository root. Frozen evaluations only; no new training or checkpoint selection.",
+  "network_provenance": {
+    "source_manifest": "data/mini_data_full200.manifest.json",
+    "regeneration_recipe": "../MetaForge/results/mini_temperature_200_1500frames/low/mini_node_optimized_200_500/recipe.json",
+    "export_roots": [
+      "../MetaForge/results/mini_temperature_200_1500frames/low/mini_node_optimized_200_500/runs",
+      "../MetaForge/results/mini_temperature_200_1500frames/low/mini_stiff_optimized_200_1500/runs"
+    ],
+    "size_counts": "network_00000..00199/network.lmp headers, 200/200 per family",
+    "coefficient_counts": "network_00000..00119/network.lmp Bond Coeffs, 120/120 per family; node50376 bonds, stiffness81330 bonds",
+    "node_harmonic_coefficient_range": [
+      0.296341,
+      5.672489
+    ],
+    "stiffness_harmonic_coefficient_range": [
+      1.8e-05,
+      1.415687
+    ],
+    "limitation": "Stored topology identities do not establish independent parent ancestry. Upstream topology-generation and optimization recipes remain unverified. Harmonic coefficients are the printed LAMMPS coefficients, not an inferred continuum modulus."
+  },
+  "initial_ordering": {
+    "figure": "fig:ordering",
+    "recipe": "notebooks/results/mini_temperature200_lowt_one/seed456/recipe.json",
+    "checkpoint_sha256": "9798763fcc2881733a087176f46aece959db890e5ff702f17bebb5d00c6e2afd",
+    "source_data": "notebooks/results/mini_temperature200_lowt_one/seed456/initial_latents.csv",
+    "estimator": "historical folded physical boundary endpoint, frame 499",
+    "evaluation_ids_per_source": [
+      40,
+      119
+    ],
+    "claim": "Raw initial-coordinate association within each family; selected illustrative initialization, not reconstruction or a response-calibrated readout."
+  },
+  "physical_shapes": {
+    "figures": [
+      "fig:shapes",
+      "fig:bends"
+    ],
+    "baseline_table": "tab:shapecontrol",
+    "baseline_source_data": "notebooks/results/narrative03_200md/ae40_strain_shapes/per_network.csv",
+    "baseline_source_sha256": "dd34af2f5d013cd5880337cf8544bed7af0668eadd195de406f065583d048376",
+    "baseline_summary": "Evaluation-only paired bend_discrepancy for calibration_best versus latent_time_shape_template; medians, linearly interpolated 25th/75th percentiles and strict paired wins, all 40/40 per family/axis.",
+    "recipe": "notebooks/results/mini_temperature200_bend_scaling/count40_seed123/recipe.json",
+    "checkpoint_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+    "analysis_provenance": "notebooks/results/narrative03_200md/ae40_strain_shapes/provenance.json",
+    "calibration_ids_per_source": [
+      60,
+      79
+    ],
+    "evaluation_ids_per_source": [
+      80,
+      119
+    ],
+    "frames": [
+      0,
+      20
+    ],
+    "claim": "Calibration-fixed strain mixture, per-curve endpoint-normalized shape, not an absolute-amplitude physical identity."
+  },
+  "thermal_response": {
+    "figure": "fig:thermal",
+    "figure_file": "notebooks/latent_space/paper/figures/fresh_thermal_response.pdf",
+    "figure_provenance": "notebooks/latent_space/paper/figures/fresh_thermal_response_provenance.json",
+    "figure_sha256": "fd372b3288b9d36c3cbe69c536d35677a119b191349fd70119afe012b20ae519",
+    "main_figure_horizon": 200,
+    "primary_model": "H8 latent rollout, declared and frozen before fresh physics",
+    "fresh_cohort_manifest": "notebooks/results/paper_fresh_structure30_v1/cohort_manifest.json",
+    "fresh_cohort_manifest_sha256": "b5b0a71fea2b11c8f2edaefc1f119781896c02830bcfbcafdc08ce4255e726ee",
+    "global_freeze": "notebooks/results/paper_fresh_structure30_v1/global_freeze.json",
+    "global_freeze_sha256": "aaf75543b6349b3c6c89c2ee55e7c01d86c53ae4a8c507e21cd7f2fdf942c901",
+    "evaluation_protocol": "notebooks/results/paper_fresh_structure30_v1/code_v1/protocol.json",
+    "evaluation_protocol_sha256": "1ef836967d67f01389821be779f338f81cdfc924eccbd6bf7c8fcb95a1c2622f",
+    "evaluation_receipt": "notebooks/results/paper_fresh_structure30_v1/evaluation/completed.json",
+    "evaluation_job_id": "4854861.zeus-master",
+    "source_data": "notebooks/results/paper_fresh_structure30_v1/evaluation/source_horizon_summary.csv",
+    "source_data_sha256": "b81ca6ae04ff449069a4127ef2b19f15cd0aed61cd11b58f59839bbd1b9143f3",
+    "model_checkpoints": {
+      "ae": {
+        "sha256": "20b4d8103fe4b843e4d6100280bb41e457483e7dc34d143bd50e4e64174280b1",
+        "receipt_sha256": "e0ca3963f509c7baa764c178e3c9fc79383bb6bf5c5a80189d217770b8dc27f1",
+        "path": "notebooks/results/mixed200_reduced_ae_expansion/expanded60_terminal/ae_terminal.pt",
+        "selection_receipt": "notebooks/results/mixed200_reduced_ae_expansion/expanded60_terminal/ae_fit_completed.json"
+      },
+      "gnn_s123": {
+        "sha256": "dd2c7505f57eaf92cdf4fb7ab7301acb8dbb4545c29aa058786b54d1fbbea0df",
+        "receipt_sha256": "c7bfa7061bff107817a514726b4793141dadde963e0dd49c79d1cd838ee57f6c",
+        "path": "notebooks/results/paper_matched_gnn60_v1/gnn_s123/best_response.pt",
+        "selection_receipt": "notebooks/results/paper_matched_gnn60_v1/gnn_s123/selected_frozen.json",
+        "selected_epoch": 8
+      },
+      "gnn_s456": {
+        "sha256": "916ed83bc230869478e55e4b762004ca2af8a6ab6ab6f4ac2ba630f6e41c47cf",
+        "receipt_sha256": "7f7b1ceaa6a52ecd8198dd6a864414c5e1e9b6c9071fca4cb1f8241c0d8a9d15",
+        "path": "notebooks/results/paper_matched_gnn60_v1/gnn_s456/best_response.pt",
+        "selection_receipt": "notebooks/results/paper_matched_gnn60_v1/gnn_s456/selected_frozen.json",
+        "selected_epoch": 20
+      },
+      "h16_s123": {
+        "sha256": "476ba6ced4d4415cd256c679f561bee721181610ec4e84490418be58bdf0b604",
+        "receipt_sha256": "76c5bdcdb31a21705443808085fc2618c52d489618b592c53b693c781bd7c016",
+        "path": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/history_attention_s123/best_response.pt",
+        "selection_receipt": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/history_attention_s123/selected_frozen.json"
+      },
+      "h16_s456": {
+        "sha256": "faa942c4c7e897f40a83def47620107ab02cc4fedd22d3cc9fbeca1273266f63",
+        "receipt_sha256": "2d13883d27b08510f8583202a56d135cd88f6ed531e83bd74bfb0dbb40e0d3c5",
+        "path": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/history_attention_s456/best_response.pt",
+        "selection_receipt": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/history_attention_s456/selected_frozen.json"
+      },
+      "h1_s123": {
+        "sha256": "60a054bd0cc053aba56c35ed2d76ebed0e7b5b1592060ec3677836039a1cf93e",
+        "receipt_sha256": "0c9a65b05d6096c6bc048e6cfeda421cb1efe502b333bfbff5a5156065af9bf4",
+        "path": "notebooks/results/paper_matched_gnn60_v1/latent_s123/best_response.pt",
+        "selection_receipt": "notebooks/results/paper_matched_gnn60_v1/latent_s123/selected_frozen.json",
+        "selected_epoch": 2
+      },
+      "h1_s456": {
+        "sha256": "f1dc94305596ee79dcd5fef7c107834d45ce06a4dad43e36f2a629ba7e926f68",
+        "receipt_sha256": "6285b8957875933736aa79c6483fdf50206320e6a795b6a763a8894c3e9f9909",
+        "path": "notebooks/results/paper_matched_gnn60_v1/latent_s456/best_response.pt",
+        "selection_receipt": "notebooks/results/paper_matched_gnn60_v1/latent_s456/selected_frozen.json",
+        "selected_epoch": 2
+      },
+      "h8_s123": {
+        "sha256": "6afd4181e53abda6f9cbff4a41009ebe8cbbbd2ccb5d07183fafe5b45686b182",
+        "receipt_sha256": "3699da0173a6dae8f9a4ae1c0a3636a9d9ad502295e65d5fabe33fb51e80a165",
+        "path": "notebooks/results/paper_latent_h8_v1/latent_s123/best_response.pt",
+        "selection_receipt": "notebooks/results/paper_latent_h8_v1/latent_s123/selected_frozen.json",
+        "selected_epoch": 10
+      },
+      "h8_s456": {
+        "sha256": "ecba7932799832bd317142b1c945727c12377096fb6ec73a70d0af601d5818d2",
+        "receipt_sha256": "fa23bde8fd18c9f2bb9092adf4c68be7ff0fc77417700475d7ce1ccb7804ca68",
+        "path": "notebooks/results/paper_latent_h8_v1/latent_s456/best_response.pt",
+        "selection_receipt": "notebooks/results/paper_latent_h8_v1/latent_s456/selected_frozen.json",
+        "selected_epoch": 26
+      }
+    },
+    "training_temperatures_K": [
+      0.01,
+      0.1,
+      1,
+      2,
+      4,
+      6
+    ],
+    "evaluation_temperatures_K": [
+      0.01,
+      0.05,
+      0.1,
+      0.5,
+      1,
+      2
+    ],
+    "training_ids_per_source": [
+      0,
+      59
+    ],
+    "fresh_ids_per_source": [
+      200,
+      229
+    ],
+    "observed_frames": [
+      0,
+      1,
+      2
+    ],
+    "evaluation_horizons": [
+      100,
+      150,
+      200
+    ],
+    "thermal_realizations_per_network": 3,
+    "estimator": "Fixed frame-0 physical boundary groups; mean of three physical strain curves before separate-intercept OLS over frames 0..H, p=-slope_y/slope_x; not mean of individual p-ratios.",
+    "validity": "All frame-200 AE and rollout entries valid 30/30 per source and model seed; all 180/180 physical triplets complete; no failed triplets.",
+    "claim": "Frozen H8 fresh-structure final test, no refit or checkpoint selection on test response. Fresh topology groups relative to current-200 model exposure; upstream optimization ancestry and independent parent lineages are unverified."
+  },
+  "predictor_controls": {
+    "table": "tab:predictorcontrols",
+    "h1_protocol": "notebooks/results/paper_matched_gnn60_v1/code_v1/protocol.json",
+    "h8_protocol": "notebooks/results/paper_latent_h8_v1/code_v1/protocol.json",
+    "h16_protocol": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/code_v1/protocol.json",
+    "h1_roots": [
+      "notebooks/results/paper_matched_gnn60_v1/gnn_s123",
+      "notebooks/results/paper_matched_gnn60_v1/gnn_s456",
+      "notebooks/results/paper_matched_gnn60_v1/latent_s123",
+      "notebooks/results/paper_matched_gnn60_v1/latent_s456"
+    ],
+    "h8_root": "notebooks/results/paper_latent_h8_v1",
+    "source_of_scores": "Each selected_frozen.json identifies selected epoch; validation/epoch_XXX/source_horizon_summary.csv supplies h200 source scores. Historical H16 selected epochs 6/22 are documented under thermal_response_validation_h16.",
+    "seeds": [
+      123,
+      456
+    ],
+    "validation_ids_per_source": [
+      60,
+      99
+    ],
+    "temperatures_K": [
+      0.01,
+      0.1,
+      1,
+      2,
+      4,
+      6
+    ],
+    "thermal_realizations": 1,
+    "claim": "Historical response-selected old-validation single-realization comparison, retained as supplementary tab:predictorcontrols. H1 GNN versus H1 latent is training-horizon matched, not an isolated bottleneck ablation. H8/H16 are not update matched. This is neither max2K thermal3 nor final test."
+  },
+  "thermal_latent_paths": {
+    "figure": "fig:thermalpaths",
+    "source_data": "notebooks/results/mixed200_max2k_trace_export_v1/latent_paths.csv",
+    "source_sha256": "60bf286c594c6676183098fa7e5784c07e931a676f8bc96f803e56e5487d55e3",
+    "figure_provenance": "notebooks/latent_space/paper/figures/thermal_response_provenance.json",
+    "propagator_seed": 123,
+    "thermal_seed_base": 904297,
+    "display_ids": {
+      "node_mixed": 62,
+      "stiffness_mixed": 77
+    },
+    "claim": "Historical H16 single-realization illustrations from original-r0 validation traces on IDs 62/77, not three-realization mean latent paths or fresh H8 final-test trajectories. Same frozen H16 checkpoints as thermal_response_validation_h16."
+  },
+  "node_importance": {
+    "figure": "fig:importancecontrol",
+    "checkpoint_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+    "physical_protocol": "notebooks/results/mini_temperature200_ae40_node_fixedk40/physical_protocol.json",
+    "analysis_summary": "notebooks/results/paper_node_importance_summary_v1/summary.json",
+    "source": "node_low",
+    "reused_ids": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90
+    ],
+    "extension_ids": [
+      80,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "ranking_frames": [
+      1,
+      5,
+      10,
+      20,
+      50
+    ],
+    "response_fit_frames": [
+      10,
+      50
+    ],
+    "claim": "Observed-motion-conditioned within-path node sensitivity versus identical vectors transplanted to uniform non-top nodes. Physical verification after freezing; magnitude, not auxetic optimization."
+  },
+  "exposure_control": {
+    "figure": "fig:exposure",
+    "source_data": "notebooks/results/one_traj_motion_origin_200_v1/evaluation/summary.json",
+    "directional_estimator_audit": "notebooks/results/paper_response_estimator_audit_v1/initial_completion.json",
+    "claim": "Different preprocessing recipe from initial_ordering; post-fit two-coordinate response readout with calibration40..59 and evaluation80..119 per source."
+  },
+  "thermal_response_validation_h16": {
+    "figure": "fig:thermalvalidation",
+    "supplementary_horizon_figure": "fig:thermalhorizons",
+    "main_figure_horizon": 200,
+    "ae_recipe": "hpc/experiments/mixed200_reduced_ae_expansion/protocol.json",
+    "ae_checkpoint": "notebooks/results/mixed200_reduced_ae_expansion/expanded60_terminal/ae_terminal.pt",
+    "ae_checkpoint_sha256": "20b4d8103fe4b843e4d6100280bb41e457483e7dc34d143bd50e4e64174280b1",
+    "propagator_recipe": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/code_v1/protocol.json",
+    "propagators": [
+      {
+        "seed": 123,
+        "path": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/history_attention_s123/best_response.pt",
+        "sha256": "476ba6ced4d4415cd256c679f561bee721181610ec4e84490418be58bdf0b604",
+        "selected_epoch": 6,
+        "job_id": "4813891.zeus-master"
+      },
+      {
+        "seed": 456,
+        "path": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/history_attention_s456/best_response.pt",
+        "sha256": "faa942c4c7e897f40a83def47620107ab02cc4fedd22d3cc9fbeca1273266f63",
+        "selected_epoch": 22,
+        "job_id": "4813892.zeus-master"
+      }
+    ],
+    "training_temperatures_K": [
+      0.01,
+      0.1,
+      1,
+      2,
+      4,
+      6
+    ],
+    "evaluation_temperatures_K": [
+      0.01,
+      0.05,
+      0.1,
+      0.5,
+      1,
+      2
+    ],
+    "training_ids_per_source": [
+      0,
+      59
+    ],
+    "validation_and_transfer_ids_per_source": [
+      60,
+      99
+    ],
+    "observed_frames": [
+      0,
+      1,
+      2
+    ],
+    "training_horizon": 16,
+    "evaluation_horizons": [
+      100,
+      150,
+      200
+    ],
+    "evaluation_receipt": "notebooks/results/mixed200_max2k_thermal3_v1/analysis/completed.json",
+    "source_data": "notebooks/results/mixed200_max2k_thermal3_v1/analysis/source_horizon_summary.csv",
+    "estimator": "Mean of 3 physical strain curves before separate-intercept OLS0..H; not mean of individual p-ratios.",
+    "claim": "Historical frozen H16 transfer on previously explored validation structures, IDs 60\u201399/source; no refit on max2K or on the three-replica ensemble. This is supplementary validation evidence, separate from fresh H8 final test. Separate history_only_v1/context_on checkpoints are not these models."
+  },
+  "fresh_predictor_comparison": {
+    "table": "tab:freshpredictors",
+    "evaluation_receipt": "notebooks/results/paper_fresh_structure30_v1/evaluation/completed.json",
+    "source_data": "notebooks/results/paper_fresh_structure30_v1/evaluation/source_horizon_summary.csv",
+    "source_data_sha256": "b81ca6ae04ff449069a4127ef2b19f15cd0aed61cd11b58f59839bbd1b9143f3",
+    "models": "Frozen shared 2D AE reconstruction; H1, H8, H16 latent and H1 direct GNN rollout, seeds 123/456; checkpoint paths and hashes under thermal_response.model_checkpoints.",
+    "primary": "Predeclared H8; frame-200 final test; 30/30 valid per source and model seed",
+    "claim": "H1 latent versus H1 GNN matches training horizon; H8 versus GNN does not isolate the bottleneck. Persistence has 0/30 valid fitted responses; constant velocity is reported with failures."
+  },
+  "transfer_predictor_comparison": {
+    "table": "tab:transferpredictors",
+    "evaluation_receipt": "notebooks/results/paper_matched_gnn60_v1/transfer_comparison_v1/completed.json",
+    "evaluation_receipt_sha256": "2f0fb4e55188f831825bf5e634e06a909750683d6605c1f749a7815e363ba4b4",
+    "evaluation_job_id": "4854841.zeus-master",
+    "source_data": "notebooks/results/paper_matched_gnn60_v1/transfer_comparison_v1/source_horizon_summary.csv",
+    "source_data_sha256": "1b24819eaf337ca43cd2345df4dcd288a260fb3c6cb0e4cd14dfc1ae6d829d3a",
+    "validation_ids_per_source": [
+      60,
+      99
+    ],
+    "temperatures_K": [
+      0.01,
+      0.05,
+      0.1,
+      0.5,
+      1,
+      2
+    ],
+    "seeds": [
+      123,
+      456
+    ],
+    "thermal_realizations_per_network": 3,
+    "estimator": "Fixed frame-0 physical boundary groups; mean of three physical strain curves before separate-intercept OLS over frames 0..H, p=-slope_y/slope_x; not mean of individual p-ratios.",
+    "validity": "Frame-200 AE and rollout entries valid 40/40 per source and model seed; all 240/240 physical triplets complete.",
+    "claim": "Frozen existing-structure validation/development transfer, not final test. Same H1/H8/H16 latent and H1 GNN checkpoint identities as fresh comparison; H16 historical transfer scores reused with verified hashes."
+  },
+  "within_between_response": {
+    "figure": "fig:editdirections",
+    "figure_provenance": "notebooks/latent_space/paper/figures/within_between_response_provenance.json",
+    "model_checkpoint_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+    "source": "node_low",
+    "network_ids": [
+      80,
+      119
+    ],
+    "ae_seed": 123,
+    "within_original_ids": [
+      81,
+      90
+    ],
+    "within_extension_ids": [
+      80,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "between_original_ids": [
+      80,
+      89
+    ],
+    "between_extension_ids": [
+      90,
+      119
+    ],
+    "between_calibration_ids": [
+      60,
+      79
+    ],
+    "response_fit_frames": [
+      10,
+      50
+    ],
+    "between_studies": [
+      "notebooks/results/ae40_matched_inter_direction_v1",
+      "notebooks/results/ae40_matched_inter_direction_expand30_v1"
+    ],
+    "within_direction": "Signed gradient of mean frozen-tangent projection of latent displacement; no response-informed sign selection.",
+    "between_direction": "Matched-compression high-five minus low-five calibration mean latent; response-informed objective after AE training.",
+    "source_hashes": {
+      "notebooks/results/within_motion_mechanism_audit_v1/physical/summary.json": "bc376962896e527a7f9c2170f3be410bf414e61f9bdc965d3d7c3317a85ddc5d",
+      "notebooks/results/within_motion_mechanism_audit_v1/physical/decomposition_per_edit.csv": "a851efd221f23050a34d0411770a9aaf7acfc2d494298c7be00453f865d51918",
+      "notebooks/results/within_motion_mechanism_audit_v1/gradient/summary.json": "896095bd0ca142027338d5cac5f1feca1f57fc820a917712931f153f4c73e672",
+      "notebooks/results/within_motion_mechanism_audit_v1/gradient/per_network.csv": "2ba5b4df90e6e7d32b883ce35c1367cde98e9547dd51f84589ef5384c7b6b6ca",
+      "notebooks/results/within_motion_mechanism_audit_v1/representation/summary.json": "6e7fd762bea3a3489061f184fa3eabfa315ce1eda240994847cbdbde54f7aba2",
+      "notebooks/results/within_motion_mechanism_audit_v1/representation/per_network.csv": "1879f461de9f6de12a19773485c26f47d374f381a7286141b11ffd52ee1e582b"
+    },
+    "evidence": {
+      "within_plus_increases_p": [
+        36,
+        40
+      ],
+      "within_minus_decreases_p": [
+        35,
+        40
+      ],
+      "actual_within_plus_vector_increases_calibrated_objective_first_order": [
+        40,
+        40
+      ],
+      "transverse_term_dominates": [
+        77,
+        80
+      ],
+      "max_relative_axial_slope_change": 0.0018248880500906022,
+      "frame20_motion_projection_pearson_p": 0.9483127811995195
+    },
+    "claim": "For this encoder/cohort, within and between node edits have aligned local response sensitivities and physically alter mainly transverse strain; post-hoc within sign analysis, not an autonomous physical Jacobian or universal latent axis."
+  },
+  "edit_construction": {
+    "figure": "fig:nodes",
+    "figure_file": "notebooks/latent_space/paper/figures/edit_directions_and_nodes.pdf",
+    "figure_provenance": "notebooks/latent_space/paper/figures/edit_directions_and_nodes_provenance.json",
+    "checkpoint_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+    "example_source": "node_low",
+    "example_id": 90,
+    "example_selection": "Reused earlier matched-direction illustration, not chosen by outcome or method agreement.",
+    "within_latent_cache": "notebooks/results/narrative03_200md/physical_to_latent_20_vs_40/latent40.csv",
+    "within_edit_study": "notebooks/results/mini_temperature200_ae40_node_joint10",
+    "between_edit_study": "notebooks/results/ae40_matched_inter_direction_expand30_v1",
+    "calibration_paths": "notebooks/results/ae40_matched_inter_direction_v1/calibration_paths.csv",
+    "claim": "Illustrates forward latent motion versus response-calibrated matched-compression separation, and their actual frozen reference-node edits on the same physical network. Not edited latent dynamics, physical causal trajectories, or efficacy evidence by itself.",
+    "displayed_polarity": -1,
+    "within_arrow": "Opposite to original forward tangent at frame5",
+    "between_arrow": "High-p calibration mean toward low-p calibration mean",
+    "physical_response": {
+      "original": -0.029375247859248,
+      "within_minus": -0.0319715315711019,
+      "between_minus": -0.030826610603391102
+    }
+  }
+}

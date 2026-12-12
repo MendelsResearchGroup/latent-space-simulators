@@ -1,0 +1,17 @@
+{
+  "protocol": "Frozen spatial-JEPA seed 123; node_low ID 90; original four-panel layout; 5% node-edit budget",
+  "panel_a": "Saved JEPA latent path, frames 0\u201320; arrow frames 4 to 5",
+  "panel_b": "Five lowest- and five highest-p calibration paths interpolated at compression 1e-4",
+  "panels_c_d": "Frozen selected nodes and normalized JEPA vectors on the original ID90 network; arrows are display-scaled",
+  "sources_sha256": {
+    "notebooks/results/paper_jepa_lowt_engineering_v1/calibration.json": "66b7b3e06b3278c9dfaf4019ba3b47afe0682f63e77692073abd5d89574344b7",
+    "notebooks/results/paper_jepa_lowt_engineering_v1/calibration_paths.npz": "e1ca304c407047bf383d6b0079fceddfcf6a7f346144d88874815c4b677f69d6",
+    "notebooks/results/paper_jepa_lowt_engineering_v1/rankings/network_00090.json": "dfd8c837495ede81b852b322deed5c5094eaf38b1f3bf69550b8703d4f3d009a",
+    "notebooks/results/paper_jepa_lowt_engineering_v1/frozen_inputs/node_low_00090_000/network.lmp": "60190928a249519a26ef983e8eeccbb76c6e54d98e893f85a7f6dc71c3ed1980",
+    "notebooks/results/paper_jepa_lowt_v1/two_evaluation/plot_curves.csv": "9be3de692cd6683f445a3075e448a90f19987493422b5f1064328cc644dc9054"
+  },
+  "portable_source_data": {
+    "path": "jepa_edit_directions_and_nodes_source_data.json",
+    "sha256": "6f3188772e044a3c317b101384924779e9a48a503acef02e3926600c1f947972"
+  }
+}

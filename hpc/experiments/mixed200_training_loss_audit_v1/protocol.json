@@ -1,0 +1,26 @@
+{
+  "study": "mixed200_training_loss_audit_v1",
+  "question": "Does the frozen attention propagator's train-only free192 latent MSE concentrate in a few networks across fixed representative windows?",
+  "scope": "Read-only frozen training cache; no validation/test/AE/response data, gradients, model changes, or optimizer steps",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "seeds": [123, 456],
+  "train_ids": "0..59/source",
+  "train_frames": 500,
+  "starts": [2, 25, 50, 75, 100, 150, 200, 250, 300, 307],
+  "horizon": 192,
+  "batch_graphs": 16,
+  "loss": "For each network/start, mean over 192 future states and two latent coordinates of ((autonomous predicted z - cached GT z)/own frozen training dz_std)^2. Observed prefix is cached GT z[t-2:t]; future GT used only as loss target, not feedback.",
+  "sampling": "Fixed 10 of 306 valid H192 starts per network: 1200 of 36720 training windows per seed. No claim about full-window objective or gradient concentration.",
+  "concentration": "Within each source/seed, sum ten sampled-window MSE values per network, then report top1/5/10 share of the 60-network total; report median per-network 10-start MSE and IDs of leaders; cross-seed top-ID overlap.",
+  "old_code_manifest_sha256": "aabd71a8cfaadabbabb24d755456da2b2c31e28dabeb282815d8f1fd7476926e",
+  "multistep_code_manifest_sha256": "7f931a86806ee669a925dbf091a70a9ea61becc4b38acc275adcdf535ee228f9",
+  "prepared_cache_receipt_sha256": "2798ead72b80f7a353530e987759cc302b0b518e0165129a7a2206db38e57b80",
+  "training_cache_sha256": "f43abd9cc7aacf185de57e2aed64a1d16776aff59373ebad53e47ba2e0b94bef",
+  "statistics_cache_sha256": "bbf5ef7088199f2d65378e0408d1cdadd01f57455e3e024c2659fc4a2903aac0",
+  "warm_checkpoints": {
+    "123": {"path": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/history_attention_s123/best_response.pt", "sha256": "476ba6ced4d4415cd256c679f561bee721181610ec4e84490418be58bdf0b604", "selected_epoch": 6},
+    "456": {"path": "notebooks/results/mixed200_reduced_rich_prop_60_40_100/history_attention_s456/best_response.pt", "sha256": "faa942c4c7e897f40a83def47620107ab02cc4fedd22d3cc9fbeca1273266f63", "selected_epoch": 22}
+  },
+  "resources": {"queue": "mendels_q", "placement": "free:shared", "ncpus": 1, "mem_gb": 4, "walltime": "02:00:00"},
+  "final_test_job": false
+}

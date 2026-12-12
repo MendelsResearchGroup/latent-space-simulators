@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#PBS -N gnn_h16_resume
+#PBS -q mendels_q
+#PBS -l select=1:ncpus=8:mem=16gb
+#PBS -l place=free:shared
+#PBS -l walltime=72:00:00
+#PBS -j oe
+set -euo pipefail
+cd /rg/mendels_prj/alexander.z/latent-space-simulators
+folder=notebooks/results/paper_gnn_stability_v1/h16_clean_w64_d4_lr3e4_s123
+if test -f "$folder/fit_completed.json"; then
+    echo 'H16 fit already completed; no resume needed'
+    exit 0
+fi
+export CONFIG=h16_clean_w64_d4_lr3e4 SEED=123
+exec bash hpc/experiments/paper_gnn_stability_v1/fit.pbs

@@ -1,0 +1,20 @@
+{
+  "status": "passed_draft_for_primary_review_not_frozen_not_submitted",
+  "scope": "Minimal operational retry of frozen moderate-horizon recipe; no raw data, cache, response scoring, or HPC smoke",
+  "protocol_sha256": "0bfffcc7c4e787d23ee3d5e6c06821f584de149302cd247803375d32c3cd49a2",
+  "fit_sha256": "f0fc63ff43678e7d49e8c94a0e6eb5583f85021517e5407fbfdbfef5ad24f37c",
+  "pbs_sha256": "004d63a9a66469de083b9ac9d6213283ebed769027c30c3ab275fd5aafc11377",
+  "submit_sha256": "eb29806b953b0aa6b52ad4999fa84608f9a224fdd3f68d5353de65c0122eccb3",
+  "checks_sha256": "180d20d20769b5bbd98215296556321ae8a8ab94defca2082ee0b3629413175b",
+  "collect_sha256": "a165978492d18c54477141c9f3d428d757015890b9c668a0505faa8e945cde68",
+  "frozen_code_v1_manifest_sha256": "c675de44f386b8d915ed116259422710399ef6068e4c575eec80c8ea33cb3347",
+  "scientific_protocol_fields_equal_to_v1": 32,
+  "scientific_protocol_changed": false,
+  "training_examples_by_horizon": {"1": 59640, "16": 57840, "20": 57360, "30": 56160, "50": 53760},
+  "synthetic_checks": "H1/H16/H20/H30/H50 batch shapes, final target frame499, finite full-unroll loss and unchanged forward predictions when future truth changes; H50 final-state derivative; separate PBS log directory/model output lifecycle succeeds",
+  "frozen_multistep_import_path_verified": true,
+  "python_syntax": "passed",
+  "pbs_shell_syntax": "passed",
+  "old_failed_jobs_preserved": true,
+  "old_unstarted_H50_jobs_user_held_not_cancelled": true
+}

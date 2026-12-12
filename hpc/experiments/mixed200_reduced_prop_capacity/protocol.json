@@ -1,0 +1,31 @@
+{
+  "study": "mixed200_reduced_prop_capacity",
+  "question": "With the frozen reduced-T AE and identical two-frame inputs, do smaller/larger canonical latent MLPs or a longer free-run loss improve stiffness-source autonomous response without node regression?",
+  "pilot": "four model arms, one seed123 each; stop after these four outcomes, no automatic sweep or seed-SD claim",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "arms": {
+    "w16_k8": {"hidden_width": 16, "loss_horizon": 8},
+    "w32_k8": {"hidden_width": 32, "loss_horizon": 8},
+    "w128_k8": {"hidden_width": 128, "loss_horizon": 8},
+    "w64_k32": {"hidden_width": 64, "loss_horizon": 32}
+  },
+  "historical_comparator": "notebooks/results/mixed200_reduced_prop_focus/h1_k8",
+  "historical_job_id": 4802150,
+  "historical_difference": "Completed hidden64 k8 used starts t1..491 and its own train-only statistics; new arms all use t1..467 to accommodate k32 and are not an otherwise exact factorial extension.",
+  "frozen_ae": "notebooks/results/mixed200_reduced_temperature_ae/h499_d2_raw_s123/ae.pt",
+  "frozen_ae_sha256": "59f5ce7243de9dfc6c5532d1a6df420694e4416a4ae7f69549f876ed621acd17",
+  "frozen_ae_job_id": 4800140,
+  "cached_data": "notebooks/results/mixed200_reduced_prop_focus/cache",
+  "cache_receipt": "notebooks/results/mixed200_reduced_prop_focus/cache/cache_manifest.json",
+  "split": "notebooks/results/mixed200_horizon_count/split.json",
+  "matched_frozen_code": "notebooks/results/mixed200_reduced_matched_rollout/code_v1",
+  "matched_code_manifest_sha256": "72f4d1f9e143ff3d1b475d4ba1882fae88c2449b9e1065324b9d33aaed87dacc",
+  "prop_frozen_code": "notebooks/results/mixed200_reduced_prop_focus/code_v1",
+  "prop_code_manifest_sha256": "3cbcece53e138b4d83514fac985ba91fc060383eb17a443398242b2431977f9b",
+  "base_frozen_code": "notebooks/results/mixed200_ae_denoise/code_v1",
+  "base_code_manifest_sha256": "191cd2e791cb4da54e6f17d038eb565e5db20a9232aacff9f242962b8f528085",
+  "training": "Frozen AE gradients false. Canonical no-history DeltaLatentDynamicsMLP with mean16 static reference context projection and two GELU MLP layers; only hidden width is 16/32/128 for k8 or 64 for k32. All four use exact20/source cached training trajectories and starts t1..467 inclusive (18,680 starts/pass), 60 full passes, batch32, Adam1e-4 weight decay1e-5, clip norm1, seed123. Train-only z/dz/context statistics fitted on t1..467. Loss is mean over k1..K of squared (recursively predicted z(t+k)-true z(t+k))/train dz_std, with gradients through all K steps and no teacher forcing inside K. Initial true frames0,1 only; no source/temperature/time/strain/p inputs, losses, or checkpoint selection.",
+  "checkpoint": "After every epoch0..59, select earliest minimum within relative1e-6 autonomous physical position MSE on cached validation IDs60..79/source at frames50/100/200, equal weighting per frame/network/source. No p or strain selection.",
+  "evaluation": "Original development IDs80..119/source only, AE reconstruction separately from autonomous propagation. Physical fixed-frame0 q.1 boundary strain-time OLS p at horizons50/100/150/200, valid/total counts, axial/transverse fitted-span errors, position MSE and saved physical paths. Final IDs>=120 untouched; expanded heldout80 is not used for training/selection or primary comparisons.",
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "36:00:00", "maximum_concurrent_new": 4, "total_concurrent_limit": 10}
+}

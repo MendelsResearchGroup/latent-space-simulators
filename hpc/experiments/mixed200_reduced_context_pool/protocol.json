@@ -1,0 +1,22 @@
+{
+  "study": "mixed200_reduced_context_pool",
+  "question": "Does a residual learned attention summary of frozen AE reference node tokens improve stiffness-mixed full-200 autonomous response beyond mean-pooled context?",
+  "pilot": "single seed123, one predeclared arm; development80..119 only, no final-test or multi-seed reliability claim",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "baseline_ae": "notebooks/results/mixed200_reduced_temperature_ae/h499_d2_raw_s123/ae.pt",
+  "baseline_ae_sha256": "59f5ce7243de9dfc6c5532d1a6df420694e4416a4ae7f69549f876ed621acd17",
+  "baseline_prop": "notebooks/results/mixed200_reduced_prop_focus/h1_k8/model.pt",
+  "baseline_prop_sha256": "6babc48e8847ee54a88d79c5d643c8e8bfed3eef1e636520136875de86e04c52",
+  "split": "notebooks/results/mixed200_horizon_count/split.json",
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "full200_frozen_code": "notebooks/results/mixed200_reduced_full_rollout/code_v1",
+  "full200_code_manifest_sha256": "7d36c71de9087d6e14e06c4316e3a747c67f589f254fdd5013d6f6659c53f092",
+  "matched_frozen_code": "notebooks/results/mixed200_reduced_matched_rollout/code_v1",
+  "matched_code_manifest_sha256": "72f4d1f9e143ff3d1b475d4ba1882fae88c2449b9e1065324b9d33aaed87dacc",
+  "base_frozen_code": "notebooks/results/mixed200_ae_denoise/code_v1",
+  "base_code_manifest_sha256": "191cd2e791cb4da54e6f17d038eb565e5db20a9232aacff9f242962b8f528085",
+  "architecture": "Frozen canonical 2D AE and unchanged loaded hidden64 deltaMLP. Context c = standardized mean(h0) + zero-initialized bias-free Linear16x16(StaticAttentionContextProjection(h0,16,default8tokens)); h0 is frozen frame0 reference node encoding. Call prop with context_is_encoded=True. Pool and W train with prop, but AE and baseline latent/context statistics stay fixed. No T, source, p, strain, time, future reference or expert observable input.",
+  "training": "Exact full200 frozen-AE recipe: train exact20 IDs/source from split, observed frames0/1 only, predict frames2..200 without forcing/detach, equal graph/frame/xy normalized-displacement MSE at frames20/50/100/150/200, 200 passes x 5 batches of8 graphs, Adam1e-4 both prop and adapter weight_decay1e-5 clip1, seed123. Save initial and validate every5 passes on equal-source physical position MSE at frames50/100/200 validation60..79, earliest relative1e-6 minimum. No response training/selection.",
+  "evaluation": "Postfit development80..119/source: AE reconstructed and autonomous physical paths, fixed frame0 q0.1 boundary time-OLS p at horizons50/100/150/200, source-wise valid/total and axial/transverse spans. Final IDs>=120 untouched.",
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "24:00:00", "total_concurrent_limit": 10}
+}

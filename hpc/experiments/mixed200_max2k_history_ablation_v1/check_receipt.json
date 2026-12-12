@@ -1,0 +1,52 @@
+{
+  "backward": {
+    "history3_delta": {
+      "grad_norm_before_clipping": 15.006804466247559,
+      "h16": 27.11023712158203,
+      "one_step": 0.9105697274208069
+    },
+    "phase_acceleration": {
+      "grad_norm_before_clipping": 264.3272399902344,
+      "h16": 166.73687744140625,
+      "one_step": 1.04088294506073
+    },
+    "state_delta": {
+      "grad_norm_before_clipping": 10.435796737670898,
+      "h16": 24.505088806152344,
+      "one_step": 1.3142039775848389
+    }
+  },
+  "checks": [
+    "training_cache",
+    "all_start_counts",
+    "shared_initialization",
+    "real_h16_backward",
+    "future_z_poisoning",
+    "zero_acceleration_constant_velocity"
+  ],
+  "checks_sha256": "b7433ae06513763b6e05b6771ad482acd8576a203ee458cc5d41c18ba54bac85",
+  "common_module_hashes": {
+    "cross_attention": "b876b7f27717e5eb0c79bb782c22d2d28c24f154392b91ff51ef00a349fc31db",
+    "head": "9b4406108a9d3fcd74024b86ac58ca91332379ec77f04d5c747b5147cb427e62",
+    "token_encoder": "fe786fbbf5521ebe5831cd78189ea77a0245bd9a941f4ece0e75c761e60360ba"
+  },
+  "fit_sha256": "6471318f41358fb717c69b38fb035acc4c47ae9ec3483c21df10e1602c79d95f",
+  "initial_model_hashes": {
+    "history3_delta": "2bbe51286e35e72a4238171bd0c7b92823c0bc2ee167f0c4ea4e9ff7a7ad878f",
+    "phase_acceleration": "81904d3f21ebd6cb0f4006eab61e08b0ea5e60826b5c9e3f206ce3eb026e3f86",
+    "state_delta": "edc1eca54fd5920196b3fd42d04de03d17eff70c84b8d4bc7e0929910f5271fe"
+  },
+  "parameter_counts": {
+    "history3_delta": 68514,
+    "phase_acceleration": 59938,
+    "state_delta": 59810
+  },
+  "pinned_source_sha256": {
+    "ensemble_data.py": "0d3bbd485ceb7232678fffc14e88625dd72fa2805ad13223ae248deaeed7c2ae",
+    "ensemble_scoring.py": "7c64b825a46d63355a8bfcaf165157015be906d4964a78f5fabc3e4c0d7920d3",
+    "history_ablation.py": "950d0201f6ae03972e6551e39a67b15b4f01a5f8f069d5912a293f9d1dd636fc",
+    "history_graph_propagator.py": "3aa6cada7aed42917fff72a4ae535d3eed884302b13defeb3a318c8155fdbb76"
+  },
+  "protocol_sha256": "21f81b987cdaa71e5a2bed2abb68662cdeff88e8a8229bfec2f963c0964fe453",
+  "status": "passed"
+}

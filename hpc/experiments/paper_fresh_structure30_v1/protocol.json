@@ -1,0 +1,52 @@
+{
+  "study": "paper_fresh_structure30_v1",
+  "question": "How do frozen models trained on 0.01-6 K transfer to new 0.01-2 K archive networks with topology groups absent from every current200 source branch?",
+  "source_order": ["node_mixed", "stiffness_mixed"],
+  "source_categories": {"node_mixed": "node_optimized", "stiffness_mixed": "stiff_optimized"},
+  "archive_sha256": "840c8175c83474b4f7c84236a72ed58d9a5e7bfeaedc2bea788ce5bd4b329474",
+  "source_input_basis": "Use the preserved first50 conversion datasets, verifying their bytes against mini_data_converted.manifest.json and the manifest against the current200 ancestry receipt. Read only static frame0. The original tar archive is no longer locally present; its SHA is recorded provenance, not a freshly verified input.",
+  "selection": {
+    "count_per_source": 30,
+    "new_ids_inclusive": [200, 229],
+    "sort_key": "sha256('paper_fresh_structure30_v1|source|topology_sha256')",
+    "representative": "lexicographically smallest archive file_path per topology group",
+    "exclusion": "union of all current200 exact labeled topology groups and all graph-isomorphic groups across both sources; WL3 is an invariant prefilter",
+    "allowed_source_fields": ["file_path", "topology_sha256", "trajectory_index", "nodes", "directed_edges", "initial_network_identity_sha256"],
+    "response_blind": true
+  },
+  "temperature_grid_K": [0.01, 0.05, 0.1, 0.5, 1.0, 2.0],
+  "temperature_assignment_seed": 20261101,
+  "temperature_assignment": "For each source independently, shuffle five copies of each temperature with random.Random(20261101 + source_index); save the resulting explicit 30-entry list before physics",
+  "thermal_seed_bases": [904297, 104729, 224737],
+  "thermal_seed_rule": "base + 1 + new_id",
+  "metaforge_snapshot": {
+    "path": "notebooks/results/mixed200_max2k_thermal3_v1/code_v1",
+    "manifest_sha256": "07ac13a3a85efbb75ba56a4fa97a79c2f3ced068da58c1fe3acb747aa0e390df"
+  },
+  "physics": {
+    "units": "metal", "timestep_ps": 0.01, "equilibration_steps": 20000,
+    "sample_every_md_steps": 200, "trajectory_frames": 201, "compression_steps": 40000,
+    "strain_rate_per_ps": 0.00001, "last_frame_compression_fraction": 0.004,
+    "mass": 1000000.0, "angle_stiffness": 0.0, "lj_active": false,
+    "thermostat_damping": 10.0, "transverse_pressure": 0.0,
+    "barostat_damping": 1000.0, "periodic_harmonic": true,
+    "lammps_binary": "/rg/mendels_prj/alexander.z/DL-course-project/.runtime/lammps/bin/lmp",
+    "lammps_sha256": "0f80557a681e4c72ff347ba229929471c1c0a729fdc23d4b708270314e19aa76"
+  },
+  "generation": {
+    "conditions": 180, "array_tasks": 18, "conditions_per_task": 10,
+    "task_order": "source_order x thermal_seed_bases x local IDs 200..229, contiguous groups of 10",
+    "output": "notebooks/results/paper_fresh_structure30_v1/physics/<source>/seed_<base>/network_<new_id:05d>",
+    "no_response_screening_or_replacement": true
+  },
+  "evaluation": {
+    "primary_model": "Frozen H8 latent two model seeds 123/456 selected before new physics; report H1 latent, historical H16 latent, H1 direct GNN, AE reconstruction, persistence and constant-velocity separately",
+    "scope": "Fresh archive structures relative to current200. Existing current200 IDs100..199 retain their separate reserved final-test boundary; no score from this cohort may select a model, checkpoint, horizon, temperature, or replacement network.",
+    "model_seeds": [123, 456], "primary_horizon": 200, "secondary_horizons": [100, 150],
+    "estimator": "Physical-coordinate frame-0 q=.1 fixed boundary groups, two-intercept time OLS of mean strain curves over frames 0..h, p=-s_y/s_x; >=8 finite frames, fitted axial span >=.001",
+    "validity": "All three realizations and prediction paths complete and finite; retain failures and all planned 30/source denominator",
+    "interpretation": "Fresh relative to current200 model exposure; original archive ancestor history unknown; no model selection or refitting on new responses"
+  },
+  "resources": {"queue": "mendels_q", "place": "free:shared", "cpus_per_task": 1, "memory_gb_per_task": 4, "walltime": "04:00:00", "array_concurrency": 10,
+    "basis": "Archived thermal3 generator reached about 0.77 GiB peak RSS for 1500-frame conditions and serial one-rank LAMMPS. 201-frame conversion is smaller; 1 CPU/4 GB gives headroom without whole-node reservation. Archive timing near 59 s per 1500-frame LAMMPS run supports 10 conditions within 4 h."}
+}

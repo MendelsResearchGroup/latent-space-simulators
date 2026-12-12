@@ -1,0 +1,60 @@
+{
+  "ae_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "calibration": "The same response-calibrated high-minus-low physical-p groups from IDs60\u201379, interpolated at prescribed axial progress 2e-5*frame for frames1/5/10/20/50. This is downstream response-informed calibration, not response input or training loss.",
+  "calibration_paths_sha256": "c4cae0e740f9c6d845b9f7d58963755ce30ef3f85315469a1ef6f3b23ce99d44",
+  "calibration_sha256": "4433f58f7669a74e17180cad4c6f6bed27942507e3f619a9e1c3fe2b1dd22279",
+  "comparison": "Report source-wise physical p and differences versus paired original and pinned parent sweep60 p, valid/total counts for all three development networks. One frozen model seed and three networks do not establish held-out reliability.",
+  "endpoints": [
+    "sweep80",
+    "sweep120"
+  ],
+  "fresh_starts": "Continue the raw requested_delta_xy of every predeclared parent sweep60 design, checking frozen autonomous Q within 1e-10; all three IDs included regardless of measured physical p.",
+  "ids": [
+    85,
+    107,
+    115
+  ],
+  "manifest_sha256": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "models": "The same frozen AE40 seed123 and matching delta_mlp64 propagator selected historically by validation latent-delta loss. Autonomous input is target frame0 and edited reference context only; no observed future target frames.",
+  "objective": "The identical frozen between-group response-calibrated autonomous Q through target frame0 encoding, live edited reference context, and 50-step propagator; no observed future target frames, physical p or strain in model inputs or edit losses.",
+  "optimizer": "Exactly the parent autonomous node-wise coordinate optimizer with original-to-current and incremental geometry constraints, fixed spring K and incident rest updates. Rank all movable nodes each sweep by mean per-frame autonomous gradient norm; recompute full Q gradient per node. Try full negative vector at max .01 original mean rest length and eight halvings, then x/y fallback, choose lower feasible Q with x tie, require Q decrease >1e-12. Run up to 60 additional sweeps/9000 additional node attempts; stop after a full sweep with no accepted edit or two consecutive small-gain sweeps at max(1e-10,1e-6*abs(new continuation start Q)).",
+  "parent_effects_sha256": "e7f746471762e617d5b00f4c82d858965ec960af4d2fe3f7e7a5dbf5b67b4574",
+  "parent_frozen_designs_sha256": "2f2042c95019c1986df01421553f49c9472dd2f9478fd2afbfc64cd266cb813c",
+  "parent_global_freeze_sha256": "59832ed880df29137039d0743692fd0f2afb987bc4c15c4f4085655eee6415c9",
+  "parent_physical_completion_sha256": "a19804cd13f33c86e4dc5af6afe51a919cd03e4e52163d3b7fdf8bf8f573c49c",
+  "parent_protocol_sha256": "aa8b2788a8a96b35045b0968ef0dd57f9a375deadde600b4c1b098739c0139f3",
+  "parent_stage_sha256": {
+    "107": "d3604053dc9ec30160f54bbc9bc771de1811af32f61c7ffe3977d8e310db13b9",
+    "115": "34df879afc0d4377b9236100887cdedff181cbaa79754d3fe2df1f085c5bcf28",
+    "85": "dd6f995e874621c7501a96a374af1f47765c185ef14b345e4453e07f47259f29"
+  },
+  "parent_study": "ae40_highp_autonomous_coordinate_more_v1",
+  "propagator_sha256": "ca71a47de361316887add56f1d31d99e4b6c977252306c0c7e81659ec1382b2d",
+  "question": "Does continuing all three predeclared autonomous coordinate sweep60 designs for up to 60 more sweeps reach negative physical p?",
+  "resources": {
+    "collector": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "merge": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "physical": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "place": "free:shared",
+    "queue": "mendels_q",
+    "stage": {
+      "cpus": 4,
+      "memory_gb": 16,
+      "walltime_hours": 48
+    }
+  },
+  "selection_rule": "Freeze cumulative additional sweep20 and sweep60 designs (total sweep80 and total sweep120) for every ID before LAMMPS. Carry an early stopped design into the later endpoint with flag. No physical selection.",
+  "source": "node_low",
+  "split": "heldout_development",
+  "study": "ae40_highp_autonomous_coordinate_120_v1",
+  "verification": "Globally hash six edited designs and three pristine originals before LAMMPS. Use paired original thermal seeds and 51 frames at 200-MD cadence; original-boundary-side strain OLS10-50 and all51-frame geometry audit. Report every endpoint and failure without physical feedback."
+}

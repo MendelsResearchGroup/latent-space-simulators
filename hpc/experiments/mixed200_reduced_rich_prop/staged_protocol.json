@@ -1,0 +1,20 @@
+{
+  "study": "mixed200_reduced_rich_prop_60_40_100_staged_test",
+  "purpose": "Evaluate the five already frozen validation-selected propagators and fixed historical prop20 on the declared 100/source test now; pending attention seed456 remains excluded until its fit completes. No test-based selection or tuning.",
+  "frozen_models": ["canonical_s123", "canonical_s456", "history_mean_s123", "history_mean_s456", "history_attention_s123"],
+  "excluded_pending_model": "history_attention_s456",
+  "reference_model": "historical_prop20_s123",
+  "ae_reconstruction": "frozen 2D AE60 seed123",
+  "test_ids": [100, 199],
+  "former_development_ids": [100, 119],
+  "fresh_ids": [120, 199],
+  "horizons": [100, 150, 200],
+  "estimator": "fixed q=.1 physical boundary, frame-time OLS p-ratio over frames0..h",
+  "observed_frames_new_models": [0, 1, 2],
+  "observed_frames_historical_reference": [0, 1],
+  "frozen_rich_code_manifest_sha256": "aabd71a8cfaadabbabb24d755456da2b2c31e28dabeb282815d8f1fd7476926e",
+  "frozen_ae_sha256": "20b4d8103fe4b843e4d6100280bb41e457483e7dc34d143bd50e4e64174280b1",
+  "historical_prop20_sha256": "8bc6180d414436c5e5b9f93e5877fd9663c9b3433505f74e742984f9631b967a",
+  "queue": "mendels_comb_q",
+  "resources": "8CPU, 16GB, 02:00:00, place=free:shared"
+}

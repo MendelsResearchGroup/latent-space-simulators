@@ -1,0 +1,14 @@
+{
+  "purpose": "Retry only fresh max-2K seed-123 AE and its dependent propagator after the unexplained original AE job exit",
+  "scientific_protocol": "notebooks/results/mixed200_max2k_training_v1/code_v1/protocol.json",
+  "scientific_protocol_sha256": "4f46bfc4e895adc40860eb6f158b3f79938b1be0e3d92d056c67a64ddc8a8499",
+  "runner_change": "Only the OUT literal changes from the original study root to retry_seed123",
+  "seed": 123,
+  "stages": ["ae", "prop"],
+  "dependencies": {"ae": null, "prop": "afterok:new_retry_ae_job"},
+  "resources": {"ae": {"ncpus": 8, "mem_gb": 16}, "prop": {"ncpus": 6, "mem_gb": 16}, "queue": "mendels_q", "place": "free:shared", "walltime": "96:00:00"},
+  "prior_jobs": {"failed_ae123": "4820707.zeus-master", "never_ran_prop123": "4820709.zeus-master", "healthy_ae456_untouched": "4820710.zeus-master"},
+  "prior_failure_cause": "undetermined; AE123 Exit 265 with empty retry-independent original log and ~4 GB observed memory below the 16 GB request, not proof of or against any specific cause",
+  "final_test_used": false,
+  "submission_gate": "Primary review required; no submission by creation of this plan"
+}

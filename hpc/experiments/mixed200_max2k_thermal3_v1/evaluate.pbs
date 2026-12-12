@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+#PBS -N max2k_thermal3_evaluate
+#PBS -q mendels_q
+#PBS -l select=1:ncpus=6:mem=16gb
+#PBS -l place=free:shared
+#PBS -l walltime=02:00:00
+#PBS -j oe
+set -euo pipefail
+export LSS_PROJECT_ROOT=/rg/mendels_prj/alexander.z/latent-space-simulators
+: "${LSS_THERMAL_EVAL_CODE:?frozen evaluation code directory required}"
+cd "$LSS_PROJECT_ROOT"
+export OMP_NUM_THREADS=6 OPENBLAS_NUM_THREADS=6 MKL_NUM_THREADS=6 PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR=/tmp
+export PYTHONPATH="${LSS_THERMAL_EVAL_CODE}:${LSS_PROJECT_ROOT}/src"
+mkdir -p notebooks/results/mixed200_max2k_thermal3_v1/analysis
+exec >"notebooks/results/mixed200_max2k_thermal3_v1/analysis/${PBS_JOBID}.log" 2>&1
+exec /rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python -u \
+  "${LSS_THERMAL_EVAL_CODE}/evaluate_ensemble.py"

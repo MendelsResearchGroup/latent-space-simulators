@@ -1,0 +1,23 @@
+{
+  "study": "paper_jepa_unified_v1",
+  "question": "Can the same 2D spatial-JEPA architecture support initial-response ordering, network-specific strain paths, forecasting and engineering?",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "data": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed",
+  "temperatures_K": [0.01, 0.05, 0.1, 0.5, 1, 2],
+  "frames": [0, 499],
+  "cadence_md": 200,
+  "main_seeds": [123, 456, 786, 1024, 2048],
+  "main_models": "Exact frozen paper_spatial_jepa_2d_v3/spatial_jepa_sSEED checkpoints; unchanged from forecasting and engineering. Common warm pretraining across seeds; not independent pretraining seeds. Seed456 selected epoch0 and remains in every aggregate.",
+  "sparse_seeds": [123, 456, 786],
+  "sparse_train_ids": [0],
+  "sparse_training_temperature_K": 0.01,
+  "sparse_validation_ids": [60, 99],
+  "sparse_recipe": "Fresh canonical reference16 2D hidden96/tokens32/two-step encoder, same zero-flag widening as main JEPA. No weights or normalization learned from other networks. First train unmasked reconstruction on the two 500-frame trajectories, Adam1e-3 wd1e-5 clip1, effective batch64 micro8, max60 epochs; select equal-source validation normalized coordinate MSE every2 epochs, epoch0 eligible, >1e-4 relative improvement, earliest ties, patience20. Then freeze reference encoder and use exact existing spatial JEPA objective: connected25% mask, EMA.99, 18-64-64-2 predictor, hidden-position plus region-displacement losses normalized by initial train-only scales; Adam1e-5 wd1e-5 clip1, max200, batch64 micro8, validation hidden-position MSE every2 epochs/epoch0, relative1e-4/earliest/patience20. Preserve random, selected pretrain and selected JEPA checkpoints. No response inputs/losses/selection.",
+  "calibration_ids": [60, 79],
+  "evaluation_ids": [100, 199],
+  "evaluation_boundary": "Held out from these encoders' gradient training and selection. Main-model cohort was evaluated in prior forecasting studies and some engineering studies; not a fresh globally untouched final test. Freeze each model before evaluation. All sparse seeds freeze before their held-out evaluation.",
+  "association": "Both raw z0/z1 at initial frame vs physical p200 (primary, fixed-original q.1 sides, strain-time OLS0..200 with separate intercepts, >=8 finite frames and absolute fitted axial span>=.001) and folded frame499 endpoint length-change ratio (secondary historical-paper estimator, smaller magnitude of reciprocal -dy/dx and -dx/dy, denominator1e-12). Pearson and Spearman, source-wise seed mean/sampleSD and valid/total. No axis or seed selection by evaluation scores.",
+  "shape": "Frames0..20. For each model/source/raw coordinate, fit 721 angles over [-pi/2,pi/2] to calibration-only endpoint-normalized latent paths using physical box epsilon_x/y. Maximize valid calibration count then minimize mean shape MSE; earliest angle ties. Endpoint threshold max(1e-10,.05*maxabs). Freeze coefficients and calibration-only mean normalized latent time curve before loading evaluation IDs. Report held-out shape RMSE and chord-removed relative bend discrepancy, valid/total, plus paired same-valid-network comparisons. Fixed plot IDs100/101/102, no response selection. Thermal trajectories remain unsmoothed; failure to beat time template is a reportable outcome.",
+  "reconstruction": "AE physical p200 R2 is reported separately; reuse existing frozen main-model metrics and compute sparse decoded-position p200 R2. No new propagator training or engineering verification.",
+  "execution": "RTX5090 PC modular-network-simulator, six CPU threads, serialized GPU work. Reuse current data and frozen results. No LAMMPS."
+}

@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "frozen import/path/hash",
+    "whitelisted manifest IDs",
+    "exact H16 window/shape and differentiable full unroll",
+    "future truth excluded from three-frame model input",
+    "late predicted NaN makes full201 validity ineligible without exception",
+    "wrapped PBS scheduler variable path unfolds exactly"
+  ],
+  "checks_sha256": "b0ca0cca133c59c38ed7a6b236fd008fc218859eaa48d6a02fe5dce6b62b212c",
+  "no_test_trajectories_loaded": true,
+  "no_training_run": true,
+  "protocol_sha256": "4f46bfc4e895adc40860eb6f158b3f79938b1be0e3d92d056c67a64ddc8a8499",
+  "run_sha256": "f8f5295ff82e19db137e12fdb2ce04bf258349f192b568582367dbae2286e12c",
+  "status": "passed",
+  "synthetic_latent_losses": {
+    "free16": 1.2331771850585938,
+    "one_step": 0.5750951170921326
+  }
+}

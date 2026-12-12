@@ -1,0 +1,208 @@
+{
+  "ae_reconstruction_seed_aggregate_sha256": "5ec4a3e8c4de964cd0289b6f5e1633be96553024e3f9d0c3ca1e711825e403ca",
+  "ae_reconstruction_seed_summary_sha256": "0f39ed7a999efbe48dba9d3be1e09a5bf433d6e4c66ff55b53ee987afb78ef13",
+  "association_seed_aggregate_sha256": "35deca59951dbcaaa2519fc8b83d00fd192a3133d52ef350b7781da4a05e9c85",
+  "association_seed_summary_sha256": "05e2746ce37589cc683e86bbc9373cf21726118fe23fdf8bc78c4ea607fc2a80",
+  "association_valid_per_source_seed": [
+    {
+      "arm": "spatial_jepa",
+      "seed": 123,
+      "source": "node_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "spatial_jepa",
+      "seed": 123,
+      "source": "stiffness_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "spatial_jepa",
+      "seed": 456,
+      "source": "node_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "spatial_jepa",
+      "seed": 456,
+      "source": "stiffness_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "spatial_jepa",
+      "seed": 786,
+      "source": "node_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "spatial_jepa",
+      "seed": 786,
+      "source": "stiffness_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "warm",
+      "seed": 123,
+      "source": "node_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "warm",
+      "seed": 123,
+      "source": "stiffness_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "warm",
+      "seed": 456,
+      "source": "node_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "warm",
+      "seed": 456,
+      "source": "stiffness_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "warm",
+      "seed": 786,
+      "source": "node_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "warm",
+      "seed": 786,
+      "source": "stiffness_low",
+      "total": 80,
+      "valid": 80
+    }
+  ],
+  "elapsed_seconds": 35.19161539711058,
+  "endpoint_frame": 499,
+  "environment": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "figure_pdf_sha256": "deae9802c50415864bf093c2dbdca32b113652f2177f055316f3e379b2ffc7f5",
+  "figure_provenance_sha256": "0acac5ef998a381d0b4dc92071e1e61723c62fc243d6902bc2d2c36ede8a63d5",
+  "frame_zero_boundary_quantile": 0.1,
+  "frozen_selection_ledger_sha256": "6d5fe9ab046ca4214c802605a313bd037de5e4ed02f36cac929d4fdca61159d3",
+  "heldout_ids_per_source": [
+    40,
+    119
+  ],
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "max_rss_kib": 3719320,
+  "md_steps_per_frame": 200,
+  "per_network_sha256": "57daed6d45d3a019eb1d95f139c57230a79de190cfda93dcc88df4e7e7c9f14f",
+  "reconstruction_valid_per_source_seed": [
+    {
+      "arm": "spatial_jepa",
+      "seed": 123,
+      "source": "node_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "spatial_jepa",
+      "seed": 123,
+      "source": "stiffness_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "spatial_jepa",
+      "seed": 456,
+      "source": "node_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "spatial_jepa",
+      "seed": 456,
+      "source": "stiffness_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "spatial_jepa",
+      "seed": 786,
+      "source": "node_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "spatial_jepa",
+      "seed": 786,
+      "source": "stiffness_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "warm",
+      "seed": 123,
+      "source": "node_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "warm",
+      "seed": 123,
+      "source": "stiffness_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "warm",
+      "seed": 456,
+      "source": "node_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "warm",
+      "seed": 456,
+      "source": "stiffness_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "warm",
+      "seed": 786,
+      "source": "node_low",
+      "total": 80,
+      "valid": 80
+    },
+    {
+      "arm": "warm",
+      "seed": 786,
+      "source": "stiffness_low",
+      "total": 80,
+      "valid": 80
+    }
+  ],
+  "response_in_training_or_selection": false,
+  "seeds": [
+    123,
+    456,
+    786
+  ],
+  "status": "completed",
+  "study": "paper_jepa_lowt_v1/one",
+  "train_ids_per_source": [
+    0
+  ],
+  "validation_ids_per_source": [
+    20,
+    39
+  ]
+}

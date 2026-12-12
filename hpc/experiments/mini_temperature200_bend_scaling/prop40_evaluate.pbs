@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+#PBS -N m200_prop40_eval
+#PBS -q mendels_q
+#PBS -l select=1:ncpus=8:mem=16gb
+#PBS -l place=free:shared
+#PBS -l walltime=12:00:00
+#PBS -j oe
+set -euo pipefail
+export LSS_PROJECT_ROOT=/rg/mendels_prj/alexander.z/latent-space-simulators
+export LSS_BASE_CODE="$LSS_PROJECT_ROOT/notebooks/results/mini_temperature200_frames500/code_v6"
+export LSS_CODE_ROOT="$LSS_PROJECT_ROOT/notebooks/results/mini_temperature200_bend_scaling/count40_propagator_code_v1"
+cd "$LSS_PROJECT_ROOT"
+export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$LSS_CODE_ROOT:$LSS_BASE_CODE/src:$LSS_BASE_CODE:/rg/mendels_prj/alexander.z/MetaForge/src"
+export MPLCONFIGDIR="/tmp/m200-prop40-eval-${PBS_JOBID}"
+exec >"$LSS_PROJECT_ROOT/notebooks/results/mini_temperature200_bend_scaling/count40_propagator_logs/${PBS_JOBID}.log" 2>&1
+exec /rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python -u "$LSS_CODE_ROOT/prop40_evaluate.py"

@@ -1,0 +1,51 @@
+{
+  "ae_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "attempt_cap": 1000,
+  "calibration": "The same response-calibrated high-minus-low physical-p groups from IDs60\u201379, interpolated at prescribed axial progress 2e-5*frame for frames1/5/10/20/50. This is downstream response-informed calibration, not response input or training loss.",
+  "calibration_paths_sha256": "c4cae0e740f9c6d845b9f7d58963755ce30ef3f85315469a1ef6f3b23ce99d44",
+  "calibration_sha256": "4433f58f7669a74e17180cad4c6f6bed27942507e3f619a9e1c3fe2b1dd22279",
+  "comparison": "Report paired physical p versus each original and descriptive GT top step40/terminal reference p from frozen exhaust_effects.csv for same IDs. One model seed and three development networks do not establish held-out engineering reliability.",
+  "endpoints": [
+    "step40",
+    "terminal"
+  ],
+  "fresh_starts": "Each network starts from its untouched original; group support is ranked from autonomous gradients and never initialized from a simulator-selected engineered design.",
+  "gt_effects_sha256": "9192767754bbe2befdb4979cea7c27ff0ce3dd9bcc507f41058abe02e2ddc83e",
+  "ids": [
+    85,
+    107,
+    115
+  ],
+  "manifest_sha256": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "models": "The same frozen AE40 seed123 and matching delta_mlp64 propagator selected historically by validation latent-delta loss. Autonomous input is target frame0 and edited reference context only; no observed future target frames.",
+  "objective": "Minimize frozen response-calibrated directional projection of autonomous latent frames1/5/10/20/50, differentiating through frame0 encoding, edited static context, and the full unrolled propagator.",
+  "optimizer": "Initial top ceil(5% movable nodes) by mean autonomous per-frame gradient norm; retain group while recomputing full gradient. Retire group on blocked geometry/ML, zero gradient, or five consecutive small accepted gains, then rerank remaining movable nodes excluding retired nodes. Negative gradient scaled to max .01 original mean rest length per attempt, full step plus eight halvings, accept Q <= previous Q+1e-12 with original-to-current and incremental physical/model geometry feasibility. Fixed K and incident rest updates. Cap at 1000 attempted steps.",
+  "propagator_sha256": "ca71a47de361316887add56f1d31d99e4b6c977252306c0c7e81659ec1382b2d",
+  "question": "Does an exhausted-group optimizer driven by autonomous frozen-model motion lower physical p on three high-positive node_low development networks?",
+  "resources": {
+    "collector": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "merge": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "physical": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "place": "free:shared",
+    "queue": "mendels_q",
+    "stage": {
+      "cpus": 4,
+      "memory_gb": 16,
+      "walltime_hours": 24
+    }
+  },
+  "selection_rule": "Freeze step40 and terminal cumulative guided designs for each network before LAMMPS, including early exhausted and attempt-cap cases. No physical selection.",
+  "source": "node_low",
+  "split": "heldout_development",
+  "study": "ae40_highp_autonomous_exhaust_v1",
+  "verification": "Globally hash six edited designs plus three pristine originals before LAMMPS; paired original thermal seeds, 51 frames at 200-MD cadence, original-boundary OLS frames10-50 and full51-frame geometry audit. Report every endpoint/failure without physical feedback."
+}

@@ -1,0 +1,60 @@
+{
+  "ae_sha256": "e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "calibration": "The same response-calibrated high-minus-low physical-p groups from IDs60\u201379, interpolated at prescribed axial progress 2e-5*frame for frames1/5/10/20/50. This is downstream response-informed calibration, not response input or training loss.",
+  "calibration_paths_sha256": "c4cae0e740f9c6d845b9f7d58963755ce30ef3f85315469a1ef6f3b23ce99d44",
+  "calibration_sha256": "4433f58f7669a74e17180cad4c6f6bed27942507e3f619a9e1c3fe2b1dd22279",
+  "comparison": "Compare all endpoints with their own original and predeclared parent terminal physical p using valid/total counts; parent physical outcomes do not enter initialization or optimization.",
+  "endpoints": [
+    "sweep5",
+    "terminal"
+  ],
+  "fresh_starts": "For each ID resume only its own predeclared parent terminal raw requested_delta_xy, pinned by parent frozen-design and stage hashes. All three IDs included regardless of physical result.",
+  "ids": [
+    85,
+    107,
+    115
+  ],
+  "manifest_sha256": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "models": "The same frozen AE40 seed123 and matching delta_mlp64 propagator selected historically by validation latent-delta loss. Autonomous input is target frame0 and edited reference context only; no observed future target frames.",
+  "objective": "Minimize the same frozen response-calibrated directional projection of autonomous frames1/5/10/20/50 from original frame0 only, with live edited reference context. No observed future target frames.",
+  "optimizer": "Exact prior coordinate continuation recipe: each sweep rank all movable nodes by mean per-frame autonomous gradient norm, ID tie; recompute full objective gradient before each node. Try normalized negative full node vector at .01 original mean rest length, then eight halvings; if full route has no feasible Q decrease, try x and y routes, choose best Q with x tie. Use original-to-current and incremental physical/model geometry feasibility, fixed K, incident rest updates. Accept only Q decrease >1e-12. Stop after 20 complete sweeps, 3000 node attempts, a full sweep with no accepted update, or two consecutive sweeps with gain <= max(1e-10,1e-6*abs(start Q)).",
+  "parent_effects_sha256": "dc05fda660e554e070f64e8606cf9f0d4522ac1fae636180f45e4cc01c5d2dc7",
+  "parent_frozen_designs_sha256": "8d57df7ade0bd92dffb6f7480d751c2e2750aab95e6e3c4a4c8c8fe90fe1a026",
+  "parent_global_freeze_sha256": "92c4e554d82e38af24d96f11ac814b7a88d241ff41cdb33d19ca00e00738be6c",
+  "parent_physical_completion_sha256": "149e343f64e60c09e61cbaf15347904776c82487c0e943c5876fb38d50b27257",
+  "parent_protocol_sha256": "e4944ab43c419d7882dd32d3bf848bbbe0e46c28ac344bfe6391718a61c8cd08",
+  "parent_stage_sha256": {
+    "107": "9566fd35b15c251737baff9fda8048b397a22ef18e8ce6901487dcfa1606c3c3",
+    "115": "af138a3850db4b07069d3a83b4a0798009f178136b25e8530307e37857014212",
+    "85": "d030bc73afa006e8d498c806c0c05ed3f02812b9353fb49cd1b1d87cc64be0eb"
+  },
+  "parent_study": "ae40_highp_autonomous_exhaust_v1",
+  "propagator_sha256": "ca71a47de361316887add56f1d31d99e4b6c977252306c0c7e81659ec1382b2d",
+  "question": "Can exact node-wise coordinate continuation from all three predeclared autonomous exhaust terminal designs further lower physical p?",
+  "resources": {
+    "collector": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "merge": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "physical": {
+      "cpus": 4,
+      "memory_gb": 8
+    },
+    "place": "free:shared",
+    "queue": "mendels_q",
+    "stage": {
+      "cpus": 4,
+      "memory_gb": 16,
+      "walltime_hours": 48
+    }
+  },
+  "selection_rule": "Freeze both sweep5 and terminal designs for every one of the three parent terminal designs before physical verification; carry terminal result into sweep5 if stopped earlier. No winner selection.",
+  "source": "node_low",
+  "split": "heldout_development",
+  "study": "ae40_highp_autonomous_coordinate_v1",
+  "verification": "Globally freeze six edited designs and three original baselines before LAMMPS. Paired original thermal seeds, 51 frames at 200-MD cadence, original-boundary OLS frames10-50 and full51-frame geometry audit. Report every endpoint and failure, no physical feedback."
+}

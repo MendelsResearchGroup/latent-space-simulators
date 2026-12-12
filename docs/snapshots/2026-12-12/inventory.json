@@ -1,0 +1,22 @@
+{
+  "notebooks/results": {
+    "files": 58517,
+    "bytes_including_link_targets": 28759554435
+  },
+  "runs/engineering": {
+    "files": 912,
+    "bytes_including_link_targets": 27592363
+  },
+  "notebooks/engineering/Planar Adam engineering": {
+    "files": 38,
+    "bytes_including_link_targets": 272377878
+  },
+  "../lss-data/mini_temperature_200_1500frames_max2K/mixed": {
+    "files": 2808,
+    "bytes_including_link_targets": 36142629851
+  },
+  "../lss-dependencies": {
+    "files": 159,
+    "bytes_including_link_targets": 2041928
+  }
+}

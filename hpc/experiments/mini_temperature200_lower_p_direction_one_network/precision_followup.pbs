@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+#PBS -N lowerp81_follow
+#PBS -q mendels_q
+#PBS -l select=1:ncpus=2:mem=4gb
+#PBS -l place=free:shared
+#PBS -l walltime=00:30:00
+#PBS -j oe
+set -euo pipefail
+export LSS_PROJECT_ROOT=/rg/mendels_prj/alexander.z/latent-space-simulators
+BASE="$LSS_PROJECT_ROOT/notebooks/results/mini_temperature200_lower_p_direction_one_network/physical_v1"
+PREC="$BASE/precision_replay"
+STRONG="$BASE/stronger_step_v1"
+export LSS_FROZEN_SRC="$BASE/code_snapshot/src"
+export PYTHONPATH="$LSS_FROZEN_SRC:/rg/mendels_prj/alexander.z/MetaForge/src"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 LSS_LAMMPS_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR="/tmp/lowerp81-follow-${PBS_JOBID}"
+export XDG_CACHE_HOME="/tmp/lowerp81-follow-cache-${PBS_JOBID}"
+cd "$LSS_PROJECT_ROOT"
+mkdir -p "$PREC/logs" "$MPLCONFIGDIR" "$XDG_CACHE_HOME"
+exec >"$PREC/logs/${PBS_JOBID}.log" 2>&1
+PYTHON=/rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python
+"$PYTHON" -u "$PREC/code_snapshot/run_precision_followup.py"
+"$PYTHON" -u "$PREC/code_snapshot/recover_physical_evaluation.py" "$PREC/runs" "$PREC/evaluation"
+"$PYTHON" -u "$PREC/code_snapshot/collect_stronger.py"
+"$PYTHON" -u "$PREC/code_snapshot/recover_physical_evaluation.py" "$BASE/runs" "$BASE/evaluation_v2"

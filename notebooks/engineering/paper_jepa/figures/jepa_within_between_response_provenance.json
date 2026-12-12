@@ -1,0 +1,14 @@
+{
+  "protocol": "Frozen spatial-JEPA seed 123; node_low IDs 80\u2013119; 5% node-edit budget; all 160 guided outcomes valid",
+  "panel_a": "All frozen guided physical delta-p values; hollow IDs 80\u201389, filled IDs 90\u2013119; horizontal arithmetic means",
+  "panel_b": "Exact algebraic decomposition using fitted boundary-strain slopes over frames 10\u201350: y=-(by_edit-by_base)/bx_base; x=by_edit*(1/bx_base-1/bx_edit); terms sum to delta-p",
+  "trajectory_integrity": "All 40 baseline and 80 within-edit dump SHA-256 values match physical_results.json before recomputation",
+  "y_absolute_term_larger": [
+    77,
+    80
+  ],
+  "sources_sha256": {
+    "notebooks/results/paper_jepa_lowt_engineering_v1/physical_results.json": "5ed268f36d3c281809f7b422602c2610d2fe06e307b0b720a47764ced026cdc5"
+  },
+  "derived_source_sha256": "77dae9ee082eeaf4cd3aa7472588d005a27f7b8a02c3c6b1c3197b29c3798730"
+}

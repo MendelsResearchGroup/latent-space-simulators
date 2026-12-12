@@ -1,0 +1,69 @@
+{
+  "ae_checkpoint_sha256": "19265c181d2cfd9ab9283f0320d4cfaeabd6665fcc4bb5479e83936390b9b576",
+  "comparison": "spatial-JEPA seed-123 reconstruction versus spatial-JEPA seed-123 autonomous rollout; no original-AE control",
+  "display_seed": 123,
+  "estimator": "fixed frame-0 q=0.1 boundary groups; separate OLS axial/transverse strain versus time; p=-s_y/s_x; >=8 finite pairs; |fitted axial change|>=0.001",
+  "figure": "story03c_response_scatter",
+  "horizon": 200,
+  "inputs": [
+    {
+      "path": "notebooks/results/paper_spatial_jepa_evidence_v2/heldout_ae_per_network.csv",
+      "sha256": "22490d0e56b0a30711c3a6e11bc5bc50304984f3dcbf411e36b0a881a5370871"
+    },
+    {
+      "path": "notebooks/results/paper_spatial_jepa_evidence_v2/heldout_ae_source_horizon.csv",
+      "sha256": "07e9f04da0afa6e5f721390c4932c68f92d7114bc0309114737e06f8527e8b5b"
+    },
+    {
+      "path": "notebooks/results/paper_spatial_jepa_evidence_v2/heldout_rollout_per_network.csv",
+      "sha256": "599e991963c1018b9db4e26a6474241323bb22a3c1b2872ca873454685f1fea5"
+    },
+    {
+      "path": "notebooks/results/paper_spatial_jepa_evidence_v2/heldout_rollout_source_horizon.csv",
+      "sha256": "a8f823b6388e5d165a2c2b9042aab3ced8f803f5f56c2890da9d7d9bd26c0291"
+    },
+    {
+      "path": "notebooks/results/paper_spatial_jepa_evidence_v2/evaluation_completed.json",
+      "sha256": "fc485e8b98b453da9ad62b22232070c9ae551d60051556e81a922ce021c47a6d"
+    },
+    {
+      "path": "notebooks/results/paper_spatial_jepa_evidence_v2/frozen_selection_ledger.json",
+      "sha256": "fdf4526346978f27cba007208fa14674295c6f965bbcc51a147089ba8aaac95a"
+    },
+    {
+      "path": "hpc/experiments/paper_spatial_jepa_evidence_v2/protocol.json",
+      "sha256": "cd5128108f71adbac3560a2e1c005f13c94e5928e944ebcfc1c5a87eb3dd3602"
+    },
+    {
+      "path": "hpc/experiments/paper_spatial_jepa_2d_v3/protocol.json",
+      "sha256": "d7adc47f120157a3c83c33b23c9d9d3ddbb1902a989597d933ff152412bc43e7"
+    },
+    {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/manifest.json",
+      "sha256": "931962108ac971fa8fa5341128cd9450f7dd8a6a62f7fadfe8e432f1f23d77c8"
+    },
+    {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/manifest.json",
+      "sha256": "844f8ce24e698e2f54d36c30e02ec4103d868222acfed7da711d604723b5202b"
+    }
+  ],
+  "layout": "rows: reconstruction then autonomous rollout; columns: node then stiffness disorder",
+  "outputs": [
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story03c_response_scatter.png",
+      "sha256": "230031fee89b6f3b7a9d71e234f7a6dba175c6b0057f1094ae9a25f38e38ff20"
+    },
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story03c_response_scatter.pdf",
+      "sha256": "d4367b25f6ee31beb8fd3c1155ce9bb86165adb399c210629b9b2ff1611f3782"
+    }
+  ],
+  "question": "How do spatial-JEPA reconstruction and autonomous frame-200 response compare across temperature?",
+  "rollout_label": "spatial_jepa_s123",
+  "selection_boundary": "checkpoints frozen before held-out IDs 100-199 were read",
+  "temperature_range_K": [
+    0.01,
+    2.0
+  ],
+  "valid_total_per_panel": "100/100"
+}

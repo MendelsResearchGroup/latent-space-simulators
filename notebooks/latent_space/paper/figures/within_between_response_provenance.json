@@ -1,0 +1,103 @@
+{
+  "between_direction": "Response-calibrated lower-p/higher-p objective sign",
+  "between_expansion_ids": [
+    90,
+    119
+  ],
+  "between_expected_sign_count": [
+    73,
+    80
+  ],
+  "between_first_ten_ids": [
+    80,
+    89
+  ],
+  "figure": "within_between_response.pdf",
+  "guided_valid_total": {
+    "between_higher": [
+      40,
+      40
+    ],
+    "between_lower": [
+      40,
+      40
+    ],
+    "within_minus": [
+      40,
+      40
+    ],
+    "within_plus": [
+      40,
+      40
+    ]
+  },
+  "means_delta_p": {
+    "between_higher": 0.001473122639720897,
+    "between_lower": -0.0013863304423691722,
+    "within_minus": -0.002073322604597327,
+    "within_plus": 0.0023340144231365654
+  },
+  "output_sha256": {
+    "pdf": "f3c419502a253f8f20ae6508277c44c2fa56b31718817a4d64c3389ec6ea56b8",
+    "png": "a8e3ca107320fa9e876b574ac6133d016fce2d74391154eb6e8167a5674cce0c"
+  },
+  "panel_a": "Every guided physical delta-p; dots are networks with deterministic x-jitter, hollow=first 10, filled=expansion 30; horizontal ticks are arithmetic group means; no normalization or exclusions",
+  "panel_b": "Within edits only; each faint dot is a network term, separate transverse and axial terms; horizontal ticks are arithmetic means; exact delta-p=transverse+axial",
+  "protocol": "Frozen AE40 seed 123; node_low IDs 80\u2013119; one paired physical thermal realization per network; fixed-K node edits; boundary strain-time OLS on frames 10\u201350",
+  "sources_sha256": {
+    "notebooks/results/ae40_matched_inter_direction_expand30_v1/physical_effects.csv": "9e6aab1545eb8034ce6352825dea6257f081ace33a537978f00c19b9e47e6753",
+    "notebooks/results/ae40_matched_inter_direction_v1/physical_effects.csv": "e16f959489286ebcf1a0ccf6dd9e51f2d442041ed7698990addfaf68c98c20c5",
+    "notebooks/results/within_motion_mechanism_audit_v1/physical/decomposition_per_edit.csv": "a851efd221f23050a34d0411770a9aaf7acfc2d494298c7be00453f865d51918"
+  },
+  "transverse_dominates_count": [
+    77,
+    80
+  ],
+  "within_contribution_means": {
+    "minus_axial": 0.00011772258037673415,
+    "minus_transverse": -0.00219104518497407,
+    "plus_axial": -0.00013451945143261033,
+    "plus_transverse": 0.002468533874569193
+  },
+  "within_correct_by_direction": {
+    "minus": 35,
+    "plus": 36
+  },
+  "within_direction": "Uncalibrated within-trajectory gradient sign; minus and plus are not p-labelled model objectives",
+  "within_expansion_ids": [
+    80,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+  ],
+  "within_first_ten_ids": [
+    81,
+    90
+  ]
+}

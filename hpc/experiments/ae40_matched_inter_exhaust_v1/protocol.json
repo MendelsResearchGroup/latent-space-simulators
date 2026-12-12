@@ -1,0 +1,22 @@
+{
+  "study":"ae40_matched_inter_exhaust_v1",
+  "cohort":{"source":"node_low","split":"heldout_development","ids_first":80,"ids_last":119},
+  "model_sha256":"e0275e1dbc8fd7695a003c92765dcee36d18d14ee0d22ae09e66ae1c9460f6c0",
+  "manifest_sha256":"347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "fixed_iterative_global_freeze_sha256":"c63809a87557d13b2148f174fde663254594030631fc45f127775a91043f2053",
+  "fixed_iterative_frozen_designs_sha256":"1effda466b45fe5d035b8d8327965d13efb50f54b4685816af0aa15cc38c4363",
+  "fixed_iterative_physical_completion_sha256":"e09bca5b4c2e2de650d9bef31c64976ae64a199e2d4c9efaf875d70e39d6cb9a",
+  "fixed_iterative_effects_sha256":"32604cb088a4198640674a0c151303709b4d54f664f680b7eb49811a49d4d4b3",
+  "rerank_global_freeze_sha256":"53416fb2256a1a58c70b5719ba2aa8d300864377eba63e0177ff245e16035907",
+  "rerank_frozen_designs_sha256":"1c2d5b5f9565de6e60751155ae9ce87a297a9f78810c83e0690d4af3b433cd67",
+  "rerank_physical_completion_sha256":"1504683fc0372df8f5864b209bddd0d746075f57fc86b47c18f7d4ceb056d5b4",
+  "rerank_effects_sha256":"19f5b7948eb7624e3a87a0e31c4202b456215acba21ad2457511d194f9cc0940",
+  "objective":"Minimize mean frozen direction dot observed-motion-conditioned AE latent with original observed displacement fixed; K fixed, rest lengths updated",
+  "direction":"Frozen original high-minus-low matched-compression calibration at frames1,5,10,20,50",
+  "support":"Initial original top ceil5% movable nodes. Retire a group upon blocked geometry/ML proposal, zero gradient, or five consecutive accepted gains <= max(1e-12, .01*first positive accepted gain for group). Exclude all retired nodes permanently. Rerank remaining movable nodes by mean per-frame gradient norm with node-ID tie break. Retain all cumulative edits.",
+  "steps":{"increment_max_node_fraction_mean_rest":0.01,"max_halvings":8,"max_update_attempts":1000,"endpoints":["step40","terminal"],"step40_definition":"After 40 proposed update attempts; if terminal earlier, carry terminal design and flag","termination":"All movable nodes retired => exhausted; 1000 update attempts with remaining nodes => budget_limited","acceptance":"Original-to-candidate and preceding-to-candidate geometry feasible and Q nonincrease"},
+  "controls":"Ten independent uniform permutations of the full movable-node cumulative displacement field including zero vectors. No fixed-node mapping or geometry repair. Seed 20261103+ID+10000*endpoint_code, code 1 step40 or 2 terminal.",
+  "physics":"Freeze all 880 conditions before LAMMPS; physical fixed-side OLS10..50 on 51 frames and trajectory geometry audit; report every failure; never use physical results in search or winner selection",
+  "comparison":"Step40 versus both prior fixed-support and rerank40, terminal versus own step40 and original; report valid/total, total moved nodes, path budget, retirement reasons and exhausted versus budget-limited",
+  "resources":{"queue":"mendels_q","place":"free:shared","stage":{"ncpus":4,"mem_gb":16,"walltime_hours":8},"physical":{"ncpus":6,"mem_gb":8},"collector":{"ncpus":6,"mem_gb":8}}
+}

@@ -1,0 +1,63 @@
+{
+  "figure": "story03d_temperature_error",
+  "question": "Where across 0.01-2 K does spatial JEPA change autonomous physical-response error?",
+  "comparison": "warm AE control versus spatial JEPA; matched held-out IDs, horizons, estimator, and five propagator seeds",
+  "mode": "autonomous rollout from observed frames 0-2; not AE reconstruction",
+  "estimator": "fixed frame-0 q=0.1 boundary groups; separate OLS axial/transverse strain versus time; p=-s_y/s_x; >=8 finite pairs; |fitted axial change|>=0.001",
+  "selection_boundary": "all checkpoints frozen before held-out IDs 100-199 were read; no held-out selection or rescoring",
+  "inputs": [
+    {
+      "path": "notebooks/results/paper_spatial_jepa_evidence_v2/heldout_rollout_per_network.csv",
+      "sha256": "599e991963c1018b9db4e26a6474241323bb22a3c1b2872ca873454685f1fea5"
+    },
+    {
+      "path": "notebooks/results/paper_spatial_jepa_evidence_v2/heldout_rollout_source_horizon.csv",
+      "sha256": "a8f823b6388e5d165a2c2b9042aab3ced8f803f5f56c2890da9d7d9bd26c0291"
+    },
+    {
+      "path": "notebooks/results/paper_spatial_jepa_evidence_v2/heldout_rollout_seed_summary.csv",
+      "sha256": "3bbf8db4eedf7e5286139267fc2c2e9c6b00dd2c24374cd49cd2e81546780136"
+    },
+    {
+      "path": "notebooks/results/paper_spatial_jepa_evidence_v2/heldout_ae_source_horizon.csv",
+      "sha256": "07e9f04da0afa6e5f721390c4932c68f92d7114bc0309114737e06f8527e8b5b"
+    },
+    {
+      "path": "notebooks/results/paper_spatial_jepa_evidence_v2/evaluation_completed.json",
+      "sha256": "fc485e8b98b453da9ad62b22232070c9ae551d60051556e81a922ce021c47a6d"
+    },
+    {
+      "path": "notebooks/results/paper_spatial_jepa_evidence_v2/frozen_selection_ledger.json",
+      "sha256": "fdf4526346978f27cba007208fa14674295c6f965bbcc51a147089ba8aaac95a"
+    },
+    {
+      "path": "hpc/experiments/paper_spatial_jepa_evidence_v2/protocol.json",
+      "sha256": "cd5128108f71adbac3560a2e1c005f13c94e5928e944ebcfc1c5a87eb3dd3602"
+    },
+    {
+      "path": "hpc/experiments/paper_spatial_jepa_2d_v3/protocol.json",
+      "sha256": "d7adc47f120157a3c83c33b23c9d9d3ddbb1902a989597d933ff152412bc43e7"
+    },
+    {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/manifest.json",
+      "sha256": "931962108ac971fa8fa5341128cd9450f7dd8a6a62f7fadfe8e432f1f23d77c8"
+    },
+    {
+      "path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/manifest.json",
+      "sha256": "844f8ce24e698e2f54d36c30e02ec4103d868222acfed7da711d604723b5202b"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story03d_temperature_error.png",
+      "sha256": "41b498e1012a8a5f373b874e36d00ec5a7205953d9cc021410c271dcc828fe79"
+    },
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story03d_temperature_error.pdf",
+      "sha256": "00dfc7c0719875536a23d3738846c5a3155604e6bb12dd1c5e314e788cb64c6b"
+    }
+  ],
+  "horizon": 200,
+  "seed_count": 5,
+  "aggregation": "network MAE within seed and temperature; mean and sample SD across seeds"
+}

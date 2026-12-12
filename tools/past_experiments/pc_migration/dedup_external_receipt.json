@@ -1,0 +1,22 @@
+{
+  "scope": "Source repository regular files at least 1 MiB versus existing /home/alexz/MetaForge regular files over 1 MiB; excludes credentials, virtual environments, __pycache__, and .pytest_cache",
+  "source_files_scanned": 11416,
+  "source_bytes_scanned": 117410989580,
+  "remote_files_scanned": 8180,
+  "same_size_candidates": 3,
+  "verified_duplicates": [
+    {
+      "source_relative_path": "data/reid_200_frames.pt",
+      "existing_remote_path": "/home/alexz/MetaForge/results/compression_no_lj_near_zero_new_reid/new_reid_combined_initial_first102_no_LJ_T_1em7K_compression_200frames.pt",
+      "size_bytes": 310435942,
+      "sha256": "991bfe6a0029b73d5dfe7070dfe360f057377667b594b5055d0fd6da7fb95659",
+      "destination_relative_path": "data/reid_200_frames.pt",
+      "proposed_action": "Exclude from rsync and create a symlink at the destination after checking the existing target hash; never replace an existing destination file"
+    }
+  ],
+  "same_size_nonmatches": [
+    "notebooks/results/lj100_propagator/runs/mp2d_s456_latent_state_lr0.0001/per_network_rows.csv",
+    "notebooks/results/mixed200_reduced_count_focus/joint5/latent/development/positions/stiffness_mixed_090.npz"
+  ],
+  "estimated_transfer_bytes_saved": 310435942
+}

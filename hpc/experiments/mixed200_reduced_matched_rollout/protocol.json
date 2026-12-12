@@ -1,0 +1,19 @@
+{
+  "study": "mixed200_reduced_matched_rollout",
+  "question": "On the reduced-temperature mixed sources, how do a frozen compact AE plus latent-delta propagator and a direct normalized acceleration GNN compare in two-observation autonomous prediction?",
+  "pilot": "one model seed 123; model-family comparison, not a causal bottleneck test or independent thermal-seed replication",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "split": "notebooks/results/mixed200_horizon_count/split.json",
+  "baseline_ae": "notebooks/results/mixed200_reduced_temperature_ae/h499_d2_raw_s123/ae.pt",
+  "baseline_ae_job_id": 4800140,
+  "baseline_ae_sha256": "59f5ce7243de9dfc6c5532d1a6df420694e4416a4ae7f69549f876ed621acd17",
+  "frozen_base_code": "notebooks/results/mixed200_ae_denoise/code_v1",
+  "frozen_base_run_sha256": "46116760b8989e306d663b49593e2fb2952d7063fe9c679488394e6dd97e2a8c",
+  "training": {"seed": 123, "train_ids_per_source": 20, "train_frames_inclusive": [0, 499], "transitions_inclusive": [1, 498], "passes": 60, "batch_graphs": 32, "optimizer": "Adam", "learning_rate": 0.0001, "weight_decay": 0.00001, "clip_norm": 1.0, "latent_objective": "standardized one-step latent delta MSE", "gnn_objective": "standardized one-step normalized-domain acceleration MSE"},
+  "models": {"latent": "frozen baseline canonical raw 2D AE + canonical deltaMLP64 and mean16 static reference context", "direct": "NormalizedAccelerationGNN hidden64, four LayerNorm message-passing blocks, node_dim6 [physical reference positions, normalized current displacement, normalized last velocity], reference physical springs only, fixed frame0 periodic box for edge geometry"},
+  "checkpoint": "For both modes, minimum equal-source physical next-position MSE across every epoch 0..59; fixed 32 rounded linspace transition times in [1,498] on all validation IDs60..79. Earliest within 1e-8 tolerance. No p-ratio or strain selection.",
+  "initial_condition": "Both use observed true frames0,1 only and predict frames2..200. Static frame0 reference geometry/graph available to both. No future ground-truth state, dynamic edges, box, boundary motion, temperature, source label, strain, or p-ratio enters rollout.",
+  "evaluation": "Development IDs80..119/source; horizons10/20/50/100/150/200; physical fixed-frame0 q0.10 side groups, separate intercept OLS on axial/transverse strains 0..h, p=-slope_y/slope_x, >=8 finite frames and absolute fitted axial span>=0.001. Save physical true/predicted paths and report source-wise valid/total, fitted spans, and coordinate MSE. Constant-velocity and observed-frame AE reconstruction are separate diagnostics, not an upper bound. Final IDs>=120 untouched.",
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "36:00:00", "maximum_concurrent": 2}
+}

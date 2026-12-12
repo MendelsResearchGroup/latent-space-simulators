@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#PBS -N ae40_highp_merge
+#PBS -q mendels_q
+#PBS -l select=1:ncpus=4:mem=8gb
+#PBS -l place=free:shared
+#PBS -l walltime=00:20:00
+#PBS -j oe
+set -euo pipefail
+cd /rg/mendels_prj/alexander.z/latent-space-simulators
+mkdir -p notebooks/results/ae40_highp_autonomous_coordinate_120_v1/logs
+exec >"notebooks/results/ae40_highp_autonomous_coordinate_120_v1/logs/merge_${PBS_JOBID}.log" 2>&1
+/rg/mendels_prj/alexander.z/DL-course-project/.venv/bin/python -u hpc/experiments/ae40_highp_autonomous_coordinate_120_v1/merge.py

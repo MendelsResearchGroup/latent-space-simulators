@@ -9,7 +9,16 @@ dist/
 .ipynb_checkpoints/
 .DS_Store
 
-data
+/data/
+
+# PC-local outputs. Selected evidence tables and receipts are versioned explicitly.
+/notebooks/results/
+/runs/engineering/
+/notebooks/engineering/Planar Adam engineering/*.gif
+/.vscode/
+
+# Separate paper checkout, pinned in docs/snapshots/.
+/paper_spatial_jepa_revision/
 
 # Local datasets and trained weights (included in the working copy)
 *.pt
@@ -30,11 +39,3 @@ data
 **/job_logs/
 **/*.lock
 hpc/runs/
-
-# Historical frozen source bundles; recipes and metrics remain visible
-notebooks/results/**/code_v*/
-notebooks/results/hpc_runs/
-notebooks/results/hpc_diagnostics/
-notebooks/results/**/code/
-notebooks/results/**/analysis_code*/
-notebooks/results/compact_lj_pratio/snapshots/*/src/

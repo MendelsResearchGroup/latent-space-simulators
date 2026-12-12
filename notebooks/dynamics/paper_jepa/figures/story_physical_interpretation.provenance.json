@@ -1,0 +1,123 @@
+{
+  "calibration": "IDs 60-79 per source fit one fixed epsilon_x/epsilon_y mixture for each latent coordinate; coefficients frozen before evaluation",
+  "curve_display_ids": {
+    "node_low": 80,
+    "stiffness_low": 86
+  },
+  "curve_display_rule": "First previously frozen display ID per source; no response- or fit-based replacement",
+  "evaluation": "IDs 80-119 per source; 40/40 valid paired comparisons for every source/coordinate",
+  "figure": "story_physical_interpretation",
+  "frames": [
+    0,
+    20
+  ],
+  "geometry": "Measured frames 0 and 20 at saved physical scale with no displacement amplification; deterministic first held-out ID 80 for both sources; periodic bonds drawn using minimum-image wrapping and clipped at the displayed box",
+  "inputs": [
+    {
+      "path": "notebooks/results/paper_jepa_lowt_v1/two_evaluation/plot_curves.csv",
+      "sha256": "9be3de692cd6683f445a3075e448a90f19987493422b5f1064328cc644dc9054"
+    },
+    {
+      "path": "notebooks/results/paper_jepa_lowt_v1/two_evaluation/per_network.csv",
+      "sha256": "8bafe4fde53a732e89d142485e9c4047e818a64dc5eb68fc404c94345dff1f86"
+    },
+    {
+      "path": "notebooks/results/paper_jepa_lowt_v1/two_evaluation/coefficients_frozen.json",
+      "sha256": "782c147fde47ba2fcc63c355ab734350c533b57b42201b65faefb6cbb5d0fce7"
+    },
+    {
+      "path": "notebooks/results/paper_jepa_lowt_v1/two_evaluation/completed.json",
+      "sha256": "12a119a566df2bd149d624c84ae6c9c2570f163939b44dc743bc4b0e56b2e20d"
+    },
+    {
+      "path": "hpc/experiments/paper_jepa_lowt_v1/protocol.json",
+      "sha256": "7e7a0eb7390323f807ed6d0b0d60a8b79440d5eb10927b4fafc6accb1fa9fff3"
+    },
+    {
+      "path": "notebooks/results/mini_temperature200_frames500/data_manifest.json",
+      "sha256": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87"
+    },
+    {
+      "path": "/rg/mendels_prj/alexander.z/latent-space-simulators/notebooks/results/mini_temperature200_frames500/data/node_low_ids000_119_frames000_499.pt",
+      "sha256": "7b011b3d28ad7ffa2ec5ac76f1072265ee8bd502e0aa8aec13ea05c5d6e49f14",
+      "source": "node_low"
+    },
+    {
+      "path": "/rg/mendels_prj/alexander.z/latent-space-simulators/notebooks/results/mini_temperature200_frames500/data/stiffness_low_ids000_119_frames000_499.pt",
+      "sha256": "6609601352f2577b7001acae9e1a8cd1a94deb9ef61e6ac392fb3e64ca78385c",
+      "source": "stiffness_low"
+    }
+  ],
+  "md_steps_per_frame": 200,
+  "metric": "Relative L2 discrepancy between endpoint-chord-removed normalized curves; paired comparator is the calibration-cohort mean normalized latent-time curve",
+  "model": "40-trajectory spatial JEPA, seed 123, selected epoch 2; original AE excluded",
+  "normalization": "Each latent and physical-mixture curve is divided separately by its own frame-20 endpoint after threshold max(1e-10, 5% of max absolute curve value)",
+  "outputs": [
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story_physical_interpretation.png",
+      "sha256": "b55fe34fb216dad01023248095b6da7aeb116e9428544f6f6b386aa9fdb71402"
+    },
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story_physical_interpretation.pdf",
+      "sha256": "0296809f0724c7c45169cbf02568a60af38e3fdcd084496f3d095efbe7841540"
+    }
+  ],
+  "paired_summary": [
+    {
+      "axis": "dz0",
+      "median_mean_time_error": 0.513078211860389,
+      "median_physical_mixture_error": 0.15687421829879983,
+      "physical_mixture_wins": 38,
+      "source": "node_low",
+      "total": 40,
+      "valid": 40
+    },
+    {
+      "axis": "dz1",
+      "median_mean_time_error": 0.2945692442652459,
+      "median_physical_mixture_error": 0.05632581890422805,
+      "physical_mixture_wins": 34,
+      "source": "node_low",
+      "total": 40,
+      "valid": 40
+    },
+    {
+      "axis": "dz0",
+      "median_mean_time_error": 0.44900431232413696,
+      "median_physical_mixture_error": 0.27020279985914564,
+      "physical_mixture_wins": 32,
+      "source": "stiffness_low",
+      "total": 40,
+      "valid": 40
+    },
+    {
+      "axis": "dz1",
+      "median_mean_time_error": 0.3037716266745948,
+      "median_physical_mixture_error": 0.058766628467244106,
+      "physical_mixture_wins": 38,
+      "source": "stiffness_low",
+      "total": 40,
+      "valid": 40
+    }
+  ],
+  "question": "Do updated JEPA latent path shapes follow each held-out network\u2019s physical strain evolution beyond shared mean timing?",
+  "source_tables": [
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story_physical_interpretation.geometry_nodes.csv",
+      "sha256": "54f0fa9683550b417bae54c2342f8e931400e051079b80308b455abb9bd5b2f3"
+    },
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story_physical_interpretation.geometry_edges.csv",
+      "sha256": "ea2a817ce2ac71eebec9c9e11ed8f5f2474cae0fb71d7e7869ce9e8a88107d2c"
+    },
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story_physical_interpretation.example_curves.csv",
+      "sha256": "5a340a2effdb751093897cad3bffe03e8b125087fe83b870330ff818740d6348"
+    },
+    {
+      "path": "notebooks/dynamics/paper_jepa/figures/story_physical_interpretation.aggregate.csv",
+      "sha256": "821f8dd3e0d7ddac7de5f36a11a19e0fd8bb206d12d3657d04d8e85ad7678c2b"
+    }
+  ],
+  "temperature_K": 1e-07
+}

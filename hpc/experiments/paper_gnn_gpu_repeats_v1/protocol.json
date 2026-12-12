@@ -1,0 +1,101 @@
+{
+  "claim_boundary": "GPU repeats support old-temperature validation ranking only. Existing seed123 CPU checkpoints and previously inspected transfer evidence are separate; no transfer-based selection.",
+  "config_order": [
+    "h16_clean_w64_d4_lr3e4",
+    "h8_noise_f01_w64_d4_lr3e4"
+  ],
+  "configs": {
+    "h16_clean_w64_d4_lr3e4": {
+      "depth": 4,
+      "horizon": 16,
+      "lr": 0.0003,
+      "mode": "acceleration",
+      "noise_factor": 0.0,
+      "width": 64
+    },
+    "h8_noise_f01_w64_d4_lr3e4": {
+      "depth": 4,
+      "horizon": 8,
+      "lr": 0.0003,
+      "mode": "acceleration",
+      "noise_factor": 0.1,
+      "width": 64
+    }
+  },
+  "data": "Reuse frozen old0.01\u20136K train/validation 500-frame cache from paper_matched_gnn60_v1; no new raw data or train/validation split.",
+  "gpu_audit": {
+    "allow_tf32": false,
+    "audit_pass_required_before_fits": true,
+    "cpu_gpu_gradient_relative_l2_tolerance": 0.002,
+    "cpu_gpu_loss_relative_tolerance": 0.0002,
+    "cpu_gpu_prediction_absolute_tolerance": 0.0002,
+    "cpu_threads": 8,
+    "device": "V100",
+    "fixed_clean_horizons": [
+      8,
+      16
+    ],
+    "gpu_memory_request_gb": 16,
+    "graph_windows": 8,
+    "no_amp": true,
+    "timing_repeats": 3
+  },
+  "loss": "Acceleration output and same train-only acc_std position loss as paper_gnn_tuning_v1, equal weight per graph/horizon. H16 clean unrolls16 steps. H8 noise factors.1/.3 add independent per-node/xy Gaussian eta1,eta2 scaled by train-only next-velocity std to local three-frame history offsets [0,eta1,eta1+eta2]; frame0 reference remains clean, future targets are clean, no noise after initial history and no teacher forcing. Full gradients.",
+  "maximum_epochs": 200,
+  "old_cache_files_sha256": {
+    "statistics": "24efddd5484f314c7e3cd520cebf9fcfa48310540b17db7bdf2db84a26cb7e98",
+    "training": "1a73b70f26b98fbf3ad440d1b7bf70ec41f537fbaaa815c5f3057d035b18b8ad",
+    "validation": "c019c5b24816d2b779c568c443e14777a4fecd53fd626e64c0ec571aa84b0d66"
+  },
+  "old_cache_receipt_sha256": "cf31d153b26199c9c8a120fa2ab3075843eb1982114ee37dba70bef818732339",
+  "old_code_manifest_sha256": "f4b453226e3533ab00b0dfbc0013a32621b78cd1f3e8b68c41b7089b8864c977",
+  "old_gnn_run_sha256": "4dd7891b6c29f801612b902fdfd1c8e54222cb805b3aa6f67bd06e634a17d86e",
+  "optimization": "Adam LR3e-4, wd1e-5, clip1, effective batch64, microbatch8; every complete window once per epoch, maximum200, same resume state and no optimizer-update cap.",
+  "question": "Do the two leading stability configurations retain their old-temperature validation response across additional seeds 456 and 786?",
+  "repeat_seeds": [
+    456,
+    786
+  ],
+  "resources": {
+    "audit_walltime_hours": 1,
+    "cpus": 8,
+    "fit_walltime_hours": 72,
+    "gpu_count": 1,
+    "memory_gb": 16,
+    "place": "free:shared",
+    "queue": "gpu_v100_q"
+  },
+  "screen_seed_completed": {
+    "h16_clean_w64_d4_lr3e4": 123,
+    "h8_noise_f01_w64_d4_lr3e4": 123
+  },
+  "selection_frozen_from": "paper_gnn_stability_v1/protocol.json; response-informed old-temperature validation h200 40/40 each source, >1e-4 improvement, patience20, earliest tie",
+  "sources": [
+    "node_mixed",
+    "stiffness_mixed"
+  ],
+  "split": {
+    "final_test_used_for_selection": false,
+    "train_ids_per_source": [
+      0,
+      59
+    ],
+    "validation_ids_per_source": [
+      60,
+      99
+    ]
+  },
+  "stability_protocol_sha256": "201a8b927d8e3a69549deb406e7529a7f71319d2b9a66dad7ad1b6bb631a2031",
+  "study": "paper_gnn_gpu_repeats_v1",
+  "training_starts": {
+    "h16": [
+      2,
+      483
+    ],
+    "h8": [
+      2,
+      491
+    ]
+  },
+  "validation_selection": "Every two epochs plus epoch0: autonomous physical p R2 through h200, equal mean of node/stiffness source R2 on old validation IDs60\u201399; 40/40 true/pred valid per source required, >1e-4 strict improvement, earliest tie; ReduceLROnPlateau factor.5 patience3 after first eligible, early stop20 epochs after best eligible, max200. Response-informed validation only. Validation has no history noise."
+}

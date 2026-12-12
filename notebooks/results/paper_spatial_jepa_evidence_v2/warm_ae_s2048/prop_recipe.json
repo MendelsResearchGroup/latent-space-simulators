@@ -1,0 +1,26 @@
+{
+  "arm": "warm_ae",
+  "cuda": null,
+  "frozen_h8_runner_sha256": "38c84abbc4cdfac22cc40a49f4857cabe435ed4db8039c6ac958b40992e8434a",
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "input_hashes": {
+    "cache_alias_identity_sha256": "38a9fc28a390a3b1f6bef04d32ca2b5987adf4061604c2a65949ee506ac309c4",
+    "evidence_protocol_sha256": "cd5128108f71adbac3560a2e1c005f13c94e5928e944ebcfc1c5a87eb3dd3602",
+    "evidence_wrapper_sha256": "57aadc5e3a33ecadd70427bc0798f891e58dacca6a57095884257add563f921a",
+    "selected_ae_sha256": "332503562c596c2cedd0d83e560bbd7de178ae891082c52fbde929a051996503",
+    "train_cache_sha256": "880d8a1be5f0ff5dc810c74aa2fa8f8df6cf56fe13615a6465fbfa9eac9d0ae7",
+    "train_statistics_sha256": "cd4a1f8a48e0f98b87e7cfdb007f0cc0a6ee4d136e7167216c17af0404c851a9",
+    "validation_cache_sha256": "86fd25a855a263ef79937d84cc4d2215c6e56a9aed369cf6d3d6eadea2c7c923"
+  },
+  "manifest_sha256": "12102eb4cff1b61b4f4c6879983f48d21f80569e1f0cc6412b7911dc769fb5d5",
+  "protocol_sha256": "d7adc47f120157a3c83c33b23c9d9d3ddbb1902a989597d933ff152412bc43e7",
+  "python": "3.10.19 | packaged by conda-forge | (main, Oct 22 2025, 22:29:10) [GCC 14.3.0]",
+  "runner_sha256": "de6cd7026372ef1365405d50f65930903bc03e3f50c7b19834c239272941b5ef",
+  "seed": 2048,
+  "spatial_helper_sha256": "076bfa2b1221ae4e49638ba9e9c3cf3873f2b155afe5f635a5f3ce4a2a942981",
+  "stage": "prop",
+  "study": "paper_spatial_jepa_2d_v3",
+  "temporal_data_helper_sha256": "ae7c8507ddd9bf08af9be93ade421adb6e246f8ad5b4fe2c4f19d98bd5b65ab1",
+  "torch": "2.8.0+cu128",
+  "warm_ae_sha256": "20b4d8103fe4b843e4d6100280bb41e457483e7dc34d143bd50e4e64174280b1"
+}

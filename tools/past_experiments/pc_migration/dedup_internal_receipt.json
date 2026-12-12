@@ -1,0 +1,11 @@
+{
+  "scope": "Immutable source data files at least 1 MiB under data/**, **/raw_data/**, or named trajectory.pt under **/physics/**",
+  "eligible_files": 1460,
+  "eligible_bytes": 48503219450,
+  "same_size_groups": 200,
+  "files_in_same_size_groups": 1413,
+  "method": "For every file in a same-size group, SHA256 the concatenation of the first, middle, and final 65536 bytes. Any difference in these sampled bytes proves the complete file bytes differ. Full-file SHA256 is needed only for files with the same sampled digest.",
+  "sample_digest_match_groups": 0,
+  "verified_duplicate_groups": 0,
+  "deduplication_recommendation": "No internal hardlinks or additional transfer exclusions for this immutable data scope. Distinct thermal realization trajectories must remain separate."
+}

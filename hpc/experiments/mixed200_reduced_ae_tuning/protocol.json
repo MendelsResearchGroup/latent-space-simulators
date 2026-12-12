@@ -1,0 +1,21 @@
+{
+  "study": "mixed200_reduced_ae_tuning",
+  "question": "Does the coordinate-selected reduced-temperature 2D AE improve with a lower constant learning rate or a five-epoch linear learning-rate ramp?",
+  "baseline": "notebooks/results/mixed200_reduced_temperature_ae/h499_d2_raw_s123",
+  "baseline_job_id": "4800140.zeus-master",
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "split": "notebooks/results/mixed200_horizon_count/split.json",
+  "base_frozen_code": "notebooks/results/mixed200_ae_denoise/code_v1",
+  "base_run_sha256": "46116760b8989e306d663b49593e2fb2952d7063fe9c679488394e6dd97e2a8c",
+  "base_manifest_sha256": "191cd2e791cb4da54e6f17d038eb565e5db20a9232aacff9f242962b8f528085",
+  "grouping_frozen_code": "notebooks/results/mixed200_reduced_temperature_ae/code_v1",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "arms": {
+    "lr3e5": {"schedule": "constant", "learning_rate": 0.00003},
+    "lr3e4": {"schedule": "constant", "learning_rate": 0.0003},
+    "ramp5": {"schedule": "linear_step_ramp", "start_learning_rate": 0.00001, "end_learning_rate": 0.0001, "warmup_epochs": 5}
+  },
+  "training": {"seed": 123, "latent_dim": 2, "raw_target": true, "frames": [0, 499], "epochs": 61, "batch_graphs": 32, "optimizer": "Adam", "weight_decay": 0.00001, "gradient_clip_norm": 1.0, "checkpoint_rule": "minimum equal-source raw-coordinate validation loss across epochs 0..60; earliest within 1e-8 tolerance"},
+  "evaluation": "Observed-frame AE physical reconstruction at horizons 10/20/50/100/150/200 on development IDs 80..119. Frozen physical inverse and time-OLS p estimator; save true and reconstructed physical positions. Final IDs >=120 untouched.",
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "36:00:00", "maximum_concurrent": 3}
+}

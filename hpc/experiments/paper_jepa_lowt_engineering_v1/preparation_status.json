@@ -1,0 +1,15 @@
+{
+  "status": "paused_unvalidated_do_not_run",
+  "reason": "User clarified existing spatial JEPA directional engineering already supplies paper point4. This separate historical within/between replication was not launched.",
+  "no_jobs_launched": true,
+  "no_designs_frozen": true,
+  "no_lammps_run": true,
+  "known_input_mismatch": "RAW currently points mixed0.01\u20132K scripts; these are not exact1e-7K physical replay inputs.",
+  "outstanding_checks": [
+    "JEPA widened mask input for conditional gradient route",
+    "zero edit and finite difference parity",
+    "exact random-control draw parity",
+    "trajectory geometry validity",
+    "dependency hashes and collector"
+  ]
+}

@@ -7,7 +7,7 @@ import subprocess
 from collections.abc import Sequence
 
 
-_JOB_ID = re.compile(r"\d+\.[\w.-]+")
+_JOB_ID = re.compile(r"\d+(?:\[\d*\])?\.[\w.-]+")
 _HOST = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
 
 

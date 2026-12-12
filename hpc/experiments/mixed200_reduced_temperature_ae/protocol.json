@@ -1,0 +1,16 @@
+{
+  "study": "mixed200_reduced_temperature_ae",
+  "question": "Does reducing the mixed-temperature range improve physical AE response reconstruction on matched networks?",
+  "source_root": "/home/alexander.z/data/mini_temperature_200_1500frames_reduced_temperature",
+  "data_manifest": "notebooks/results/mixed200_reduced_temperature_ae/data_manifest.json",
+  "split": "notebooks/results/mixed200_horizon_count/split.json",
+  "base_frozen_code": "notebooks/results/mixed200_ae_denoise/code_v1",
+  "base_run_sha256": "46116760b8989e306d663b49593e2fb2952d7063fe9c679488394e6dd97e2a8c",
+  "base_manifest_sha256": "191cd2e791cb4da54e6f17d038eb565e5db20a9232aacff9f242962b8f528085",
+  "sources": ["node_mixed", "stiffness_mixed"],
+  "cell": {"train_horizon": 499, "latent_dim": 2, "target": "raw", "seed": 123},
+  "cells": [{"train_horizon": 499, "latent_dim": 2, "target": "raw"}],
+  "training": "Frozen canonical AE runner: raw displacement target, frames0..499, warmup plus60 uniform epochs, train-only normalization, validation coordinate selection; no response supervision.",
+  "evaluation": "Frozen observed-frame reconstruction on development IDs80..119, physical time-OLS post-fit p-ratio at h10/20/50/100/150/200; source and temperature summaries with valid/total.",
+  "resources": {"queue": "mendels_q", "placement": "place=free:shared", "ncpus": 8, "mem_gb": 16, "walltime": "36:00:00"}
+}

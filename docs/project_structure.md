@@ -21,10 +21,13 @@ recorded runners and checkpoints remain reproducible. New work should not add
 another architecture switch to the compatibility workflow without first
 showing that the canonical pair cannot answer the scientific question.
 
-Train on positions, trajectories, and graph structure. Select checkpoints with
-the declared state-space validation criterion, then evaluate physical p-ratio
-R-squared from reconstructed or predicted positions. Report reconstruction and
-rollout separately, source-wise and at stated horizons.
+Train on positions, trajectories, and graph structure, without p-ratio or strain
+in model inputs or training losses. Select propagator checkpoints and early-stop
+using predeclared validation autonomous-rollout physical p-ratio R-squared;
+record it every two epochs alongside state-space losses. Keep development and
+final-test scores out of selection and evaluate only frozen checkpoints there.
+Historical frozen studies retain their recorded selection rules. Report
+reconstruction and rollout separately, source-wise and at stated horizons.
 
 ## Engineering
 
@@ -42,6 +45,11 @@ utilities. `hpc/` holds portable launchers and named experiment runners.
 `notebooks/results/` retains recipes, source snapshots, metrics, and result
 artifacts. The experiment index and logs remain in `notebooks/latent_space/`
 because their stable names are provenance references.
+
+`notebooks/latent_space/paper/` is the requested paper-facing collection:
+four curated notebooks reuse frozen dynamics and engineering results. It is
+not a separate training workflow; active study implementations remain in the
+areas above, with the experiment-specific cadence and claim boundaries visible.
 
 Retired source and notebooks are explicitly under `past_experiments`.
 Historical documents are under [docs/past_experiments](past_experiments/README.md).
@@ -62,10 +70,15 @@ rollout evaluator. `dynamics/response_metrics.py` owns finite-pair scalar scorin
 An endpoint p-ratio and a trajectory-fitted p-ratio remain different estimators;
 sharing their score calculation does not make them interchangeable.
 
-`hpc/submission.py` owns the reusable PBS submission primitive;
-`hpc/submit.py` owns the catalog workflow, hashing and submission ledger. From
-zeus-post, submit through normal zeus. Reuse these helpers for new runners,
-never patch a running snapshot.
+The user's PC is the default compute host for training, evaluation, and
+simulation, including CPU jobs. See `docs/remote_pc.md` for shared commands,
+environment paths, transfers, and monitoring. Keep current data in one copy
+and never overwrite a running snapshot when synchronizing code.
+
+`hpc/submission.py` and `hpc/submit.py` retain the historical PBS submission
+and catalog workflows. Use PBS only when explicitly requested; submit through
+normal zeus from zeus-post. Existing `hpc/experiments/` runners remain valid
+experiment code even when executed on the PC rather than a scheduler.
 
 Compatibility is retained only for concrete active dependencies: the training
 and experiment import entry points still serve current notebook/checkpoint
