@@ -54,7 +54,7 @@ def main():
  manifest=json.loads(MANIFEST.read_text()); all_sims=[]
  for name in SOURCES:
   entry=manifest["datasets"][name]; ids=list(range(40,120)); _,sims,_,_=resolve_train_val_test(source(name,entry["cache_path"],ids),result["params"],split_seed=123); assert [int(x[0].source_sim_id) for x in sims]==ids; all_sims.extend(sims)
- evaluate_autoencoder({**result,"val_data":all_sims},seed=123,latent_dim=2,output=folder/"test",horizon=199,split="test")
+ evaluate_autoencoder({**result,"test_data":all_sims},seed=123,latent_dim=2,output=folder/"test",horizon=199,split="test")
  strains=strain_rows(result,all_sims); strains.to_csv(folder/"test/strain_per_frame.csv",index=False)
  strains[["source","trajectory_id","frame","z0","z1"]].to_csv(folder/"test/low_temperature_latents.csv",index=False)
  latent_summary=[]

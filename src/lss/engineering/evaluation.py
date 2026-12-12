@@ -16,6 +16,7 @@ from graph_utils import calc_p_ratio_rollout_sides
 from graph_utils.box import Box
 
 from .optimization import OptimizationResult
+from .planarity import PlanarConstraints
 
 COMPRESSION_SCALE = 0.9700106999999999
 COMPRESSION_STEPS = 120
@@ -129,6 +130,37 @@ write_dump all custom final.dump id x y xu yu modify sort id format float %.15g
 """
 
 
+def _audit_reid_geometry(graph, positions: np.ndarray, boxes: np.ndarray) -> dict:
+    """Check unwrapped springs in the changing box against their original winding."""
+    edges = graph.edge_index.cpu().numpy()
+    original = graph.x[:, :2].cpu().numpy()
+    planar = PlanarConstraints(original, edges, [graph.box.x, graph.box.y], 0.05)
+    images = np.array([(x, y) for x in (-1, 0, 1) for y in (-1, 0, 1)])
+    failures = []
+    contacts = [0] * len(positions)
+    for frame, (xy, bounds) in enumerate(zip(positions, boxes, strict=True)):
+        length = bounds[:, 1] - bounds[:, 0]
+        if not np.isfinite(xy).all() or not np.isfinite(length).all() or np.any(length <= 0):
+            reason = "invalid_coordinates_or_box"
+        else:
+            planar.box = length
+            planar.shifts = images * length
+            vector = xy[planar.edges[:, 1]] - xy[planar.edges[:, 0]]
+            if np.any(np.rint(vector / length) != planar.images):
+                reason = "periodic_winding"
+            elif np.any(np.linalg.norm(vector - planar.images * length, axis=1) <= planar.tolerance):
+                reason = "collapsed_spring"
+            else:
+                contacts[frame] = len(planar.violating_pairs(xy, enforce_clearance=False))
+                if not contacts[frame]:
+                    continue
+                reason = "crossing_or_overlap"
+        failures.append({"frame": frame, "reason": reason})
+    return {"geometry_valid": not failures, "geometry_frames_checked": len(positions),
+            "geometry_bad_frames": len(failures), "geometry_failures": failures,
+            "contact_pairs_by_frame": contacts}
+
+
 def verify_frozen_designs(output: Path, lammps_path: Path) -> dict:
     """Run the fixed final-only LAMMPS protocol and retain all 121 frames."""
     output = Path(output)
@@ -144,7 +176,7 @@ def verify_frozen_designs(output: Path, lammps_path: Path) -> dict:
         raise RuntimeError("Frozen recipe hash mismatch")
     results = {}
     status_path = output / "verification_status.json"
-    status = {"declared_designs": [record["name"] for record in manifest["designs"]], "completed": []}
+    status = {"declared_designs": [record["name"] for record in manifest["designs"]], "completed": [], "invalid": []}
     status_path.write_text(json.dumps(status, indent=2) + "\n")
     for record in manifest["designs"]:
         graph_path = Path(record["graph_path"])
@@ -164,18 +196,26 @@ def verify_frozen_designs(output: Path, lammps_path: Path) -> dict:
                 (run_path / "status.json").write_text(json.dumps({"status": "failed", "returncode": error.returncode, **record}, indent=2) + "\n")
                 raise
         parsed = [_parse_dump(run_path / f"frame_{step}.dump", graph) for step in range(COMPRESSION_STEPS + 1)]
+        if any(len(item[2]) != 1 for item in parsed):
+            raise ValueError("Expected one frame per retained dump")
         positions = np.concatenate([item[0] for item in parsed])
         boxes = np.concatenate([item[1] for item in parsed])
         frames = [item[2][0] for item in parsed]
-        p_ratio = np.array([np.nan] + [float(calc_p_ratio_rollout_sides([frames[0], frames[step]], -1)) for step in range(1, 121)])
-        final_frame = _parse_dump(run_path / "final.dump", graph)[2][0]
-        endpoint = float(calc_p_ratio_rollout_sides([frames[0], final_frame], -1))
-        endpoint_parity_error = abs(float(p_ratio[-1]) - endpoint)
-        if endpoint_parity_error > 1e-12:
-            raise RuntimeError("Endpoint and retained-frame p-ratio disagree")
+        audit = _audit_reid_geometry(graph, positions, boxes)
+        p_ratio = np.full(len(frames), np.nan)
+        endpoint = endpoint_parity_error = None
+        if audit["geometry_valid"]:
+            for step in range(1, len(frames)):
+                p_ratio[step] = float(calc_p_ratio_rollout_sides([frames[0], frames[step]], -1))
+            final_frame = _parse_dump(run_path / "final.dump", graph)[2][0]
+            endpoint = float(calc_p_ratio_rollout_sides([frames[0], final_frame], -1))
+            endpoint_parity_error = abs(float(p_ratio[-1]) - endpoint)
+            if not np.isfinite(endpoint_parity_error) or endpoint_parity_error > 1e-12:
+                raise RuntimeError("Endpoint and retained-frame p-ratio disagree or are nonfinite")
+        outcome = "completed" if audit["geometry_valid"] else "invalid"
         np.savez_compressed(output / f"{record['name']}_trajectory.npz", positions=positions, boxes=boxes, p_ratio=p_ratio)
         results[record["name"]] = {
-            **record,
+            **record, **audit, "status": outcome, "valid": audit["geometry_valid"],
             "trajectory_path": str((output / f"{record['name']}_trajectory.npz").resolve()),
             "trajectory_sha256": sha256(output / f"{record['name']}_trajectory.npz"),
             "physical_p_ratio": endpoint,
@@ -186,8 +226,8 @@ def verify_frozen_designs(output: Path, lammps_path: Path) -> dict:
             "pbs_job_id": os.environ.get("PBS_JOBID"),
             "verification_source_sha256": sha256(Path(__file__)),
         }
-        (run_path / "status.json").write_text(json.dumps({"status": "completed", **results[record["name"]]}, indent=2) + "\n")
-        status["completed"].append(record["name"])
+        (run_path / "status.json").write_text(json.dumps(results[record["name"]], indent=2) + "\n")
+        status[outcome].append(record["name"])
         status_path.write_text(json.dumps(status, indent=2) + "\n")
         (output / "verification_results.json").write_text(json.dumps(results, indent=2) + "\n")
     return results

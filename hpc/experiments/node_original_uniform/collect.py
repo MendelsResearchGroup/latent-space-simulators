@@ -66,7 +66,7 @@ def main():
             _,transfer,_,_=resolve_train_val_test(source,result['params'],split_seed=123)
             for index,sim in zip(indices,transfer):
                 for frame in sim: frame.source_sim_id=index+offset
-            rows=evaluate({**result,'val_data':transfer},seed=123,latent_dim=2,output=folder/destination,horizon=199,split='test')
+            rows=evaluate({**result,'test_data':transfer},seed=123,latent_dim=2,output=folder/destination,horizon=199,split='test')
             rows['split']=label;rows.to_csv(folder/destination/'per_network.csv',index=False)
             latents(result,transfer).to_csv(folder/destination/'latents.csv',index=False)
             if len(indices)==1: (folder/destination/'per_step.csv').unlink()
@@ -84,7 +84,7 @@ def main():
             # Cached test indices0..79 correspond exactly to original cohort indices40..119.
             for i,sim in enumerate(sims):
                 for frame in sim: frame.source_sim_id=i+40
-            rows=evaluate({**result,'val_data':sims},seed=123,latent_dim=2,output=folder/'test'/name,horizon=199,split='test')
+            rows=evaluate({**result,'test_data':sims},seed=123,latent_dim=2,output=folder/'test'/name,horizon=199,split='test')
             all_rows.append(rows);all_steps.append(pd.read_csv(folder/'test'/name/'per_step.csv'));all_latents.append(latents(result,sims))
             del sims;gc.collect()
         pd.concat(all_rows,ignore_index=True).to_csv(folder/'test/per_network.csv',index=False)

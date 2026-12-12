@@ -58,6 +58,9 @@ def lammps_graph(path):
 def jitter(ids, seed, width=.085):
     rng=np.random.default_rng(seed); order=np.argsort(ids); out=np.empty(len(ids)); out[order]=rng.uniform(-width,width,len(ids)); return out
 
+def lower_p_between_vectors(ranking):
+    return -np.asarray(ranking["vectors"]["between"], dtype=float)
+
 def edit_directions():
     cal=load(E/"calibration.json"); cp=np.load(E/"calibration_paths.npz")
     curves=pd.read_csv(Z); sub=curves[(curves.arm=="spatial_jepa")&(curves.source=="node_low")&(curves.trajectory_id==90)]
@@ -68,13 +71,14 @@ def edit_directions():
     lo=np.stack([interp(j) for j in low]); hi=np.stack([interp(j) for j in high])
     pos,edges=lammps_graph(E/"frozen_inputs/node_low_00090_000/network.lmp")
     ranking=load(E/"rankings/network_00090.json")
+    between_lower_p_vectors=lower_p_between_vectors(ranking)
     fig,ax=plt.subplots(2,2,figsize=(10.2,8.1),layout="constrained")
     a=ax[0,0]; a.plot(path[:,0],path[:,1],"o-",ms=3,lw=1.4,color="#356A9A"); a.annotate("",path[5],path[4],arrowprops=dict(arrowstyle="->",lw=2,color="#7B3FA1")); a.set(title="a  Within-trajectory direction",xlabel="$z_1$",ylabel="$z_2$")
     a=ax[0,1]; a.scatter(lo[:,0],lo[:,1],s=35,color="#D2772E",label="Lower-$p$ calibration"); a.scatter(hi[:,0],hi[:,1],s=35,color="#356A9A",label="Higher-$p$ calibration"); m0,m1=lo.mean(0),hi.mean(0); a.annotate("",m0,m1,arrowprops=dict(arrowstyle="->",lw=2,color="#D2772E")); a.legend(frameon=False,fontsize=8); a.set(title="b  Between-network direction",xlabel="$z_1$",ylabel="$z_2$")
     for a,obj,title,color in ((ax[1,0],"within","c  Within-path node edit","#7B3FA1"),(ax[1,1],"between","d  Between-network lower-$p$ edit","#D2772E")):
         for i,j in edges: a.plot(pos[[i,j],0],pos[[i,j],1],color="#B7BEC7",lw=.42,zorder=0)
         a.scatter(pos[:,0],pos[:,1],s=5,color="#59636E",zorder=1)
-        ids=np.array(ranking["selected"][obj]); vec=np.array(ranking["vectors"][obj]); scale=.75
+        ids=np.array(ranking["selected"][obj]); vec=between_lower_p_vectors if obj=="between" else np.array(ranking["vectors"][obj]); scale=.75
         a.scatter(pos[ids,0],pos[ids,1],s=23,color=color,zorder=3)
         a.quiver(pos[ids,0],pos[ids,1],scale*vec[:,0],scale*vec[:,1],angles="xy",scale_units="xy",scale=1,color=color,width=.006,zorder=4)
         a.set(title=title,aspect="equal"); a.axis("off")
@@ -96,14 +100,14 @@ def edit_directions():
         "within_selected_node_ids_zero_based": ranking["selected"]["within"],
         "within_unit_vectors": ranking["vectors"]["within"],
         "between_selected_node_ids_zero_based": ranking["selected"]["between"],
-        "between_lower_p_unit_vectors": ranking["vectors"]["between"],
+        "between_lower_p_unit_vectors": between_lower_p_vectors.tolist(),
         "display_arrow_scale": 0.75,
     }
     source_path = OUT / "jepa_edit_directions_and_nodes_source_data.json"
     source_path.write_text(json.dumps(source, separators=(",", ":")) + "\n")
     prov={"protocol":"Frozen spatial-JEPA seed 123; node_low ID 90; original four-panel layout; 5% node-edit budget",
           "panel_a":"Saved JEPA latent path, frames 0–20; arrow frames 4 to 5", "panel_b":"Five lowest- and five highest-p calibration paths interpolated at compression 1e-4",
-          "panels_c_d":"Frozen selected nodes and normalized JEPA vectors on the original ID90 network; arrows are display-scaled",
+          "panels_c_d":"Frozen selected nodes and normalized JEPA vectors on the original ID90 network; between lower-p arrows use polarity -1; arrows are display-scaled",
           "sources_sha256":{str(p.relative_to(ROOT)):sha(p) for p in [E/"calibration.json",E/"calibration_paths.npz",E/"rankings/network_00090.json",E/"frozen_inputs/node_low_00090_000/network.lmp",Z]},
           "portable_source_data":{"path":source_path.name,"sha256":sha(source_path)}}
     (OUT/"jepa_edit_directions_and_nodes_provenance.json").write_text(json.dumps(prov,indent=2)+"\n")

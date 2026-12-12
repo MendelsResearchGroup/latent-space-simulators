@@ -131,7 +131,7 @@ def main():
             spec['train_count']=0; spec['val_count']=len(manifest['test_indices'])
             spec['split_indices']={'train':[],'val':manifest['test_indices'],'test':[]}
             _, test_data, _, _=resolve_train_val_test(test_source,result['params'],split_seed=123)
-            evaluate({**result,'val_data':test_data},seed=a.seed,latent_dim=a.dimension,
+            evaluate({**result,'test_data':test_data},seed=a.seed,latent_dim=a.dimension,
                 output=run/'test',horizon=100,split='test')
             del test_data
         dump(run/'completed.json',{'status':'completed','ae_unchanged':True,'bundle_sha256':sha(run/'propagator.pt')})

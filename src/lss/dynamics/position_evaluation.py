@@ -194,7 +194,7 @@ def _scalar_r2(group: pd.DataFrame, truth: str, pred: str) -> float:
 
 def _evaluate(result: dict, *, seed: int, latent_dim: int, output: Path,
               horizon: int, include_autonomous: bool, split: str) -> pd.DataFrame:
-    """Evaluate all validation trajectories at frames 0 through ``horizon``.
+    """Evaluate the requested split's trajectories at frames 0 through ``horizon``.
 
     Reconstruction encodes each observed target frame.  Autonomous rollout
     encodes frame zero once and subsequently advances only its own latent state.
@@ -204,6 +204,10 @@ def _evaluate(result: dict, *, seed: int, latent_dim: int, output: Path,
         raise ValueError("horizon must be non-negative.")
     if split not in {"validation", "test"}:
         raise ValueError("split must be 'validation' or 'test'.")
+    data_key = "test_data" if split == "test" else "val_data"
+    trajectories = result[data_key]
+    if trajectories is None or not len(trajectories):
+        raise ValueError(f"No trajectories in {data_key}")
     required = ("ae", "normalizers", "params")
     if include_autonomous:
         required += ("dyn", "latent_stats")
@@ -218,9 +222,9 @@ def _evaluate(result: dict, *, seed: int, latent_dim: int, output: Path,
     rows = []
     source_counts: dict[str, int] = {}
     with torch.no_grad():
-        for validation_index, sim in enumerate(result["val_data"]):
+        for validation_index, sim in enumerate(trajectories):
             if len(sim) <= horizon:
-                raise ValueError(f"Validation simulation {validation_index} has {len(sim)} frames; need {horizon + 1}.")
+                raise ValueError(f"{split} simulation {validation_index} has {len(sim)} frames; need {horizon + 1}.")
             reference = sim[0]
             source = str(reference.source_name)
             trajectory_id = int(reference.source_sim_id)

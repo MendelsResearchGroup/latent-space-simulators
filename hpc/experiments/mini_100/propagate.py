@@ -47,7 +47,7 @@ for strategy,current in configs.items():
         evaluation=copy.deepcopy(source);spec=evaluation['dataset_mixture'][0]
         spec['train_count']=0;spec['val_count']=80;spec['split_indices']={'train':[],'val':prepared['test_indices'],'test':[]}
         _,test_data,_,_=resolve_train_val_test(evaluation,result['params'],split_seed=123)
-        evaluate({**result,'val_data':test_data},seed=123,latent_dim=2,output=run/'test',horizon=99,split='test')
+        evaluate({**result,'test_data':test_data},seed=123,latent_dim=2,output=run/'test',horizon=99,split='test')
         del test_data
     (run/'completed.json').write_text(json.dumps(dict(status='completed',ae_unchanged=True,checkpoint_sha256=sha(run/'propagator.pt')))+'\n')
     del result;gc.collect()

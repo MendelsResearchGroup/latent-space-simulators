@@ -7,6 +7,7 @@ Graph encoders, latent dynamics and gradient-guided design for mechanical networ
 | [Spatial JEPA dynamics](notebooks/dynamics/paper_jepa/) | Initial association, low-temperature rollout, thermal prediction and deformation paths |
 | [Spatial JEPA engineering](notebooks/engineering/paper_jepa/) | Frozen intervention and control comparisons |
 | [Experiment index](notebooks/latent_space/experiment_results_index.md) | Training recipes, cohorts, selection rules, failures and physical metrics |
+| [JEPA review](docs/research/jepa_review.md) | Paired forecasts, gradient rankings and limits of the evidence |
 | [Research snapshot](docs/snapshots/2026-12-12/README.md) | Recorded environment, artifact checksums, manuscript revision and recovery |
 | [Project map](docs/project_structure.md) | Shared code, notebooks and historical studies |
 

@@ -61,11 +61,14 @@ def main(output,cohort,index):
     if cohort=='same10_reid':
         results=verify_frozen_designs(frozen,lmp)
         for kind,item in results.items():
-            graph=torch.load(item['graph_path'],weights_only=False,map_location='cpu')
-            track=np.load(item['trajectory_path'])
+            contacts=item['contact_pairs_by_frame']
             row=dict(source='reid',index=index,temperature=np.nan,kind=kind,thermal_seed=0,
-                status='completed',physical_p_ratio=item['physical_p_ratio'],valid_frames=item['frame_count'],total_frames=item['frame_count'],
-                graph_path=item['graph_path'],trajectory_path=item['trajectory_path'],**contact_audit(track['positions'],track['boxes'],graph.edge_index.numpy()))
+                status=item['status'],physical_p_ratio=item['physical_p_ratio'],
+                valid_frames=item['frame_count']-item['geometry_bad_frames'],total_frames=item['frame_count'],
+                graph_path=item['graph_path'],trajectory_path=item['trajectory_path'],
+                trajectory_contact_frames=int(np.count_nonzero(contacts)),trajectory_total_frames=len(contacts),
+                trajectory_max_contact_pairs=max(contacts),contact_pairs_by_frame=contacts,
+                geometry_failures=item['geometry_failures'])
             rows.append(row)
     else:
         protocol=recipe['verification']

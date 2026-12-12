@@ -1,0 +1,19 @@
+{
+  "name": "paper_spatial_jepa_evidence_v2_heldout_eval",
+  "pid": 547168,
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "gpu": false,
+  "cpu_threads": 6,
+  "python_args": [
+    "-m",
+    "hpc.experiments.paper_spatial_jepa_evidence_v2.evaluate_v3"
+  ],
+  "entry_sha256": null,
+  "command": [
+    "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+    "-u",
+    "-m",
+    "hpc.experiments.paper_spatial_jepa_evidence_v2.evaluate_v3"
+  ],
+  "started_utc": "2026-11-17T12:08:47Z"
+}

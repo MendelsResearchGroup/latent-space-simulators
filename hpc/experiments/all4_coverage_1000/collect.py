@@ -62,7 +62,7 @@ def main():
             for i,sim in enumerate(sims):
                 for frame in sim: frame.source_sim_id=i+40
             assert [sim[0].source_sim_id for sim in sims]==list(range(40,120))
-            rows=evaluate({**result,'val_data':sims},seed=123,latent_dim=2,output=folder/'test'/name,horizon=199,split='test')
+            rows=evaluate({**result,'test_data':sims},seed=123,latent_dim=2,output=folder/'test'/name,horizon=199,split='test')
             all_rows.append(rows);all_steps.append(pd.read_csv(folder/'test'/name/'per_step.csv'));all_latents.append(latents(result,sims))
             del sims;gc.collect()
         pd.concat(all_rows,ignore_index=True).to_csv(folder/'test/per_network.csv',index=False)

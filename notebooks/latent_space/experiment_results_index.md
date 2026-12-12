@@ -10392,3 +10392,41 @@ Concise manuscript presentation fixes · 2026-11-29: paper commit ea6f37c adds t
 Original paper layouts restored with JEPA · 2026-11-29: paper commit77fa1fc restores initial-ordering, strain-mixture, reconstruction/rollout and within/between engineering layouts; removes added physical-network panels and moves AE comparisons to supplement. Original architecture drawing restored; JEPA omitted from abstract. Frozen recipes/splits/seeds unchanged. Original5% engineering:160/160 guided and1800/1800 total valid; decomposition from120 hash-verified saved trajectories reproduces Δp within2e-11, transverse term larger77/80. Separate10% headline remains38/40lower-p,40/40valid,medianΔp−.00370796;395/400controlsvalid,34/35complete-setwins. Thermal horizon frame100 reconstruction validity96–100node/97–100stiffness now explicit; later horizons and allrollouts100/100. Plot notebooks01–05 executed onPC danm-ub2-X870-GAMING-WIFI6 in modular-network-simulator,0errors; no training/physics. Approved reruns resolved Jupyter socket and missing TeX font sandbox restrictions. Reviewed19pagePDF;12figure/47source hashes verified, no reference/citation/box errors. Detailed recipes/provenance in paper source_manifest.json and validation.json.
 
 2026-12-07 — Mixed-temperature latent trajectories. Restored the original validation examples (node 62 at 0.1 K and stiffness 77 at 0.5 K) using frozen spatial JEPA seed 123 and its selected epoch-22 propagator. Both 201-frame paths are finite, with frames 0–2 observed and 3–200 autonomous. Both rollouts follow the broad drift with smaller frame-to-frame fluctuations. No training or simulation. Paper commit f6c8e6a; local source and hashes in notebooks/latent_space/paper/figures/jepa_thermal_latents/.
+
+### Paired spatial JEPA width expansion · 2026-12-12
+
+Does adding two coordinates improve thermal stiffness rollout at frame 200?
+[Protocol](../../hpc/experiments/jepa_width_v1/protocol.json) reuses five frozen
+2D spatial fits (123, 456, 786, 1024, 2048). Add two trainable coordinates with
+zero decoder columns to the common warm state. Same 0.01–2 K train 0–59,
+validation 60–99 and previously examined development 100–199 per source.
+Freeze all fits before development. Select the H8 propagator on equal-source
+validation autonomous physical OLS p-ratio R² at 200 every two epochs, all
+40/40 per source, strict gain >0.0001, earliest ties, patience 20. Report
+reconstruction and rollout separately. No fresh final-test claim.
+
+PC launch `jepa_width_v1` (wrapper 1037522) stopped before training on a
+relative module filename during code inventory. Preserved failed source and
+receipt. Retry `jepa_width_v1_r1` (wrapper 1037603, worker 1037604) started
+on danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, RTX 5090, six CPU
+threads. Protocol SHA-256 `9b839f34e07b793e0b42fb8054ca559d75d1ae6750f93428d4da2913861b04ff`.
+Source hashes, environment and inputs are in the run's recipe.json and
+inputs.json. Warm parity passed on two training examples. Results pending.
+
+### Frozen JEPA audits · 2026-12-12
+
+[Analysis and scope](../../docs/research/jepa_review.md). Thermal evaluation
+PID 547168, five seeds as above, physical OLS frame 200, 100/100 per seed,
+family and mode. Spatial AE node/stiffness R² 0.918±0.012 / 0.777±0.069,
+rollout 0.860±0.021 / 0.455±0.029. Stiffness rollout beats masked AE in
+5/5 pairs. The error decomposition shows reduced rollout discrepancy and
+partial error cancellation. [Seed results](../../docs/research/jepa_thermal_audit.json).
+
+Engineering `paper_jepa_lowt_engineering_v1_main` PID 656833, seed 123,
+node_low 80–119, 5%, OLS 10–50. All 1800/1800 conditions valid. Calibrated
+between-network gradient sign correct 78/80 guided and 512/800 controls.
+Median per-network rank correlation 0.591, controls only 0.456.
+[Gradient results](../../docs/research/jepa_gradient_audit.json). Corrected
+the seven lower-p arrows for ID 90 using frozen negative-polarity vectors.
+No physical outcomes changed. Independent replication blocked on fresh
+inputs and archive authentication. No reserved final-test data opened.

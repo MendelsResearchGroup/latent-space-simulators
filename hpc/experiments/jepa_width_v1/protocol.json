@@ -1,0 +1,13 @@
+{
+  "study": "jepa_width_v1",
+  "question": "Does adding two trainable coordinates to the same warm encoder improve autonomous thermal stiffness prediction at frame 200?",
+  "baseline": "Reuse frozen spatial_jepa 2D fits only, paper_spatial_jepa_evidence_v2. No new mask-only or warm controls. This tests expansion from a common initialization, not independent 4D pretraining or minimal dimension.",
+  "baseline_receipt_sha256": "fc485e8b98b453da9ad62b22232070c9ae551d60051556e81a922ce021c47a6d",
+  "seeds": [123, 456, 786, 1024, 2048],
+  "sources": ["node_mixed","stiffness_mixed"],
+  "split": "Same 0.01–2 K network IDs per source. Train 0–59 frames 0–499, validation 60–99 frames 0–200. Reuse development 100–199 after all five pairs are frozen. These previously analyzed IDs are not a fresh final test. No reserved low-temperature inputs.",
+  "initialization": "Original reference16 2D AE SHA256 20b4d8103fe4b843e4d6100280bb41e457483e7dc34d143bd50e4e64174280b1 (historical pretraining includes up to 6 K). Preserve existing two queries, values and decoder. Append two seed-initialized query/value rows and zero decoder columns for exact initial decoder parity. Use train-only unmasked latent SD for all 4 coordinates. Keep reference path frozen.",
+  "ae": "Same spatial_jepa_2d_v3 train rows, connected BFS 25% masks, per-seed loss scales, EMA 0.99 and objective, 20-64-64-4 region predictor. Adam 1e-5 wd1e-5 clip1 equal-source batch64. Minimize fixed-mask validation hidden position MSE averaged equally across sources, epoch0 and every2, relative gain >1e-4, earliest tie, patience20 max200. No response inputs or losses.",
+  "propagator": "Three observations, attention GRU, H8 BPTT starts 2–491, same paired orders, train-only stats. Adam 1e-4 wd1e-5 clip1 equal-source batch64 micro8. Validation response-informed selection and early stopping at epoch0 and every2 with one-step and H8 losses. Maximize equal-source mean autonomous physical R2 at 200, all 40/40 valid per source and all 201 positions finite. Strict >1e-4 absolute gain, earliest ties, patience20 epochs, max200. No development score in selection.",
+  "report": "Physical coordinates, fixed frame0 q=.10 side membership, OLS on frames 0..h inclusive, p=-slope_y/slope_x, minimum axial span .001. AE reconstruction and autonomous rollout separately at 50,100,150,200 with source and seed, valid/total, mean and sample SD, paired 4D minus 2D. Primary stiffness rollout at 200. Report all failures. No selection from results."
+}

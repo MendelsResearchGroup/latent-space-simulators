@@ -13,10 +13,10 @@ class RollingHistoryGraphPropagator(nn.Module):
     GRU state is reset for every three-frame call, never carried across steps.
     """
 
-    def __init__(self, *, attention: bool):
+    def __init__(self, *, attention: bool, latent_dim: int = 2):
         super().__init__()
         self.attention = bool(attention)
-        self.history = nn.GRU(input_size=2, hidden_size=64, batch_first=True)
+        self.history = nn.GRU(input_size=latent_dim, hidden_size=64, batch_first=True)
         if self.attention:
             self.token_encoder = nn.Sequential(
                 nn.LayerNorm(16), nn.Linear(16, 64), nn.GELU(), nn.Linear(64, 64)
@@ -27,8 +27,8 @@ class RollingHistoryGraphPropagator(nn.Module):
         else:
             self.mean_projection = nn.Linear(16, 64)
         self.head = nn.Sequential(
-            nn.Linear(2 + 64 + 64, 128), nn.GELU(),
-            nn.Linear(128, 128), nn.GELU(), nn.Linear(128, 2)
+            nn.Linear(latent_dim + 64 + 64, 128), nn.GELU(),
+            nn.Linear(128, 128), nn.GELU(), nn.Linear(128, latent_dim)
         )
         nn.init.xavier_uniform_(self.head[-1].weight)
         self.head[-1].weight.data.mul_(0.01)
@@ -50,8 +50,8 @@ class RollingHistoryGraphPropagator(nn.Module):
         encoded_tokens: Tensor | None = None,
         padding_mask: Tensor | None = None,
     ) -> Tensor:
-        if window.ndim != 3 or window.shape[1:] != (3, 2):
-            raise ValueError("window must have shape [batch,3,2]")
+        if window.ndim != 3 or window.shape[1:] != (3, self.history.input_size):
+            raise ValueError(f"window must have shape [batch,3,{self.history.input_size}]")
         if mean_context.shape != (window.shape[0], 16):
             raise ValueError("mean context must have shape [batch,16]")
         _, hidden = self.history(window)
