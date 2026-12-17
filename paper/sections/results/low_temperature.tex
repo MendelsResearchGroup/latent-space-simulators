@@ -1,0 +1,33 @@
+\subsection*{2. Deformation paths and low-temperature rollouts}
+Fixed mixtures of axial and transverse strain follow the early latent paths
+more closely than the average time curve in 38/40 and 34/40 node-position
+networks for the two coordinates, and in 32/40 and 38/40 stiffness networks.
+Subtracting the straight line between the endpoints isolates differences
+in the curvature of the paths. The strain mixtures retain an advantage
+over the common time curve on this measure (Table~\ref{tab:shapecontrol}).
+This comparison uses measured strains after training. It establishes an
+association with deformation without assigning a unique physical meaning
+to either coordinate.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/jepa_physical_shapes.pdf}
+\caption{Latent paths (solid) follow fixed mixtures of axial and transverse strain (dashed) in held-out networks. Each curve is normalized to its frame-20 value.}
+\label{fig:physical}
+\end{figure}
+
+In a separate fit on 20 trajectories per family, autonomous rollout from
+frame 0 gives frame-499 response $R^2=0.913$ for node-position networks and
+$0.801$ for stiffness networks. Reconstruction of the observed endpoint
+gave 0.936 and 0.951, respectively (seed 123, 80/80 valid for each family
+and mode). Only one fitted seed is available here. The difference is
+largest for varying stiffness, motivating the multi-seed thermal comparison.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/jepa_lowt_dynamics.pdf}
+\caption{Low-temperature response $R^2$ compares reconstruction from observed frames with autonomous rollout from frame 0. Supplementary Fig.~\ref{fig:lowtfull} shows the full score range.}
+\label{fig:lowt}
+\end{figure}
+
+\FloatBarrier

@@ -1,0 +1,26 @@
+{
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "python": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "source_sha256": "f0d6ff74c453c9f5779b8f6635d3b5c068b0176c352dd1ac75a141c42b107215",
+  "interpretation": "Descriptive brackets from frozen dose grid; no continuous threshold measured and no final design selected using physics.",
+  "guided_failures_by_first_reported_reason": {
+    "model_length": 11,
+    "model_planarity_or_path": 89
+  },
+  "first_failure_per_network": {
+    "model_planarity_or_path": 28,
+    "none_through_largest_tested_dose": 9,
+    "model_length": 3
+  },
+  "last_valid_dose_counts": {
+    "3.0": 5,
+    "6.0": 2,
+    "4.0": 14,
+    "2.0": 6,
+    "10.0": 9,
+    "8.0": 4
+  },
+  "guided_valid_conditions": 220,
+  "guided_total_conditions": 320,
+  "lower_at_last_tested_valid": 37
+}

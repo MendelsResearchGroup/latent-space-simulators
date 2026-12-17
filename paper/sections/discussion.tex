@@ -1,0 +1,26 @@
+\FloatBarrier
+\section*{Discussion}
+Stiffness variation exposed a difference that reconstruction scores
+alone obscured. Spatial prediction gave a more consistent thermal rollout
+across the five paired fits, while the variation in the masked control was
+large. One spatial fit retained the warm encoder at epoch zero. All five
+shared their initial autoencoder, and the propagators were selected using
+validation response. These comparisons support the forecasting pipeline
+under that selection rule. Independent pretraining replicates are needed
+to estimate how much the advantage depends on the starting representation.
+
+Two coordinates supported measurable forecasts in both families. The
+present results cannot establish that two suffice for every network or
+that they recover thermal fluctuations. The validation traces illustrate
+how a forecast can follow the drift while smoothing shorter motions.
+A matched comparison with higher-dimensional encoders could test how
+much information is lost at the bottleneck.
+
+The engineering experiment asks a narrower question. Given the motion of
+an original network and a response-calibrated direction, which node moves
+are likely to raise or lower its response? The control rankings and
+bidirectional edits support local guidance on this cohort. The modest
+sizes of the changes, failures at larger displacements and absence of
+positive-to-negative conversions leave prescribed-response design open.
+An independent cohort with repeated encoder fits and a displacement budget
+fixed in advance is needed to estimate reliability.

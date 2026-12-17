@@ -1,0 +1,139 @@
+\clearpage
+\section*{Supplementary figures and tables}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{llrrr}
+\toprule
+Family & Coordinate & Mixture & Time template & Mixture wins \\
+\midrule
+Node & $\Delta z_0$ & 0.157 & 0.513 & 38/40 \\
+Node & $\Delta z_1$ & 0.056 & 0.295 & 34/40 \\
+Stiffness & $\Delta z_0$ & 0.270 & 0.449 & 32/40 \\
+Stiffness & $\Delta z_1$ & 0.059 & 0.304 & 38/40 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Network-specific deformation versus shared timing.}
+Median relative bend discrepancy (lower is better), with 40/40 valid
+held-out pairs per row. The time template is the mean normalized latent
+calibration curve. Wins count strictly smaller per-network error for the
+physical mixture. The score is normalized by each network's latent-bend
+norm and can be large when that bend is small.}
+\label{tab:shapecontrol}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/jepa_physical_bends.pdf}
+\caption{Subtracting the straight line between endpoints reveals the curvature of the latent paths and their strain mixtures.}
+\label{fig:bends}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/jepa_lowt_full_range.pdf}
+\caption{The full range of low-temperature reconstruction and rollout $R^2$ includes negative scores at early frames.}
+\label{fig:lowtfull}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Encoder training & Node-position & Stiffness \\
+\midrule
+Warm AE & $0.841\pm0.016$ & $0.326\pm0.255$ \\
+Masked reconstruction only & $0.857\pm0.028$ & $0.064\pm0.393$ \\
+Spatial JEPA & $0.860\pm0.021$ & $0.455\pm0.029$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Matched thermal objective ablation.}
+Autonomous physical strain-fit response $R^2$ at frame 200, mean $\pm$
+sample SD across five paired seeds, with 100/100 valid networks per source,
+arm and seed. The masked-reconstruction arm removes the latent-prediction
+loss; masking, initialization and selection rules are otherwise matched.
+All arms use the same downstream propagator recipe and validation-response
+selection rule. The warm state is shared, so these are not independent
+pretraining replicates.}
+\label{tab:thermalablation}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/jepa_thermal_response.pdf}
+\caption{Lines pair frame-200 autonomous response $R^2$ for the warm autoencoder and spatial JEPA at each of five seeds. Error bars show the sample standard deviation.}
+\label{fig:thermalseeds}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/jepa_thermal_horizons.pdf}
+\caption{Reconstruction and autonomous rollout are scored at frames 100, 150 and 200 for each network family. Error bars show the sample standard deviation across five seeds.}
+\label{fig:thermalhorizon}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/jepa_thermal_latent_paths.pdf}
+\caption{The same validation trajectories as in Fig.~\ref{fig:thermaltraces}, shown in the two-dimensional latent plane. Circles mark the last observed frame and squares mark frame 200.}
+\label{fig:thermalpaths}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/jepa_engineering_10percent.pdf}
+\caption{At the 10\% displacement budget, all 40 guided edits were valid and 38 lowered $p$. Guided edits lowered $p$ more than the median random control for 34 of the 35 networks with complete control sets.}
+\label{fig:engineeringdose}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+Dose & Maximum move & Valid/planned & Lower $p$/valid & Median $\Delta p$ \\
+\midrule
+0.5 & 2.5\% & 40/40 & 39/40 & $-0.00118$ \\
+1 & 5\% & 40/40 & 39/40 & $-0.00203$ \\
+2 & 10\% & 40/40 & 38/40 & $-0.00371$ \\
+3 & 15\% & 34/40 & 32/34 & $-0.00507$ \\
+4 & 20\% & 29/40 & 28/29 & $-0.00618$ \\
+6 & 30\% & 15/40 & 15/15 & $-0.00796$ \\
+8 & 40\% & 13/40 & 13/13 & $-0.00892$ \\
+10 & 50\% & 9/40 & 9/9 & $-0.01179$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Frozen JEPA lower-response dose sweep.}
+Maximum move is relative to mean original spring rest length, not box
+strain. Every dose requests 40 guided networks. Median response changes
+use only valid designs; later rows have different valid subsets. The first
+failures appear between tested 10\% and 15\% movements; no exact continuous
+threshold is inferred. These are all frozen proposals, not a sequence of
+simulator-selected accepted steps.}
+\label{tab:dose}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Nominal 5\% test & Original AE & Spatial JEPA \\
+\midrule
+Within: larger $|\Delta p|$ than control median & 69/80 & 68/80 \\
+Within: both signs exceed control median & 33/40 & 33/40 \\
+Between: lower-response direction succeeds & 37/40 & 39/40 \\
+Between: higher-response direction succeeds & 36/40 & 39/40 \\
+Between: both directions succeed & 36/40 & 39/40 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Historical control and JEPA replication at the original budget.}
+The within-path criterion tests effect magnitude; between-path success tests
+response direction. All JEPA 1800/1800 conditions are valid. Original-AE
+numbers are retained as historical aggregate controls from the executed
+paper notebook; unavailable pointwise records were not reconstructed.
+These 5\% bidirectional results are separate from the 10\% lower-response
+result in Supplementary Fig.~\ref{fig:engineeringdose}.}
+\label{tab:engineeringcontrol}
+\end{table}

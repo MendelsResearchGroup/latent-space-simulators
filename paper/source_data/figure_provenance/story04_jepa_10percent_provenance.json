@@ -1,0 +1,26 @@
+{
+  "protocol": "Frozen spatial-JEPA between-network lower-p edits at nominal 10% maximum node displacement; distinct from the 5% within/between figures",
+  "guided_lowered_p": [
+    38,
+    40
+  ],
+  "guided_valid": [
+    40,
+    40
+  ],
+  "random_controls_valid": [
+    395,
+    400
+  ],
+  "complete_control_sets": [
+    35,
+    40
+  ],
+  "guided_lower_than_control_median_complete": [
+    34,
+    35
+  ],
+  "sources_sha256": {
+    "notebooks/results/paper_jepa_lowt_engineering_dose_v1/physical_results.json": "f0d6ff74c453c9f5779b8f6635d3b5c068b0176c352dd1ac75a141c42b107215"
+  }
+}

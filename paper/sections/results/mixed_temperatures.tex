@@ -1,0 +1,41 @@
+\subsection*{3. Mechanical response at mixed temperatures}
+Across 0.01--2 K, autonomous frame-200 response $R^2$ is
+$0.860\pm0.021$ for node-position networks and $0.455\pm0.029$ for
+stiffness networks (mean and SD over five seeds, 100/100 valid per family
+and seed). Rollouts start from three observed frames.
+Reconstructing the same responses from observed motion yielded
+$0.918\pm0.012$ and $0.777\pm0.069$, respectively (100/100 valid in both
+families for all five seeds). In the stiffness family, masked reconstruction
+alone gave a slightly higher mean reconstruction score (0.797), yet its
+mean rollout score was 0.064. Spatial prediction improved rollout in all
+five paired comparisons (mean paired gain 0.390, sample SD 0.408).
+The node-position gain was only 0.003 (SD 0.039).
+Table~\ref{tab:thermalablation} includes the shared warm control.
+
+To locate the difference, let $a$ be the reconstructed response minus
+the measured response and $b$ the rollout response minus the reconstructed
+response. The mean squared rollout error is
+$\langle a^2\rangle+\langle b^2\rangle+2\langle ab\rangle$.
+Across stiffness networks and seeds, the three terms were
+$0.01543+0.04996+0.00584$ for masked reconstruction and
+$0.01694+0.03540-0.01082$ for spatial prediction. The latter pipeline
+both reduced the discrepancy between rollout and reconstruction and
+shifted the errors toward cancellation. This retrospective decomposition
+cannot separate the encoder's contribution from the fitted propagator's.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.87\linewidth]{figures/jepa_thermal_response_scatter.pdf}
+\caption{Measured and predicted frame-200 responses for reconstruction (top) and autonomous rollout (bottom), with one point per held-out network. Colour indicates temperature from 0.01 to 2 K (seed 123).}
+\label{fig:thermal}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/jepa_thermal_latent_traces.pdf}
+\caption{Blue traces show the encoded simulation for two validation networks. Starting from frames 0--2, the propagator follows the overall drift with much smaller frame-to-frame fluctuations (orange, seed 123).}
+\label{fig:thermaltraces}
+\end{figure}
+
+
+\FloatBarrier

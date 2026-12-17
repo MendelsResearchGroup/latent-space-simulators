@@ -1,0 +1,44 @@
+{
+  "all_201_frames_finite": true,
+  "autonomous_frames": [
+    3,
+    200
+  ],
+  "examples": {
+    "node_mixed": {
+      "raw_sha256": "97d269bb89dfa863f4d212899b0e53d5d7fbb837d47a2be3d4da31696cecccc7",
+      "temperature_K": 0.1,
+      "thermal_seed": 904360,
+      "trajectory_id": 62
+    },
+    "stiffness_mixed": {
+      "raw_sha256": "ecf9ab50ccad6331d692523f2adff4cc7cdc58c155e641ee07aa0e5e5a2957d0",
+      "temperature_K": 0.5,
+      "thermal_seed": 904375,
+      "trajectory_id": 77
+    }
+  },
+  "figures_sha256": {
+    "thermal_latent_paths.pdf": "eb07f05f05fe2be8a41cd55bf81097a7164e26fcc7b0670a094796ea950ee93f",
+    "thermal_latent_paths.png": "a2d38a1e6f3987e50f51deb564cf69c5ee543fd648020755277b9e26ea884406",
+    "thermal_latent_traces.pdf": "4273c3cebb3093d4c34f836d72698b08c4483d3dc80bfdbe78577ccdafe23908",
+    "thermal_latent_traces.png": "2911f82c79f51ab8129001fd02006f2d3f11054e9393276ffd96eb0d51c0a82b"
+  },
+  "first_three_frames_exact": true,
+  "frozen_prop_class_sha256": "3aa6cada7aed42917fff72a4ae535d3eed884302b13defeb3a318c8155fdbb76",
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "latent_units": "raw, unaligned 2D JEPA AE coordinates",
+  "observed_frames": [
+    0,
+    1,
+    2
+  ],
+  "paths_csv_sha256": "a7305e19d3e370cf4ed7538093b765d8750edd960c2c57c15c7a9bdc1dee8167",
+  "seed": 123,
+  "selected_prop_epoch": 22,
+  "selected_prop_sha256": "754c8dabd9ef2635eac86759a236cf30fb731e9dbce92a36c50c72c386dd6580",
+  "source": "frozen spatial JEPA 2D v3 validation cache",
+  "train_statistics_sha256": "69af2fb8fda2b228f86aa2a597e46fd74b9ad76fbff907d2eeae9ae3f9635c39",
+  "validation_cache_sha256": "96aed50dde1adc060a656818f326a0d3f2cad211057c460b24c0e6c0156128be",
+  "validation_only": true
+}

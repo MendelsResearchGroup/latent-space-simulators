@@ -1,0 +1,57 @@
+{
+  "sources": [
+    "node_low",
+    "stiffness_low"
+  ],
+  "temperature_K": 1e-07,
+  "frames": [
+    0,
+    499
+  ],
+  "md_steps_per_frame": 200,
+  "data_manifest": "notebooks/results/mini_temperature200_frames500/data_manifest.json",
+  "data_manifest_sha256": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "model": "Exact paper_spatial_jepa_2d_v3 widened canonical 2D reference16 AE, same connected 25% reference-BFS mask, hidden input/incident-edge replacement, EMA .99 full-frame teacher hidden-region displacement from frame0, 18-64-64-2 predictor, paired scale-normalized hidden-position and latent losses. Static reference encoder frozen.",
+  "training": "All 500 frames per selected training trajectory; equal-source batches up to64 (up to32/source, including final partial batch), Adam lr1e-5 weight_decay1e-5 clip1, graph-isolated microbatch8, no response/strain/source/temperature labels in inputs or losses. Initial paired scales: fixed frames0/63/127/191/255/319/383/499 for every training network, seed-shuffled, all16 one-trajectory rows or first64 AE40 rows. The z_std is sample SD over every warm unmasked latent at all500 training frames, clamped1e-6; both are train-only.",
+  "selection": "Equal-source fixed-mask validation hidden-position normalized MSE over frames0..200, epoch0 and every2, strict relative improvement>1e-4, earliest ties, patience20, max200. Epoch0 may be selected and must be labelled unchanged representation. No response metric in training or selection.",
+  "host": "alexz@132.68.141.139",
+  "environment": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "study": "paper_jepa_lowt_rollout_v1",
+  "question": "Matched notebook02: 20 lowT trajectories per family, spatial JEPA AE and frame0-only autonomous delta-MLP through499.",
+  "studies": {
+    "twenty": {
+      "seeds": [
+        123
+      ],
+      "train_ids": [
+        0,
+        19
+      ],
+      "validation_ids": [
+        20,
+        39
+      ],
+      "heldout_ids": [
+        40,
+        119
+      ]
+    }
+  },
+  "warm_initialization": "Historical20 AE checkpoint absent onPC. Recreate canonical2D AE from seed123 on EXACT20/source cohort only. Reuse original warmup configuration from mini_temperature200_frames500/joint_low/recipe.json recovered from commit36be103, changing only PC paths. One original warmup epoch then max60 uniform epochs Adam1e-4 wd1e-5 batch32 clip1, equal-source validation coordinateMSE all500frames, patience12 absimprovement1e-8 earliestties. GPUfloat32 noTF32, numerical differences versus oldCPU recorded. No AE40 or mixedT pretrained weights.",
+  "propagator": {
+    "architecture": "Original DeltaLatentDynamicsMLP latent2 hidden64 staticmean16, twoGELUhiddenlayers; no temperature/source context",
+    "training": "Seed123, all499 one-step transitions, normalizeddz MSE, equal-source reduction, batch32 Adam1e-4 wd1e-5 clip1. Train-only z/dz/context stats with populationSD clamp1e-6.",
+    "selection": "Response-informed VALIDATION foldedphysicalendpointp R2 at499 every2epochs including0, equal-familymean, require20/20valid per family and all500predictedpositionsfinite. Strict absolute improvement>1e-4 earliestties, patience20epochs max200. No heldout selection.",
+    "selection_departure": "Original notebook02 selects validationlatent-delta loss max60/patience12. Current repository instructions require autonomous physicalresponse validation for newpropagator fits; this new comparison preserves cohorts/model/loss/horizon but changes selection and compute budget, not a pure AE-only training-protocol substitution.",
+    "observation": [
+      0
+    ],
+    "horizon": 499
+  },
+  "evaluation": "AfterAE+propagatorfreeze evaluate heldoutIDs40\u2013119/source all500frames; AE reconstruction and autonomous rollout separately, original folded endpoint ratio fixedframe0 q0.1 sides threshold1e-12; source-wise R2 and valid/total, seed123 only no seedSD; do nottouch IDs120\u2013199.",
+  "reused_dependencies": [
+    "Original mini_temperature200_frames500 warmup config/training implementation, pinned in run snapshot, needed to recreate absent AE20 warm artifact.",
+    "Original paper_jepa_lowt_v1.train.fit is reused via explicit experiment-local core binding for identical JEPA objective and selection; original files unchanged."
+  ],
+  "execution": "Serialized GPU onRTX5090; CPUthreads6. Freeze source hashes before launch; preserve stage checkpoints and recovery files. No PBS."
+}

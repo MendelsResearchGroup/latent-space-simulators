@@ -4,6 +4,7 @@ Graph encoders, latent dynamics and gradient-guided design for mechanical networ
 
 | Start here | Contents |
 | --- | --- |
+| [Manuscript](paper/) · [PDF](paper/paper.pdf) | Sectioned LaTeX source, figures, and supporting data |
 | [Spatial JEPA dynamics](notebooks/dynamics/paper_jepa/) | Initial association, low-temperature rollout, thermal prediction and deformation paths |
 | [Spatial JEPA engineering](notebooks/engineering/paper_jepa/) | Frozen intervention and control comparisons |
 | [Experiment index](notebooks/latent_space/experiment_results_index.md) | Training recipes, cohorts, selection rules, failures and physical metrics |

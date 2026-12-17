@@ -1,0 +1,50 @@
+{
+  "study": "paper_jepa_lowt_engineering_v1",
+  "question": "Do the frozen low-temperature spatial-JEPA AE40 gradients reproduce the paper chapter-4 within-motion magnitude and response-calibrated between-path directional edit tests?",
+  "source": "node_low",
+  "model": {
+    "loader": "hpc.experiments.paper_jepa_lowt_v1.core.load_selected('forty', 123)",
+    "checkpoint": "notebooks/results/paper_jepa_lowt_v1/forty_s123/selected_ae.pt",
+    "training_ids": [[0, 19], [40, 59]],
+    "validation_ids": [20, 39],
+    "response_supervision": false
+  },
+  "data": {
+    "temperature_K": 1e-7,
+    "frames_cached": [0, 499],
+    "cadence_md_steps": 200,
+    "calibration_ids": [60, 79],
+    "evaluation_ids": [80, 119]
+  },
+  "objectives": {
+    "within": "At frames1,5,10,20,50 project z_t-z_0 on the detached unit local tangent z_t-z_(t-1); rank by mean per-frame node-gradient norm and edit along the mean signed gradient.",
+    "between": "On calibration IDs60-79 select the physical-p lowest5/highest5 using fixed-frame0 q=.1 side OLS10-50; at each target's frame-specific physical compression interpolate calibration absolute latent paths and use the unit high-minus-low mean direction; rank by mean per-frame node-gradient norm and edit along the mean signed gradient.",
+    "conditional_boundary": "Both objectives condition on the original observed motion; they are not autonomous predictions of edited dynamics. The between objective is explicitly response-calibrated downstream of the response-blind frozen AE."
+  },
+  "edits": {
+    "top_fraction_movable": 0.05,
+    "top_count": "ceil(0.05 * movable nodes)",
+    "max_displacement_fraction_mean_original_rest": 0.05,
+    "relative_magnitudes": "Divide selected mean signed gradient vectors by the largest selected norm.",
+    "polarities": [-1, 1],
+    "uniform_controls_per_polarity": 10,
+    "control_population": "Within: movable nodes excluding the union of within top nodes and the historical auxiliary nearest-calibration initial-z0 top nodes. Calibrated between: movable nodes excluding only its own top nodes.",
+    "control_rng": "Within uses random.Random(20261007 + ID) and reproduces the historical combined node/edge draw order. Calibrated between uses random.Random(20261026 + ID) with node draws only.",
+    "mechanics": "Move physical nodes, keep every spring K fixed, reset incident periodic rest lengths to edited geometry.",
+    "geometry_factor": "Within uses the historical factor shared with its auxiliary original initial-z0 inter objective; calibrated between has its own factor shared across its signs and controls. Try powers of one half.",
+    "failure_handling_departure": "The historical launch aborted globally if a network had no shared factor at or above0.2. This matched rerun retains every predeclared objective-specific geometry failure in the planned denominator and permits other already-frozen objectives to proceed; no response score informs this handling.",
+    "designs_per_network": 45,
+    "total_designs": 1800
+  },
+  "verification": {
+    "freeze": "Hash every final network and script before launching any LAMMPS process.",
+    "lammps": "/usr/bin/lmp",
+    "script": "Exact original network-specific thermal script and seed; keep 20000 equilibration and dump cadence; replace only run299800 by run10000.",
+    "saved_frames": 51,
+    "physical_estimator": "Fixed original frame0 q=.1 boundary side strains; separate-intercept OLS over frames10-50; p=-slope_y/slope_x.",
+    "selection_feedback": false,
+    "report": "Retain every frozen design and failure; no simulator-guided repair, restart, stopping, or winner selection."
+  },
+  "host": "alexz@132.68.141.139",
+  "environment": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python"
+}

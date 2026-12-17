@@ -1,0 +1,24 @@
+\subsection*{1. Initial structure and eventual response}
+For all three seeds, validation selected epoch zero. The initial association
+therefore comes from the warm autoencoder trained on one trajectory per
+family. Its weights were unchanged by selection. For seeds 123, 456 and 786,
+the absolute Pearson correlations of the first latent coordinate $z_0$ with
+the frame-499 endpoint response were respectively 0.888, 0.961 and 0.165
+for node-position networks and 0.860, 0.913 and 0.907 for stiffness networks
+(80/80 valid for every family and seed). Figure~\ref{fig:ordering} shows the
+strongest node-position example. The weak association for seed 786 limits
+the interpretation of any single coordinate across fits.
+
+Ordering networks by response and reconstructing their response are distinct
+tasks. Even with the endpoint frame supplied, the corresponding mean
+reconstruction $R^2$ was only $0.060\pm0.022$ and $0.056\pm0.027$,
+respectively (three seeds, 80/80 valid per family and seed).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{figures/jepa_initial_ordering.pdf}
+\caption{Initial warm-autoencoder coordinate and frame-499 response for seed 456. Validation retained the starting weights. Stars mark the two training trajectories.}
+\label{fig:ordering}
+\end{figure}
+
+\FloatBarrier

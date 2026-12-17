@@ -1,0 +1,14 @@
+{
+  "ae_per_network_sha256": "22490d0e56b0a30711c3a6e11bc5bc50304984f3dcbf411e36b0a881a5370871",
+  "ae_summary_sha256": "07e9f04da0afa6e5f721390c4932c68f92d7114bc0309114737e06f8527e8b5b",
+  "elapsed_seconds": 2296.9305691719055,
+  "environment": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "evaluator_sha256": "8018010cb57bfa66fef53ef7d8d11995c443a81050ef4dbd11d15b8af0dcf1e1",
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "ledger_sha256": "fdf4526346978f27cba007208fa14674295c6f965bbcc51a147089ba8aaac95a",
+  "protocol_sha256": "cd5128108f71adbac3560a2e1c005f13c94e5928e944ebcfc1c5a87eb3dd3602",
+  "raw_hashes_sha256": "8735f903726ad26eaf2fffdbf85f3d5971fb2a499d18e8c0a225d5ac68f129fc",
+  "rollout_per_network_sha256": "599e991963c1018b9db4e26a6474241323bb22a3c1b2872ca873454685f1fea5",
+  "rollout_summary_sha256": "a8f823b6388e5d165a2c2b9042aab3ced8f803f5f56c2890da9d7d9bd26c0291",
+  "status": "completed"
+}

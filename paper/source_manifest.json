@@ -1,0 +1,325 @@
+{
+  "revision_date": "2026-12-12",
+  "paper_base_commit": "a4411addbfc791552dc4942739a03c8a9f5d8d71",
+  "research_repository": "https://github.com/MendelsResearchGroup/latent-space-simulators",
+  "boundary": "Frozen results only; no new training, simulation or checkpoint selection. Engineering10% chosen after inspection of frozen sweep; lower-p direction only. Historical AE controls remain explicitly identified.",
+  "sources": [
+    {
+      "research_path": "hpc/experiments/paper_jepa_lowt_engineering_v1/dose_protocol.json",
+      "paper_path": "source_data/hpc/experiments/paper_jepa_lowt_engineering_v1/dose_protocol.json",
+      "sha256": "29a7f1618acfd132f766873274242125ba96743024891ee33715287d260c81d2"
+    },
+    {
+      "research_path": "hpc/experiments/paper_jepa_lowt_engineering_v1/protocol.json",
+      "paper_path": "source_data/hpc/experiments/paper_jepa_lowt_engineering_v1/protocol.json",
+      "sha256": "9302f0a0eb9de6e5aa288be21072265e2554cd96ee42549bfccadb49dd9ce7ba"
+    },
+    {
+      "research_path": "hpc/experiments/paper_jepa_lowt_rollout_v1/protocol.json",
+      "paper_path": "source_data/hpc/experiments/paper_jepa_lowt_rollout_v1/protocol.json",
+      "sha256": "8f8f434c6deea48a6ba2092a1357704295f3e3356bc370ac4fe4f95252ea57b1"
+    },
+    {
+      "research_path": "hpc/experiments/paper_jepa_lowt_v1/protocol.json",
+      "paper_path": "source_data/hpc/experiments/paper_jepa_lowt_v1/protocol.json",
+      "sha256": "7e7a0eb7390323f807ed6d0b0d60a8b79440d5eb10927b4fafc6accb1fa9fff3"
+    },
+    {
+      "research_path": "hpc/experiments/paper_spatial_jepa_2d_v3/protocol.json",
+      "paper_path": "source_data/hpc/experiments/paper_spatial_jepa_2d_v3/protocol.json",
+      "sha256": "d7adc47f120157a3c83c33b23c9d9d3ddbb1902a989597d933ff152412bc43e7"
+    },
+    {
+      "research_path": "hpc/experiments/paper_spatial_jepa_evidence_v2/protocol.json",
+      "paper_path": "source_data/hpc/experiments/paper_spatial_jepa_evidence_v2/protocol.json",
+      "sha256": "cd5128108f71adbac3560a2e1c005f13c94e5928e944ebcfc1c5a87eb3dd3602"
+    },
+    {
+      "research_path": "notebooks/results/mini_temperature200_frames500/joint_low/test/node_low/per_step.csv",
+      "paper_path": "source_data/notebooks/results/mini_temperature200_frames500/joint_low/test/node_low/per_step.csv",
+      "sha256": "54a746255a560857857e660914ebbaff1ec871b214e7cfb4f8123c5bfb961c4e"
+    },
+    {
+      "research_path": "notebooks/results/mini_temperature200_frames500/joint_low/test/stiffness_low/per_step.csv",
+      "paper_path": "source_data/notebooks/results/mini_temperature200_frames500/joint_low/test/stiffness_low/per_step.csv",
+      "sha256": "1f6447a2a4c186b09d9322d56de46d1d36470d31ae4025ec671fce4d61432452"
+    },
+    {
+      "research_path": "notebooks/results/mini_temperature200_lowt_one/seed456/initial_latents.csv",
+      "paper_path": "source_data/notebooks/results/mini_temperature200_lowt_one/seed456/initial_latents.csv",
+      "sha256": "de9f3ccafa34c060a6f4f44040b5996ded7d31a1c7be3edbb6eaf184d49d6a17"
+    },
+    {
+      "research_path": "notebooks/results/paper_jepa_lowt_engineering_dose_v1/guided_validity_audit.json",
+      "paper_path": "source_data/notebooks/results/paper_jepa_lowt_engineering_dose_v1/guided_validity_audit.json",
+      "sha256": "e8f6d0661c98a5f11967e5ab916d4bfcc42d16de570170cb53036981bf73a3f7"
+    },
+    {
+      "research_path": "notebooks/results/paper_jepa_lowt_engineering_dose_v1/guided_validity_brackets.csv",
+      "paper_path": "source_data/notebooks/results/paper_jepa_lowt_engineering_dose_v1/guided_validity_brackets.csv",
+      "sha256": "bae5759891d2dbbc3f7bac63ab0a0e95d33e8f7b5a824eb22886a6bccc10f558"
+    },
+    {
+      "research_path": "notebooks/results/paper_jepa_lowt_engineering_dose_v1/physical_completion.json",
+      "paper_path": "source_data/notebooks/results/paper_jepa_lowt_engineering_dose_v1/physical_completion.json",
+      "sha256": "8262fe6446f48fe17568e29617cbd918cec3f4f179b701e39a4f861969bf9a13"
+    },
+    {
+      "research_path": "notebooks/results/paper_jepa_lowt_engineering_v1/physical_completion.json",
+      "paper_path": "source_data/notebooks/results/paper_jepa_lowt_engineering_v1/physical_completion.json",
+      "sha256": "00c2b5c66e249da5c5f965c6388df069155be529ee455121b93cf89e18ec50d1"
+    },
+    {
+      "research_path": "notebooks/results/paper_jepa_lowt_rollout_v1/twenty_s123/ae_selected_frozen.json",
+      "paper_path": "source_data/notebooks/results/paper_jepa_lowt_rollout_v1/twenty_s123/ae_selected_frozen.json",
+      "sha256": "f2c9568a2ea791c6da385cd88b80cf87955fe5bb64be79400f8dd1d41d5dbcde"
+    },
+    {
+      "research_path": "notebooks/results/paper_jepa_lowt_rollout_v1/twenty_s123/propagator/heldout_source_horizon_summary.csv",
+      "paper_path": "source_data/notebooks/results/paper_jepa_lowt_rollout_v1/twenty_s123/propagator/heldout_source_horizon_summary.csv",
+      "sha256": "3b04d995eb87b3cc696704acda76cd106209c5e23ba7c34b777910b6ea33bb09"
+    },
+    {
+      "research_path": "notebooks/results/paper_jepa_lowt_v1/one_evaluation/association_seed_summary.csv",
+      "paper_path": "source_data/notebooks/results/paper_jepa_lowt_v1/one_evaluation/association_seed_summary.csv",
+      "sha256": "05e2746ce37589cc683e86bbc9373cf21726118fe23fdf8bc78c4ea607fc2a80"
+    },
+    {
+      "research_path": "notebooks/results/paper_jepa_lowt_v1/one_evaluation/frozen_selection_ledger.json",
+      "paper_path": "source_data/notebooks/results/paper_jepa_lowt_v1/one_evaluation/frozen_selection_ledger.json",
+      "sha256": "6d5fe9ab046ca4214c802605a313bd037de5e4ed02f36cac929d4fdca61159d3"
+    },
+    {
+      "research_path": "notebooks/results/paper_jepa_lowt_v1/one_evaluation/per_network.csv",
+      "paper_path": "source_data/notebooks/results/paper_jepa_lowt_v1/one_evaluation/per_network.csv",
+      "sha256": "57daed6d45d3a019eb1d95f139c57230a79de190cfda93dcc88df4e7e7c9f14f"
+    },
+    {
+      "research_path": "notebooks/results/paper_jepa_lowt_v1/two_evaluation/coefficients_frozen.json",
+      "paper_path": "source_data/notebooks/results/paper_jepa_lowt_v1/two_evaluation/coefficients_frozen.json",
+      "sha256": "782c147fde47ba2fcc63c355ab734350c533b57b42201b65faefb6cbb5d0fce7"
+    },
+    {
+      "research_path": "notebooks/results/paper_jepa_lowt_v1/two_evaluation/per_network.csv",
+      "paper_path": "source_data/notebooks/results/paper_jepa_lowt_v1/two_evaluation/per_network.csv",
+      "sha256": "8bafe4fde53a732e89d142485e9c4047e818a64dc5eb68fc404c94345dff1f86"
+    },
+    {
+      "research_path": "notebooks/results/paper_jepa_lowt_v1/two_evaluation/plot_curves.csv",
+      "paper_path": "source_data/notebooks/results/paper_jepa_lowt_v1/two_evaluation/plot_curves.csv",
+      "sha256": "9be3de692cd6683f445a3075e448a90f19987493422b5f1064328cc644dc9054"
+    },
+    {
+      "research_path": "notebooks/results/paper_spatial_jepa_evidence_v2/evaluation_completed.json",
+      "paper_path": "source_data/notebooks/results/paper_spatial_jepa_evidence_v2/evaluation_completed.json",
+      "sha256": "fc485e8b98b453da9ad62b22232070c9ae551d60051556e81a922ce021c47a6d"
+    },
+    {
+      "research_path": "notebooks/results/paper_spatial_jepa_evidence_v2/frozen_selection_ledger.json",
+      "paper_path": "source_data/notebooks/results/paper_spatial_jepa_evidence_v2/frozen_selection_ledger.json",
+      "sha256": "fdf4526346978f27cba007208fa14674295c6f965bbcc51a147089ba8aaac95a"
+    },
+    {
+      "research_path": "notebooks/results/paper_spatial_jepa_evidence_v2/heldout_ae_source_horizon.csv",
+      "paper_path": "source_data/notebooks/results/paper_spatial_jepa_evidence_v2/heldout_ae_source_horizon.csv",
+      "sha256": "07e9f04da0afa6e5f721390c4932c68f92d7114bc0309114737e06f8527e8b5b"
+    },
+    {
+      "research_path": "notebooks/results/paper_spatial_jepa_evidence_v2/heldout_rollout_per_network.csv",
+      "paper_path": "source_data/notebooks/results/paper_spatial_jepa_evidence_v2/heldout_rollout_per_network.csv",
+      "sha256": "599e991963c1018b9db4e26a6474241323bb22a3c1b2872ca873454685f1fea5"
+    },
+    {
+      "research_path": "notebooks/results/paper_spatial_jepa_evidence_v2/heldout_rollout_seed_summary.csv",
+      "paper_path": "source_data/notebooks/results/paper_spatial_jepa_evidence_v2/heldout_rollout_seed_summary.csv",
+      "sha256": "3bbf8db4eedf7e5286139267fc2c2e9c6b00dd2c24374cd49cd2e81546780136"
+    },
+    {
+      "research_path": "notebooks/results/paper_spatial_jepa_evidence_v2/heldout_rollout_source_horizon.csv",
+      "paper_path": "source_data/notebooks/results/paper_spatial_jepa_evidence_v2/heldout_rollout_source_horizon.csv",
+      "sha256": "a8f823b6388e5d165a2c2b9042aab3ced8f803f5f56c2890da9d7d9bd26c0291"
+    },
+    {
+      "research_path": "notebooks/dynamics/paper_jepa/figures/story03a_seed_pairs_provenance.json",
+      "paper_path": "source_data/figure_provenance/story03a_seed_pairs_provenance.json",
+      "sha256": "bc1a86d7455d1d7c46df4b3090964bd2544ad3d8ce8f4ce6aafa7bf76ae2e368"
+    },
+    {
+      "research_path": "notebooks/results/paper_jepa_lowt_engineering_dose_v1/physical_results.json",
+      "source_sha256": "f0d6ff74c453c9f5779b8f6635d3b5c068b0176c352dd1ac75a141c42b107215",
+      "paper_path": "source_data/engineering_10percent_conditions.json",
+      "sha256": "85e343f86153175262305841f8832d92fb0883a9a328bb5f9cb0105cf6131423",
+      "transformation": "Only baseline and dose2 rows, scalar outcome/identity/hash fields; no score recomputation."
+    },
+    {
+      "research_path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/manifest.json",
+      "paper_path": "source_data/simulation_manifests/mini_node_optimized_200_500/manifest.json",
+      "sha256": "931962108ac971fa8fa5341128cd9450f7dd8a6a62f7fadfe8e432f1f23d77c8"
+    },
+    {
+      "research_path": "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/manifest.json",
+      "paper_path": "source_data/simulation_manifests/mini_stiff_optimized_200_1500/manifest.json",
+      "sha256": "844f8ce24e698e2f54d36c30e02ec4103d868222acfed7da711d604723b5202b"
+    },
+    {
+      "research_path": "notebooks/dynamics/paper_jepa/figures/story01_single_trajectory_comparison.json",
+      "paper_path": "source_data/figure_provenance/story01_single_trajectory_comparison.json",
+      "sha256": "28f2bc7b4f86ab7d7977731457b612ed0eada1b73679eca4461df1ad08dc430e"
+    },
+    {
+      "research_path": "notebooks/dynamics/paper_jepa/figures/story02_low_temperature_comparison.json",
+      "paper_path": "source_data/figure_provenance/story02_low_temperature_comparison.json",
+      "sha256": "5f5ed23688ddab7ce9cde36f5977a175873cdc4b55c0b6e051bed4c99a9fc908"
+    },
+    {
+      "research_path": "notebooks/dynamics/paper_jepa/figures/story02_low_temperature_full_range.json",
+      "paper_path": "source_data/figure_provenance/story02_low_temperature_full_range.json",
+      "sha256": "0f437353bb8235251776dbe68492eb76d28e39b2290b0e245962bbcaa5c78c93"
+    },
+    {
+      "research_path": "docs/figures/shared_ae_propagator.svg",
+      "paper_path": "figures/shared_ae_propagator.svg",
+      "sha256": "cf14ad824d1a1f2cd52637f232b73c95df6dae139cd7567f1eddc17250750e3e"
+    },
+    {
+      "research_path": "docs/figures/shared_ae_propagator.drawio",
+      "paper_path": "figures/shared_ae_propagator.drawio",
+      "sha256": "d607831db948ffffffc70e7b042d96bbfa51b6b0bb656fd43c90bff0e3684b4e"
+    },
+    {
+      "research_path": "notebooks/dynamics/paper_jepa/figures/story05_physical_shapes.provenance.json",
+      "paper_path": "source_data/figure_provenance/story05_physical_shapes.provenance.json",
+      "sha256": "7bb097577ede91e5b6f4ff27cc344978462d8f9adb39ecd967f48cd80abec441"
+    },
+    {
+      "research_path": "notebooks/results/mini_temperature200_lowt_one/training_markers_seed456.csv",
+      "paper_path": "source_data/notebooks/results/mini_temperature200_lowt_one/training_markers_seed456.csv",
+      "sha256": "064ce29f1c718d879cb7bf31db9660bf400e3c5aabe8a8e2305b93ac3f6222fc",
+      "git_blob": "643580f9d496147de7bf3cc6c3a4d2c11db2ab6c"
+    },
+    {
+      "paper_path": "source_data/figure_provenance/story03b_horizon_curves_provenance.json",
+      "sha256": "0234a40f3f00145c7fd6ae803a88f92e870b5065aa43c62b72942d8a690fd8f8",
+      "research_path": "notebooks/dynamics/paper_jepa/figures/story03b_horizon_curves_provenance.json"
+    },
+    {
+      "paper_path": "source_data/figure_provenance/story03c_response_scatter_provenance.json",
+      "sha256": "91081705cd62febd66da4ef92faf16dd119a8cef3a74d6c01aa748a27de4b491",
+      "research_path": "notebooks/dynamics/paper_jepa/figures/story03c_response_scatter_provenance.json"
+    },
+    {
+      "paper_path": "source_data/notebooks/results/paper_spatial_jepa_evidence_v2/heldout_ae_per_network.csv",
+      "sha256": "22490d0e56b0a30711c3a6e11bc5bc50304984f3dcbf411e36b0a881a5370871",
+      "research_path": "notebooks/results/paper_spatial_jepa_evidence_v2/heldout_ae_per_network.csv"
+    },
+    {
+      "paper_path": "source_data/figure_provenance/story04_jepa_10percent_provenance.json",
+      "sha256": "23a776df1df7c9f5aad8e6f9e2ca1347642dc4422908b59acef9b23a91abde25",
+      "research_path": "notebooks/engineering/paper_jepa/figures/story04_jepa_10percent_provenance.json"
+    },
+    {
+      "paper_path": "source_data/figure_provenance/jepa_edit_directions_and_nodes_provenance.json",
+      "sha256": "233d12d2e29168dc8d55a2708c00402a422ab86fde475f034bbce52a89032e6d",
+      "research_path": "notebooks/engineering/paper_jepa/figures/jepa_edit_directions_and_nodes_provenance.json"
+    },
+    {
+      "paper_path": "source_data/figure_provenance/jepa_within_between_response_provenance.json",
+      "sha256": "aa02473a81282d4f8463cc35a49fe166555db4dbf4ffaae9af06a393c81e2d2e",
+      "research_path": "notebooks/engineering/paper_jepa/figures/jepa_within_between_response_provenance.json"
+    },
+    {
+      "paper_path": "source_data/figure_data/jepa_within_between_response_source_data.csv",
+      "sha256": "77dae9ee082eeaf4cd3aa7472588d005a27f7b8a02c3c6b1c3197b29c3798730",
+      "research_path": "notebooks/engineering/paper_jepa/figures/jepa_within_between_response_source_data.csv"
+    },
+    {
+      "paper_path": "source_data/figure_data/jepa_edit_directions_and_nodes_source_data.json",
+      "sha256": "03abc8687f636f4818b40074db43b5e7a839802e62684e3bf6d2584a8f00fa51",
+      "research_path": "notebooks/engineering/paper_jepa/figures/jepa_edit_directions_and_nodes_source_data.json"
+    },
+    {
+      "paper_path": "source_data/notebooks/results/paper_jepa_lowt_engineering_v1/physical_results.json",
+      "sha256": "5ed268f36d3c281809f7b422602c2610d2fe06e307b0b720a47764ced026cdc5",
+      "research_path": "notebooks/results/paper_jepa_lowt_engineering_v1/physical_results.json"
+    },
+    {
+      "paper_path": "source_data/figure_data/jepa_thermal_latents.csv",
+      "research_path": "notebooks/latent_space/paper/figures/jepa_thermal_latents/thermal_latent_jepa_paths.csv",
+      "sha256": "a7305e19d3e370cf4ed7538093b765d8750edd960c2c57c15c7a9bdc1dee8167"
+    },
+    {
+      "paper_path": "source_data/figure_provenance/jepa_thermal_latents.json",
+      "research_path": "notebooks/latent_space/paper/figures/jepa_thermal_latents/thermal_latent_jepa_provenance.json",
+      "sha256": "1531e3b03b996817ff22cf4dcc07158a4d9d39f290c42a3f08ed8f12f5bd5469"
+    },
+    {
+      "research_path": "docs/research/jepa_gradient_audit.json",
+      "paper_path": "source_data/jepa_gradient_audit.json",
+      "sha256": "60a57ee831cbf02ebc01b1e83e4e7395ad8570ca87a2ee14801e2ec9cfc0ef82"
+    },
+    {
+      "research_path": "docs/research/jepa_thermal_audit.json",
+      "paper_path": "source_data/jepa_thermal_audit.json",
+      "sha256": "e8a623951831cc54b90ed7d8cf73079f875a16fe132ed5c075b8849ceb112dec"
+    }
+  ],
+  "figures": [
+    {
+      "path": "figures/jepa_thermal_response.pdf",
+      "sha256": "7aab077300fc4a85a4b05df1ed67f6d7d703e4f97492f5e32bba75cb2deee41a"
+    },
+    {
+      "path": "figures/jepa_initial_ordering.pdf",
+      "sha256": "1fc47d089802d0864521d62032e6668dc7cbbaa1bd7466f294c4c09123d685eb"
+    },
+    {
+      "path": "figures/jepa_lowt_dynamics.pdf",
+      "sha256": "3196606bd3f63efeed613dc086de47fadf4d6799f7f16ca3c1a914dcb9032c21"
+    },
+    {
+      "path": "figures/jepa_lowt_full_range.pdf",
+      "sha256": "89b23422dd635a797816b4e56fe93d8180ba7a0fbfd2a8df83d2895bdd572eb8"
+    },
+    {
+      "path": "figures/shared_ae_propagator.pdf",
+      "sha256": "fae3e664a270dc0f21e4bfe44348485f9ea71dd3cccdb933d75fa00ef897fa9c"
+    },
+    {
+      "path": "figures/jepa_physical_shapes.pdf",
+      "sha256": "b6207746d33abef9f2740a2e9f3d9cf96dd0a1773ac1b70b403dd1a02a7737cd"
+    },
+    {
+      "path": "figures/jepa_physical_bends.pdf",
+      "sha256": "97bdac449775bc7971dd87c13173db3107479fbe29cf44eea22dd850629f0294"
+    },
+    {
+      "path": "figures/jepa_thermal_horizons.pdf",
+      "sha256": "f1ded3d241e12060eb93756466326f31c32ed7d922f585cf838345a47feb5af6"
+    },
+    {
+      "path": "figures/jepa_thermal_response_scatter.pdf",
+      "sha256": "d4367b25f6ee31beb8fd3c1155ce9bb86165adb399c210629b9b2ff1611f3782"
+    },
+    {
+      "path": "figures/jepa_engineering_10percent.pdf",
+      "sha256": "54f38e615c0be5148849d509fb323d9d786300a7428f9e2c2dbc43c8bb73e007"
+    },
+    {
+      "path": "figures/jepa_edit_directions_and_nodes.pdf",
+      "sha256": "e7ddadce0c971bca36b7ea245f0ffc81b830d898472eb6e120ac008d371f1708"
+    },
+    {
+      "path": "figures/jepa_within_between_response.pdf",
+      "sha256": "515ec3ea4ed6c08a96aa9f8a6279b5f0d06cc7a95423c88ee5f73c969311d844"
+    },
+    {
+      "path": "figures/jepa_thermal_latent_traces.pdf",
+      "sha256": "4273c3cebb3093d4c34f836d72698b08c4483d3dc80bfdbe78577ccdafe23908"
+    },
+    {
+      "path": "figures/jepa_thermal_latent_paths.pdf",
+      "sha256": "eb07f05f05fe2be8a41cd55bf81097a7164e26fcc7b0670a094796ea950ee93f"
+    }
+  ],
+  "presentation": "Original plot layouts with frozen spatial-JEPA results. Original-AE comparisons supplementary. Original 5% engineering panels remain distinct from the 10% reporting point."
+}
