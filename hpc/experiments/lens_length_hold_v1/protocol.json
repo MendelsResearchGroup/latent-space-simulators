@@ -1,0 +1,16 @@
+{
+  "job": "lens_length_hold_v1",
+  "question": "Can per-step local spring-length holds preserve feasible designs and lower physical p at 20 and 40 iterations?",
+  "parent_freeze_sha256": "c2e005c61bd18211f595964d3438687dfd101c34dfe1f11909daffebee7fd481",
+  "steps": [
+    20,
+    40
+  ],
+  "workers": 4,
+  "increment": 0.05,
+  "model": "Frozen AE40 seed 123, train 0-19 and 40-59, validation 20-39 per source. Ascend the frame-zero projection along one fixed node calibration direction 73 to 70 (from 60-79).",
+  "cohort": "All 80 original networks, node_low and stiffness_low IDs 80-119. Previously examined development cohort. Reserved final test untouched.",
+  "edits": "Start from zero displacement on each original. Use only cohort metadata and direction from the sealed dense run. Reproduce the same first f100 step from the frozen original Jacobian. Recompute the encoder gradient every subsequent step for all free nodes. Preserve connectivity and stiffness, reset rest lengths. Maximum step 5% of original mean rest length. Report both endpoints with no ranking or selection.",
+  "constraints": "Use the unchanged dense geometry checks. For model or physical spring lengths outside [0.25,1.75] times the original, zero just the proposed increments of movable endpoints of violating springs. Retry the remainder without renormalizing, repeating for newly blocked springs. Recheck all geometry after each hold. Reset holds at each new step or backtracking factor. Same four local planar repairs per factor and factors 1,1/2,1/4,1/8,1/16. First feasible nonzero step. A blocked step invalidates that endpoint and all later ones. No restarts or simulator feedback.",
+  "verification": "Seal all 160 records before LAMMPS. Same 1e-7 K, seed 904298 + ID, 20000 equilibration and 10000 compression steps. Check all 51 frames, fixed boundary p=-slope_y/slope_x OLS with intercept over 10-50 inclusive and box check. Report every endpoint and failure, valid/total, decreases, median changes, threshold counts and positive crossings by family, paired changes for the common valid networks."
+}

@@ -10413,6 +10413,19 @@ threads. Protocol SHA-256 `9b839f34e07b793e0b42fb8054ca559d75d1ae6750f93428d4da2
 Source hashes, environment and inputs are in the run's recipe.json and
 inputs.json. Warm parity passed on two training examples. Results pending.
 
+Completed 2026-12-13, exit 0. All five 4D AEs selected epoch zero.
+On development IDs 100–199 per source at frame 200, 2D → 4D physical
+rollout R² (mean ± sample SD) was 0.860 ± 0.021 → 0.846 ± 0.023 for node
+positions and 0.455 ± 0.029 → 0.370 ± 0.064 for stiffness. Reconstruction
+was 0.918 ± 0.012 → 0.939 ± 0.000 and 0.777 ± 0.069 → 0.654 ± 0.000,
+respectively. Every arm/source/mode/seed had 100/100 valid at frame 200.
+The expansion protocol showed no mean rollout gain at frame 200. This
+tests the warm-start expansion and its selection rule. It leaves the
+performance of independently trained 4D representations open.
+[Seed pairs](../results/jepa_width_v1_r1/paired.csv) ·
+[All horizons and counts](../results/jepa_width_v1_r1/summary.csv) ·
+[Verified completion hashes](../results/jepa_width_v1_r1/completed.json).
+
 ### Frozen JEPA audits · 2026-12-12
 
 [Analysis and scope](../../docs/research/jepa_review.md). Thermal evaluation
@@ -10430,3 +10443,955 @@ Median per-network rank correlation 0.591, controls only 0.456.
 the seven lower-p arrows for ID 90 using frozen negative-polarity vectors.
 No physical outcomes changed. Independent replication blocked on fresh
 inputs and archive authentication. No reserved final-test data opened.
+
+2026-12-14 — Removed the local one-trajectory spatial JEPA seed 786 run
+(`paper_jepa_lowt_v1/one_s786`) at the author's request. All four files,
+including the selected checkpoint, match the verified pre-cleanup archive.
+The original three-seed measurements remain in the historical results.
+The full snapshot check requires restoring these four files from the
+archive. See the [recovery guide](../../docs/snapshots/2026-12-12/README.md).
+
+### LENS, one versus 20 training trajectories per family — 2026-12-17
+
+Can the strong initial ordering support autonomous forecasts? Added only the missing propagator for frozen AE1 (unchanged warm encoder, epoch 0). PC job `lens_one_rollout_v1` PID 1188787, danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, Torch 2.8.0+cu128. Comparator `paper_jepa_lowt_rollout_v1` PID 645649. Seed 123, T=1e-7 K, 200 MD steps/frame, train ID 0 vs 0–19 per family, validation 20–39, development 40–119, no final test. Same 2D delta MLP, one observed frame. Response-informed equal-family validation folded physical endpoint p R² every two epochs (all positions finite, 20/20 valid each, improvement >1e-4, earliest tie, patience 20, cap 200). Selected epochs 102 and 4, frozen before scoring. Protocol and code in `hpc/experiments/lens_one_rollout_v1`, hashes in `notebooks/results/lens_one_rollout_v1/source_snapshot/manifest.json` and `one_s123/propagator/completed.json`.
+
+Frame 499, node_low / stiffness_low, all 80/80 valid per family and mode, one fit each (SD unavailable). AE1 initial z0 Pearson r −0.8882 / −0.8597, reconstruction R² 0.0800 / 0.0670, autonomous R² 0.1317 / 0.0532, all forecasts negative. AE20 reconstruction 0.9363 / 0.9511, autonomous 0.9133 / 0.8014. Both labels and splits matched. No failures. Poor reconstruction already limits interpretation of the one-trajectory forecast.
+
+### LENS engineering figures and paired comparisons — 2026-12-17
+
+Replotted frozen low-T node-position edits only. PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, seed 123 AE40. Parent job `paper_jepa_lowt_engineering_v1_main` PID 656833 and frozen `paper_jepa_lowt_engineering_dose_v1`, calibration 60–79 and evaluation 80–119. No new training or simulations. Verified all 1,800/1,800 original physical conditions, fixed-side OLS10–50. For within / between edits respectively, |Δp| beat the matched ten-control median in 68/80 and 77/80. Sign matched polarity in 74/80 and 78/80, both signs in 36/40 and 39/40. Only between used measured calibration responses. Baseline median |p| 0.34192. At 2.5/5/10% all 40/40 guided designs valid per dose, median Δp −0.001176/−0.002027/−0.003708, all nominal 5% lower-p outcomes reused. Full sweep and failures retained in original records. Executed engineering notebooks 05 and 06 with input and plotted data hashes in `notebooks/engineering/paper_jepa/figures/lens_{directions,effects}/provenance.json`.
+
+### LENS boundary and box strains — 2026-12-19
+
+How well do the fixed outer deciles approximate simulated box strains? PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, direct CPU comparison of existing trajectories only. No model fitting or selection. Node-position / spring-stiffness mean absolute strain differences (axial, transverse) on low-T IDs 80–119, frames 1–20, were (1.99, 1.05) / (1.48, 0.38) × 10⁻⁶, 800/800 frames per family. Mixed-T IDs 100–199, frames 1–200, gave (1.60, 1.42) / (1.64, 1.18) × 10⁻⁴, 20,000/20,000 per family. Boundary versus box response R² was 0.973 / 0.942 (100/100 each, separate strain regressions with intercepts over frames 0–200). [Measurements and provenance](../results/lens_boundary_strains/summary.json).
+
+### LENS response over the first 200 versus 500 frames — 2026-12-19
+
+Post hoc CPU checks on danm-ub2-X870-GAMING-WIFI6, modular-network-simulator. Frozen predictions only, no new selection or final test. Pairs below give node-position / spring-stiffness results. At low T, IDs 40–119, physical boundary endpoint p versus box p gave R² 0.9923/0.9964 at frame 199 and 0.9910/0.9942 at 499. Folding changed 0/80 measured responses per family at each of 199, 200 and 499. Initial z₀ correlations at 199 were −0.889/−0.871. [Boundary check](../results/lens_boundary_endpoints/summary.json).
+
+Seed 123, train ID 0 vs 0–19 per family, response-informed validation 20–39 at 499, 80/80 valid per family and mode. At 199 → 499, one-trajectory AE R² 0.073/−0.062 → 0.080/0.067, autonomous 0.142/0.018 → 0.132/0.053. Twenty-trajectory AE 0.965/0.917 → 0.936/0.951, autonomous 0.946/0.720 → 0.913/0.801. [All horizons and box scores](../results/lens_horizon_readout/low.csv) and [source jobs and hashes](../results/lens_horizon_readout/low_meta.json).
+
+Mixed T, paper_spatial_jepa_evidence_v2 frozen spatial fits 123/456/786/1024/2048, IDs 100–199, 100/100 valid per family, fit and mode. Fixed-side physical strain regression, frames 0–199 → 0–200. AE R² 0.918±0.012/0.778±0.069 → 0.918±0.012/0.777±0.069, autonomous 0.858±0.021/0.453±0.029 → 0.860±0.021/0.455±0.029 (mean±sample SD). Original frame-200 responses reproduced to 1e−9. [Scores](../results/lens_horizon_readout/scores.csv) and [provenance](../results/lens_horizon_readout/provenance.json).
+
+### LENS paper, first 200 frames for all dynamics comparisons — 2026-12-19
+
+Extended the preceding post hoc check to the frozen warm, masked and regional-prediction models from `paper_spatial_jepa_evidence_v2_heldout_eval` (original PID 547168). PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, seeds 123/456/786/1024/2048, IDs 0–59 training, 60–99 validation, 100–199 analysis per family. Preserved response-informed validation selection at frame 200. Fixed boundary OLS over 0–199, minimum axial span 0.001. No retraining, simulation or selection. All 100/100 valid per family, fit and mode. Node-position / stiffness R² (mean±sample SD), warm AE reconstruction 0.938/0.656 (one shared fit), rollout 0.839±0.016/0.324±0.254. Masked AE 0.925±0.001/0.798±0.007, rollout 0.855±0.028/0.064±0.391. Regional prediction AE 0.918±0.012/0.778±0.069, rollout 0.858±0.021/0.453±0.029. Boundary vs box R² 0.972/0.942. [Per-fit decomposition](../results/lens_horizon_readout/decomposition.csv), [provenance](../results/lens_horizon_readout/thermal_meta.json), [low-T graphics](../results/lens_horizon_readout/lowplots/provenance.json), [mixed-T graphics](../results/lens_horizon_readout/thermalplots/provenance.json).
+
+### Individual thermal trajectories, one-step direct GNN — 2026-12-19
+
+Launched `lens_direct_gnn_h1_200_v1` on PC danm-ub2-X870-GAMING-WIFI6 (modular-network-simulator, CPU session 13658). Frozen H1 clean direct GNN fits 123/456/786/1024/2048, 0.01–6 K training IDs 0–59 and response-informed validation 60–99. Reused LENS analysis IDs 100–199 per family, 0.01–2 K, one trajectory each. Observe frames 0–2 and predict 3–199, fixed-side physical strain OLS over 0–199. No refitting or selection. [Protocol](../../hpc/experiments/lens_direct_gnn_h1_200_v1/protocol.json) · [Receipt](../results/lens_direct_gnn_h1_200_v1/runner_receipt.json) · [Summary after scoring](../results/lens_direct_gnn_h1_200_v1/summary.csv).
+
+Separate earlier check `lens_direct_gnn_200_v1`, same PC and evaluation, completed before the one-step clarification. Excluded from the requested comparison. All 2,000/2,000 valid. [Per-family scores and valid counts](../results/lens_direct_gnn_200_v1/summary.csv) · [Provenance](../results/lens_direct_gnn_200_v1/comparison_receipt.json).
+
+### LENS local engineering across both network families — 2026-12-19
+
+Do shared collective variables locate sensitive sites and control the sign of a small change in Poisson ratio? [Frozen protocol](../../hpc/experiments/lens_local_cv_v1/protocol.json) · [Design hashes](../results/lens_local_cv_v1/freeze.json) · [Verification](../results/lens_local_cv_v1/verification.json) · [Per-network contrasts](../results/lens_local_cv_v1/contrasts.csv) · [Counts, uncertainty and controls](../results/lens_local_cv_v1/summary.json).
+
+PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, study `lens_local_cv_v1`, design session 70336, verification 39547, mechanics 87945. Frozen AE40 seed 123, per-family training 0–19 and 40–59, validation 20–39, calibration 60–79, evaluation 80–119. Observed frames 1, 5, 10, 20, 50. Within uses the tangent on the latent displacement, with its sign interpreted from earlier node edits. Between uses calibration p. Top 5% of movable nodes or springs, opposite edits up to 5% mean rest length or 0.10 log stiffness. No simulation feedback. Low T 1e−7 K, original seed 904298 + ID. All 760/760 new and 280/280 reused conditions valid, 51/51 frames, fixed boundary OLS 10–50 (41/41). Prior node/position cohort already studied. No reserved IDs.
+
+| Family | Edit | Both directions within | Both directions between | Random relocation | Within beats relocation in magnitude | Median half-contrast within / between |
+|---|---|---|---|---|---|---|
+| Node | Position | 36/40 | 39/40 | 17/40 | 31/40 | 0.002332 / 0.002382 |
+| Stiffness | Position | 38/40 | 37/40 | 24/40 | 35/40 | 0.000789 / 0.000683 |
+| Node | Spring | 20/40 | 9/40 | 22/40 | 21/40 | 0.000078 / −0.000147 |
+| Stiffness | Spring | 25/40 | 22/40 | 15/40 | 27/40 | 0.000172 / 0.000079 |
+
+Both directions require p(+) > p(original) > p(−). Half-contrast is [p(+) − p(−)]/2. One matched relocated within edit per sign, archived trial 0 for node/position. Box strain gives identical position counts for both guided arms and location wins. Spring counts within/between are 20/40 and 10/40 for node, 24/40 and 21/40 for stiffness. [All 1,800 archived conditions](../results/lens_local_cv_v1/archived/summary.json) retained separately.
+
+[Independent linearized mechanics](../results/lens_local_cv_v1/mechanism.json) on 80/80 originals gives median selected/eligible sensitivity 1.29 and 1.37 for within nodes, 0.90 and 1.01 for springs (node and stiffness families respectively). [Archived paired relocation probes](../results/lens_local_cv_v1/probes/summary.json) gave 521/800 correct signs for tangent on the displacement, 526/800 for the chord and 413/800 for tangent on the absolute state. This supports sensitivity to accumulated deformation. No multi-seed or high-T engineering inference.
+
+Two preparation stops before freeze covered mixed-source script temperatures and six-significant-digit coordinate precision above 10. No design was simulated before the final seal. [Input audit](../results/lens_local_cv_v1/design_audit.json) passed 1,040/1,040. [Original versus cache](../results/lens_local_cv_v1/reference_errors.csv) max absolute p discrepancy below 7.4e−11 box and 1.32e−4 boundary. All contrasts use matched physical originals. No verification failures.
+
+### Does node engineering require the reference embedding gradient? — 2026-12-19
+
+[Protocol](../../hpc/experiments/lens_reference_grad_v1/protocol.json) · [Design freeze](../results/lens_reference_grad_v1/freeze.json) · [Audit](../results/lens_reference_grad_v1/audit.json) · [Physical conditions](../results/lens_reference_grad_v1/conditions.csv) · [Paired changes and intervals](../results/lens_reference_grad_v1/summary.json) · [Fixed edit probes](../results/lens_reference_grad_v1/probes/summary.json).
+
+PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, `lens_reference_grad_v1`, preparation session 89695, verification 64797. Same frozen AE40 seed 123 and split as above (calibration 60–79, previously studied evaluation 80–119 per family). Held observed motion and directions fixed. Detached the reference embedding at every frame including 0, or kept only that gradient by detaching the dynamic node and edge inputs. Forward latents unchanged. Within polarity is retrospective, between uses measured calibration p. Reranked top 5% movable nodes and rescaled to identical maximum motion per network and objective, 5% of mean rest length except one within case at 2.5%. No simulator feedback. Same temperature, seed and estimator as above. All 640/640 new plus 320/320 reused edits valid, 51/51 frames and 41/41 fit frames.
+
+| Family and objective | Full | Reference detached | Reference gradient only |
+|---|---|---|---|
+| Node, within | 36/40, 0.002332 | 37/40, 0.003186 | 18/40, −0.000078 |
+| Stiffness, within | 38/40, 0.000789 | 40/40, 0.002111 | 11/40, −0.000214 |
+| Node, between | 39/40, 0.002382 | 38/40, 0.003385 | 38/40, 0.002175 |
+| Stiffness, between | 37/40, 0.000683 | 31/40, 0.001312 | 37/40, 0.000879 |
+
+Each cell gives both-direction successes and median signed half-contrast in p (fixed boundaries, OLS 10–50). Box strain reproduces full and detached counts exactly, reference-only within 19/40 and 10/40, between 39/40 and 36/40. Median paired within half-contrast gain with detachment was 0.000408 [0.000060, 0.000762] and 0.001058 [0.000855, 0.001492], respectively (95% bootstrap, 10,000 resamples of 40 networks, seed 617420). Success-count gains are inconclusive. On the same 800 archived node-family probes, within sign hits full/detached/reference-only were 521/530/408 and between 499/507/495.
+
+The median reference contribution along the full position gradient, dot(g_ref,g_full)/||g_full||² on movable nodes, was 14%/43% within and 94%/91% between. These are gradient projections, not fractions of physical control. Detached stiffness derivatives were zero in all 80/80 networks. No stiffness edits run here. The reference structure still conditions the forward pass and the deformation features. Initial numerical check incorrectly recomputed detached values at ± perturbations. After fixing the complementary tensors at baseline, 48/48 checks passed, max error 7.47e−10. No physical failures.
+
+**Transfer to higher-p networks, exploratory reanalysis.** PC, modular-network-simulator, same frozen jobs, splits, seeds, and [conditions](../results/lens_reference_grad_v1/conditions.csv) above. No new edits or simulations. Ranked the 40 evaluation networks per family by original boundary p (descending, ID ascending), took the top 20 and kept those IDs for the box check. Between-trajectory negative polarity only. In node/stiffness families, 20/20 and 20/20 valid and lower p for both full and reference-only gradients by both estimators. Full median boundary changes −0.001875 and −0.000610. Detached gradient lowered boundary p in 19/20 and 12/20 (box 19/20 and 13/20). Full-cohort boundary decreases 39/40 and 37/40. Per-family high/low calibration mean directions shared at matched compression vary across frames. A single fixed vector from one pair remains untested. Subgroup defined post hoc.
+
+### Single-pair transfer from frame zero — 2026-12-19
+
+[Protocol](../../hpc/experiments/lens_pair_v1/protocol.json) · [Frozen direction](../results/lens_pair_v1/direction.json) · [Sealed designs](../results/lens_pair_v1/freeze.json) · [Per-network changes](../results/lens_pair_v1/changes.csv) · [Summary](../results/lens_pair_v1/summary.json).
+
+PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, `lens_pair_v1` session 23757, launch 1797707084. Frozen AE40 seed 123, original per-family split as above. Selected the node-family extremes among 20 calibration networks, ID 73 (p=0.36745) toward 70 (−0.64568). Applied one unit frame-zero direction (−0.048528, −0.998822) to both families via each target's initial position Jacobian. No target trajectory after frame zero for edit selection. Top 5% movable nodes, maximum 5% mean rest length, all at full budget. All 80/80 valid under matched low-T verification (1e−7 K, seeds 904298+ID, 51/51 frames, OLS10–50 41/41).
+
+For evaluation IDs 80–119, p fell in 37/40 node and 40/40 stiffness networks, median boundary Δp −0.001929 and −0.000763. Misses were node IDs 83, 91, 97. The upper half by original p had 20/20 decreases in each family, median −0.001929 and −0.000606. Box signs agreed throughout. One response-selected pair and model seed on previously examined networks, no generality over arbitrary pairs inferred.
+
+### LENS direction transfer, axis controls and iterative edits — launch 2026-12-19
+
+Detached PC job [lens_transfer_v1](../results/remote_jobs/lens_transfer_v1/receipt.json) on danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, wrapper 1296464, controller 1296465. [Frozen recipe](../../hpc/experiments/lens_transfer_v1/protocol.json) · [Source hashes](../results/lens_transfer_v1/protocol_receipt.json) · [Progress](../results/lens_transfer_v1/status.json). Same AE40 seed 123, training 0–19 and 40–59, validation 20–39, calibration 60–79 and evaluation 80–119 per family. Ten disjoint calibration pairs, four signed axes, eight random directions including antipodes, three- and six-step updates and corresponding dose controls. 2,080 planned cases including 80 previously verified. Calibration geometry alone shows different angular concentration across the two families ([directions](../results/lens_transfer_v1/directions.json)). Physical results pending at launch.
+
+
+### Single-pair frame-zero direction transfer
+
+Frozen AE40 seed 123, low-temperature evaluation IDs 80–119 in each family. Twenty-six predeclared arms per network, including five node-family and five stiffness-family directions, axes, random antipodes, iterative updates and one-shot dose controls. All designs frozen before physical verification; no simulator feedback or held-out final test.
+
+[Per-design changes](../results/lens_transfer_v1/changes.csv) · [Counts, paired comparisons and provenance](../results/lens_transfer_v1/summary.json) · [Readable report](../results/lens_transfer_v1/report.md) · [PC job receipt](../results/remote_jobs/lens_transfer_v1/receipt.json).
+
+### Independent recovery of the LENS mechanical direction — 2026-12-20
+
+Detached PC jobs [lens_axis_v1_warm](../results/remote_jobs/lens_axis_v1_warm/receipt.json) (1314724) and [lens_axis_v1](../results/remote_jobs/lens_axis_v1/receipt.json) (1315219), danm-ub2-X870-GAMING-WIFI6, modular-network-simulator. [Protocol](../../hpc/experiments/lens_axis_v1/protocol.json) · [Code hashes](../results/lens_axis_v1/queue.json) · [Status](../results/lens_axis_v1/status.json). Replicate low-T AE40 from scratch with seeds 456, 1024, 2048. Training IDs 0–19 and 40–59 per source, validation 20–39, frame-zero orthogonal alignment to 123 on 60–79 without response labels. Test both signs of the transferred second axis and its perpendicular on previously examined IDs 80–119, 960 planned edits. Fixed-K, 5% of free nodes, 5% mean-rest-length cap. Freeze before verification. Boundary p fit 10–50 with box check. No reserved final test. Launch and reference parity checks passed. Outcomes pending.
+
+Separate [exploratory PCA](../results/lens_axis_v1/exploratory_node_pca.json) on seed 123 frame-zero node calibration embeddings (20/20) explained 69.8% of variance along an unsigned axis 15.4° from the second axis. No labels used for PCA. Sign and engineering performance remain untested for this rule.
+
+### Number of movable nodes in a single initial-structure edit — 2026-12-20
+
+[Detached PC job lens_fraction_v1](../results/remote_jobs/lens_fraction_v1/receipt.json) (1316759), danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, six CPU workers. [Protocol](../../hpc/experiments/lens_fraction_v1/protocol.json) · [Provenance](../results/lens_fraction_v1/protocol_receipt.json) · [Status](../results/lens_fraction_v1/status.json). Frozen AE40 seed 123, train 0–19 and 40–59, validation 20–39, node calibration 73→70, both families 80–119. Reuse 5% baseline, test 10/20/50/100% of interior nodes with the same 5% mean-rest-length cap. All 320 new edits sealed before verification, thermal seed 904298 + ID. Boundary p fit 10–50 and box check. Results pending.
+
+### Does the calibrated between-trajectory direction order other networks by response? — 2026-12-20
+
+[Exploratory reanalysis of frozen projections](../results/lens_local_cv_v1/matched_projection_association.json), danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, PC process 4. Same AE40 seed 123, inputs and split as lens_local_cv_v1 above. At matched axial compression, project z(t) onto the unit low-to-high contrast of the five lowest and five highest boundary-p calibration paths per family (IDs 60–79). Across evaluation IDs 80–119, Pearson r with original boundary p fitted over 10–50 at frames 1, 5, 10, 20, 50 was 0.925, 0.927, 0.925, 0.954, 0.985 (node) and 0.197, 0.384, 0.617, 0.814, 0.973 (stiffness), each 40/40 valid. Box check in linked record. Overlapping observation and response intervals make these associations descriptive. No new fitting, simulation or final-test access.
+
+
+### Frame-zero edit fraction
+
+AE40 seed 123, calibration 60–79, previously examined evaluation IDs 80–119 per source. Four new predeclared fractions (10/20/50/100%) versus the frozen 5% pair edit; no simulator feedback or reserved final test.
+
+node_low: f05 40/40 valid, 37/40 lower, median Δp -0.001929, crossings 0/13; f10 40/40 valid, 39/40 lower, median Δp -0.004216, crossings 0/13; f20 40/40 valid, 40/40 lower, median Δp -0.007218, crossings 0/13; f50 40/40 valid, 40/40 lower, median Δp -0.012488, crossings 0/13; f100 40/40 valid, 40/40 lower, median Δp -0.013665, crossings 0/13.
+
+stiffness_low: f05 40/40 valid, 40/40 lower, median Δp -0.000763, crossings 0/18; f10 40/40 valid, 40/40 lower, median Δp -0.001393, crossings 0/18; f20 40/40 valid, 39/40 lower, median Δp -0.001865, crossings 0/18; f50 40/40 valid, 40/40 lower, median Δp -0.002542, crossings 0/18; f100 40/40 valid, 40/40 lower, median Δp -0.002665, crossings 0/18.
+
+[Per-design changes](../results/lens_fraction_v1/changes.csv) · [Counts and provenance](../results/lens_fraction_v1/summary.json) · [Readable report](../results/lens_fraction_v1/report.md).
+
+### Is the early stiffness correlation explained by curved trajectories? — 2026-12-20
+
+[Exploratory geometry check](../results/lens_local_cv_v1/matched_projection_geometry.json) on the same frozen AE40 seed 123, calibration 60–79, evaluation 80–119, PC modular-network-simulator. Reused the 5 matched frames and signed high-minus-low directions. From frame 1 to 50 the median within-path tangent turned 50.6° (node) and 29.9° (stiffness), while the between-group contrast rotated 62.4° and 106.6°. At frame 10, Pearson r with original boundary p (10–50) for projected position versus change from initial position was 0.925 vs 0.927 (node) and 0.617 vs 0.891 (stiffness). At 50, using the fixed frame-1 direction gave 0.973 and −0.165 vs 0.985 and 0.973 with matched directions. All 40/40 per family. Diagnostic only, no model fitting or new simulation.
+
+### Larger edits with many movable nodes — 2026-12-20
+
+[Detached job lens_dense_v1](../results/remote_jobs/lens_dense_v1/receipt.json) on danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, wrapper 1320056, controller 1320057, six CPU workers. [Protocol](../../hpc/experiments/lens_dense_v1/protocol.json) · [Hashes](../results/lens_dense_v1/protocol_receipt.json) · [Status](../results/lens_dense_v1/status.json). Frozen AE40 seed 123, train 0–19 and 40–59, validation 20–39, node calibration 73→70 from 60–79, both families 80–119. From each original, edit 50% or 100% of movable nodes with 3, 6, 10 steps capped at 5% mean rest length each or matched one-step 15%, 30%, 50% limits. New geometry-only local holds and backtracking for both modes. All 960 final designs to be sealed before simulator verification, thermal seed 904298 + ID. Boundary p fit 10–50 and box check. Pending.
+
+Interim lens_dense_v1 check at 300/955 physics results, 5/960 planned designs rejected for geometry. First 25 fully processed node-position originals (80–104), no stiffness-family results in this snapshot. Six steps on all free nodes lowered boundary p in 25/25 valid (25 planned), median Δp −0.04661, 10 decreases ≥0.05 and 2 ≥0.10. Ten steps on half the free nodes lowered p in 24/24 valid of 25 planned, median −0.04188. ID 84 crossed zero (1/8 initially positive) with the latter edit, boundary 0.0226 to −0.0476 and box 0.0224 to −0.0406. Preliminary only, no changes to frozen designs. [Sealed inputs](../results/lens_dense_v1/seal.json) · [Verification records](../results/lens_dense_v1/results/).
+
+Node-position family complete for all-node iterations in lens_dense_v1. At 6 steps 40/40 valid and lower, median boundary Δp −0.04634 versus −0.01367 at 1 step. At 10 steps 38/40 valid and all 38 lower, median −0.04616. IDs 80 and 116 blocked at steps 10 and 9. For the matched 38, 28 improved from 6 to 10 steps, median paired change −0.00909. Both budgets crossed zero for 1/13 initially positive (ID 84). [Six-step preview](../results/lens_dense_v1/preview_node_6/lens_dense_diagonal.png). Stiffness family still in progress.
+
+### All movable nodes at 20 and 40 iterations — 2026-12-20
+
+[Detached job lens_long_v1](../results/remote_jobs/lens_long_v1/receipt.json) on danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, wrapper 1323259, controller 1323260, 3 CPU workers. [Protocol](../../hpc/experiments/lens_long_v1/protocol.json) · [Hashes](../results/lens_long_v1/protocol_receipt.json) · [Status](../results/lens_long_v1/status.json). AE40 seed 123, train 0–19 and 40–59, validation 20–39, calibration 73→70 from node 60–79. Continue every sealed dense f100_iter10 ML path for both families 80–119 including geometry failures, maximum 5% mean rest length per step, no simulation feedback. Seal 160 endpoints before final verification, seed 904298 + ID, boundary p fit 10–50 and box check. Pending.
+
+
+### Longer iterative frame-zero edits
+
+AE40 seed 123, node calibration 73→70, previously examined IDs 80–119 per source. All free nodes, frozen 20- and 40-step iterative endpoints; original f100 baseline reused. No simulator feedback or reserved final test.
+
+node_low f100_iter20: 18/40 valid, 17/18 lower boundary p, median Δp -0.061676, 1/3 positive→negative; geometry/physical failures 22/0.
+
+node_low f100_iter40: 5/40 valid, 4/5 lower boundary p, median Δp -0.014791, 0/0 positive→negative; geometry/physical failures 35/0.
+
+stiffness_low f100_iter20: 1/40 valid, 1/1 lower boundary p, median Δp -0.020958, 0/0 positive→negative; geometry/physical failures 39/0.
+
+stiffness_low f100_iter40: 0/40 valid, 0/0 lower boundary p, median Δp NA, 0/0 positive→negative; geometry/physical failures 40/0.
+
+[Per-design changes](../results/lens_long_v1/changes.csv) · [Counts and provenance](../results/lens_long_v1/summary.json) · [Readable report](../results/lens_long_v1/report.md).
+
+
+### Dense frame-zero edit matrix
+
+AE40 seed 123, node calibration 73→70, previously examined IDs 80–119 per source. f50/f100 fixed sites; three, six and ten iterative or single steps, with frozen parent 5% steps. No simulator feedback or reserved final test.
+
+node_low: 475/480 new valid, 474/475 lower p, 12/156 positive→negative.
+
+stiffness_low: 480/480 new valid, 480/480 lower p, 8/216 positive→negative.
+
+[Per-design changes](../results/lens_dense_v1/changes.csv) · [Counts and provenance](../results/lens_dense_v1/summary.json) · [Readable report](../results/lens_dense_v1/report.md).
+
+Matched all-node follow-up, lens_dense_v1 → lens_long_v1. Of node-position networks valid at both budgets, 8/18 improved from 10 to 20 steps (median paired Δp +0.00187), 0/5 from 20 to 40 (+0.01794). Stiffness improved for 1/1 from 10 to 20, none feasible at 40. All 35/40 node and 40/40 stiffness paths blocked by 40 ended on the model_length check. Six steps lowered boundary p for 40/40 valid in each family (median −0.04634 and −0.01329). [Dense records](../results/lens_dense_v1/changes.csv) · [Long records](../results/lens_long_v1/changes.csv) · [Geometry logs](../results/lens_long_v1/freeze.json).
+
+### Local spring-length holds at 20 and 40 steps — 2026-12-20
+
+[Detached job lens_length_hold_v1](../results/remote_jobs/lens_length_hold_v1/receipt.json) on danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, wrapper 1328210, controller 1328211, 4 CPU workers. [Recipe](../../hpc/experiments/lens_length_hold_v1/protocol.json) · [Code hashes](../results/lens_length_hold_v1/protocol_receipt.json) · [Status](../results/lens_length_hold_v1/status.json). Frozen AE40 seed 123, train 0–19 and 40–59, validation 20–39, node calibration 73→70 from 60–79. Restart both families 80–119 from original positions. All movable nodes, 5% mean rest length step cap. Hold only moving endpoints of springs outside 25–175% original length for that step and retry the remaining moves with unchanged checks. Seal all 160 endpoints before LAMMPS, seed 904298 + ID, boundary OLS10–50 and box check. Pending.
+
+Interim lens_length_hold_v1 at 90/160 processed endpoints, counting exported geometry inputs before sealing. Node-position 39/40 feasible at both 20 and 40 steps (previously 18/40 and 5/40), ID 87 missing at both. First five stiffness originals 80–84 had 5/5 at 20 and 4/5 at 40 (ID 81 missing at 40). Physical verification pending.
+
+### Iterative all-spring transfer with zero stiffness — 2026-12-20
+
+[Detached job lens_spring_v1](../results/remote_jobs/lens_spring_v1/receipt.json) on danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, wrapper 1332926, controller 1332927, 4 CPU workers. [Protocol](../../hpc/experiments/lens_spring_v1/protocol.json) · [Code and input hashes](../results/lens_spring_v1/protocol_receipt.json) · [Status](../results/lens_spring_v1/status.json). Frozen AE40 seed 123, train 0–19 and 40–59, validation 20–39, same unit initial node calibration direction 73→70 from 60–79 for both families 80–119. Start at original physical K. All springs eligible, cap each additive gradient step at 5% original network mean K, project onto K ≥ 0 including reversible exact zeros, preserve positions, rest lengths and connectivity. Seal all 160 endpoints (20 and 40 steps) before LAMMPS. Seed 904298 + ID, boundary OLS10–50 and box check. Pending.
+
+
+### Iterative frame-zero edits with local length holds
+
+AE40 seed 123, node calibration 73→70, previously examined IDs 80–119 per source. From each original unedited network, all free nodes receive 20- and 40-step iterative edits with per-step local holds at spring endpoints violating the length bound; original f100 baseline reused. No simulator feedback or reserved final test.
+
+node_low f100_iter20: 39/40 valid, 37/39 lower boundary p, median Δp -0.060908, 2/12 positive→negative; geometry/physical failures 1/0.
+
+node_low f100_iter40: 39/40 valid, 30/39 lower boundary p, median Δp -0.068857, 3/12 positive→negative; geometry/physical failures 1/0.
+
+stiffness_low f100_iter20: 38/40 valid, 37/38 lower boundary p, median Δp -0.032087, 1/18 positive→negative; geometry/physical failures 2/0.
+
+stiffness_low f100_iter40: 34/40 valid, 34/34 lower boundary p, median Δp -0.051090, 3/15 positive→negative; geometry/physical failures 6/0.
+
+[Per-design changes](../results/lens_length_hold_v1/changes.csv) · [Counts and provenance](../results/lens_length_hold_v1/summary.json) · [Readable report](../results/lens_length_hold_v1/report.md).
+
+
+### Iterative all-spring stiffness edits
+
+AE40 seed 123, node calibration 73→70, previously examined IDs 80–119 per source. All original springs, frozen 20- and 40-step K endpoints; no simulator feedback or reserved final test.
+
+node_low k100_iter20: 40/40 valid, 7/40 lower boundary p, median Δp 0.063431, 0/13 positive→negative; zero-K networks 39/40; geometry/physical failures 0/0.
+
+node_low k100_iter40: 40/40 valid, 9/40 lower boundary p, median Δp 0.040246, 1/13 positive→negative; zero-K networks 40/40; geometry/physical failures 0/0.
+
+stiffness_low k100_iter20: 40/40 valid, 10/40 lower boundary p, median Δp 0.096621, 0/18 positive→negative; zero-K networks 39/40; geometry/physical failures 0/0.
+
+stiffness_low k100_iter40: 40/40 valid, 2/40 lower boundary p, median Δp 0.201085, 0/18 positive→negative; zero-K networks 40/40; geometry/physical failures 0/0.
+
+[Per-design changes](../results/lens_spring_v1/changes.csv) · [Counts and provenance](../results/lens_spring_v1/summary.json) · [Readable report](../results/lens_spring_v1/report.md).
+
+Post-run check of [spring edits](../results/lens_spring_v1/changes.csv). The initial latent projection increased from its original value in 40/40 networks per family at both endpoints. Median fraction of springs at zero at 20 and 40 steps was 1.95% and 29.41% for node-position networks, 12.83% and 24.71% for stiffness networks. Boundary p rose in 33/40 and 31/40 (node), 30/40 and 38/40 (stiffness), despite the intended latent shift.
+
+### Reversed all-spring transfer — 2026-12-20
+
+[Detached job lens_spring_reverse_v1](../results/remote_jobs/lens_spring_reverse_v1/receipt.json), danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, wrapper 1335382, controller 1335383, four CPU workers. [Protocol](../../hpc/experiments/lens_spring_reverse_v1/protocol.json) · [Hashes](../results/lens_spring_reverse_v1/protocol_receipt.json) · [Progress](../results/lens_spring_reverse_v1/status.json). Exact negative of lens_spring_v1 direction (70→73), same original 80 networks, AE40 seed 123, train 0–19 and 40–59, validation 20–39, node calibration 60–79, both families 80–119. All K ≥ 0, step cap 5% original mean K, 20/40 iterations, all 160 endpoints frozen before physics, thermal seed 904298 + ID, boundary OLS10–50 and box check. Exploratory paired control after forward observations.
+
+[Forward local analysis](../results/lens_spring_v1/local_gradient_check.json) · [Frame check](../results/lens_local_cv_v1/stiffness_frame_check.json) on previously sealed trajectories and independent equilibrium derivatives. Original direction gave infinitesimal decreases for 40/40 and 38/40 via X, 22/40 and 20/40 via K (node and stiffness families). For stiffness-family high-minus-low calibration contrast at frame 50, boundary p correlations with projected initial state, observed state and motion were −0.225, 0.973, 0.987. Linearized decreases for negative K gradients of those three projections were 25/40, 29/40, 31/40 (node family 21/40, 23/40, 20/40). All five archived frames checked, observed motion held fixed. Descriptive only, no simulation feedback or finite-edit validation.
+
+
+### Reversed all-spring stiffness edits
+
+AE40 seed 123, reversed node calibration 70→73, previously examined IDs 80–119 per source. All original springs, frozen 20- and 40-step K endpoints; no simulator feedback or reserved final test.
+
+node_low k100_iter20: 40/40 valid, 14/40 lower boundary p, median Δp 0.017502, 0/13 positive→negative; zero-K networks 40/40; geometry/physical failures 0/0.
+
+node_low k100_iter40: 40/40 valid, 15/40 lower boundary p, median Δp 0.017699, 0/13 positive→negative; zero-K networks 40/40; geometry/physical failures 0/0.
+
+stiffness_low k100_iter20: 40/40 valid, 7/40 lower boundary p, median Δp 0.098198, 0/18 positive→negative; zero-K networks 40/40; geometry/physical failures 0/0.
+
+stiffness_low k100_iter40: 40/40 valid, 2/40 lower boundary p, median Δp 0.168443, 0/18 positive→negative; zero-K networks 40/40; geometry/physical failures 0/0.
+
+[Per-design changes](../results/lens_spring_reverse_v1/changes.csv) · [Counts and provenance](../results/lens_spring_reverse_v1/summary.json) · [Readable report](../results/lens_spring_reverse_v1/report.md).
+
+### LENS late direction and observed motion for spring edits
+
+Launched [lens_motion_k_v1](../results/remote_jobs/lens_motion_k_v1/receipt.json) on danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, PID 1338692, four CPU workers. [Protocol](../../hpc/experiments/lens_motion_k_v1/protocol.json) · [Hashes](../results/lens_motion_k_v1/queue.json) · [Status](../results/lens_motion_k_v1/status.json).
+
+Low-T AE40, train 0–19 and 40–59, validation 20–39, family-specific high-minus-low five calibration centroids from 60–79, previously examined 80–119 per family. Seed 123 exploratory, fresh 456/1024/2048 follow lens_axis_v1. All springs, K≥0, original observed motion held fixed. Small steps of 0.5% of original mean K at frames 1/20/50 with crossed axes, reverse, shuffled, initial and absolute-state controls. Large 5% steps at 1/20/40 iterations. Seal all 960 designs per fit before LAMMPS, no feedback. Primary boundary OLS10–50 decrease for stiffness motion50, one median across three new fits per network, one-sided sign test, Holm for eight controls. Node family and box check descriptive. Reserved test untouched. Outcomes pending.
+
+Reference [calibration](../results/lens_motion_k_v1/s123/calibration.json) checked on 20/20 originals per family, using five high and five low. Frame 1 to 50 centroid difference rotates 106.56° in stiffness_low (norm 0.0664 to 1.9713) and 62.41° in node_low (0.7425 to 3.9832). Maximum component error against archived matched-compression axes for ID 80 across frames 1/20/50 is 1.11e−8. These are separation diagnostics only.
+
+Interim lens_motion_k_v1 seed 123 at 08:02:55 UTC, freeze c8a43e88a05b87d43fbbb530437f8ac4701ebd567c2eae730c3eee9529259511, 168-result manifest 9c50db47d6a61f40bd7b24a3c450accc5c1f8937af4195caf85d4b852078d0bb. Node motion50 lower 6/14, median Δp +0.00000742, 14/14 valid of 40 planned, stiffness 0/40 available. No decisions based on partial verification.
+
+### Frame-zero rollout for spring edits, AE20
+
+[Detached lens_roll_k_v1](../results/remote_jobs/lens_roll_k_v1/receipt.json), danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, PID 1341773. [Recipe](../results/lens_roll_k_v1/recipe.json) · [Seal](../results/lens_roll_k_v1/seal.json) · [Readout and parity](../results/lens_roll_k_v1/parity.json). Seed 123, matched AE20 + response-informed validation epoch-4 MLP, training 0–19, validation 20–39, axes calibrated on 60–79, development 80–119 per source. Prior AE40 MLP ca71a47d used warm e0275e1d, incompatible with current 5dc61c89. High-minus-low observed AE20 axis at frame 50. Projected observed/autonomous motion correlations with original boundary p fit 10–50 were 0.990/0.974 node, 0.967/0.860 stiffness, 40/40 each. Maximum rollout difference from archive 5.27e−6 across 80/80. All 160 one-step K edits (0.5% mean K) sealed before verification. Outcomes pending.
+
+### Matched propagator for the engineering AE40
+
+[Detached lens_roll40_k_v1](../results/remote_jobs/lens_roll40_k_v1/receipt.json) PID 1343741, danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, CPU. [Frozen protocol](../../hpc/experiments/lens_roll40_k_v1/protocol.json) · [Recipe and code hashes](../results/lens_roll40_k_v1/recipe.json) · [Progress](../results/lens_roll40_k_v1/status.json). Seed 123, frozen spatial AE40 5dc61c89. Train residual MLP only on IDs 0–19 and 40–59, all 499 transitions per trajectory, no response supervision. Response-informed validation 20–39 every two epochs on autonomous decoded boundary p OLS10–50 mean source R², all 51 frames finite and 20/20 valid per family, earliest ties, improvement >0.0001, patience 20 epochs, maximum 200. Freeze before development 80–119. Calibration IDs 60–79 as in lens_motion_k_v1. All 80 one-step autonomous K designs frozen before verification, observed controls already separately sealed. No reserved test.
+
+Interim AE20 check, lens_roll_k_v1, 26 valid pairs of 40 stiffness networks available at 08:09 UTC. Boundary p decreased 0/26 rollout (median change +0.003733), 1/26 observed (+0.000219), box counts identical. Node 0/40 available. Separate AE40 lens_motion_k_v1 reference fit 123, node 40/40 valid, motion50 15/40 lower (+0.0000185), reverse50 21/40 (−0.00000323), iter40 7/40 (+0.04119). Stiffness first 3/40 valid motion50 3/3 lower, reverse50 0/3, iter40 1/3. Partial outcomes, no changes to any protocol.
+
+AE40 rollout implementation check on PC, seed 123 synthetic 80 × 500 latent trajectories. A complete 39,920-transition epoch passed. The first 51 states exactly matched the canonical 500-frame rollout in all 80 cases and remained bitwise identical after replacing frames 1–499 with NaN. This tests data access, not physical accuracy. The standalone helper import initially lacked the project module path, corrected by using the launched pipeline's import order.
+
+AE20 stiffness cohort complete in [lens_roll_k_v1 verification rows](../results/lens_roll_k_v1/results/), 40/40 valid per arm. Autonomous edits lowered boundary p 1/40 (median Δp +0.003356) and box 0/40 (+0.003301). Observed motion lowered boundary p 4/40 (+0.000182) and box 3/40 (+0.000139). Node 3/40 matched pairs available, 3/3 valid and 1/3 lower boundary p for each. For AE40 observed-motion fit 123 the first five stiffness IDs 80–84 were 5/5 valid and lower for motion50 (median Δp −0.000654), 0/5 lower reversed, 2/5 lower iter40. Early subset only.
+
+Interim AE40 observed motion, lens_motion_k_v1/s123, first 564 verified endpoints. Stiffness IDs 80–86 valid 7/7 per arm of 40 planned. Boundary p decreased 7/7 motion50 (median Δp −0.000654), 0/7 reversed, 0/7 early axis on same late motion, and 7/7 shuffled (−0.000278). Motion50 beat shuffled in 4/7 paired boundary results (median paired difference −0.0000080), 3/7 box. At 5% step size 1/20/40 iterations lowered 7/4/3 of 7, respectively. Node 40/40 valid, motion50 lower 15/40, beat shuffled 23/40. Exploratory only.
+
+
+### Predicted vs observed motion for K edits, lens_roll_k_v1
+
+Frozen AE20 and MLP seed 123, one 0.5% step. Boundary OLS10–50, box check in linked file.
+- node_low rollout valid 40/40, lower 13/40, median Δp 5.4894258860363476e-05.
+- node_low observed valid 40/40, lower 19/40, median Δp 3.4123587222597423e-06.
+- stiffness_low rollout valid 40/40, lower 1/40, median Δp 0.00335614386727146.
+- stiffness_low observed valid 40/40, lower 4/40, median Δp 0.00018192520754815172.
+[Per-network changes](../results/lens_roll_k_v1/summary.json) · [Verification](../results/lens_roll_k_v1/verification.json).
+
+
+**lens_roll40_k_v1** selected epoch 20. Physical boundary OLS10–50, development, seed 123 only.
+- reconstruction node_low R² 0.7447295756617054, 40/40 valid.
+- reconstruction stiffness_low R² 0.9396484635212882, 40/40 valid.
+- rollout node_low R² 0.8818103895596221, 40/40 valid.
+- rollout stiffness_low R² 0.5543001715753713, 40/40 valid.
+[Physical scores](../results/lens_roll40_k_v1/physical_scores.json).
+
+
+### AE40 autonomous one-step spring edits, lens_roll40_k_v1
+- node_low valid 40/40, lower 31/40, median Δp -0.0002350399514287893.
+- stiffness_low valid 40/40, lower 6/40, median Δp 0.0015299079231761298.
+[Boundary and box results](../results/lens_roll40_k_v1/summary.json).
+
+
+**LENS motion spring edits, fit 123**. 960/960 valid. [Family and control comparisons](../results/lens_motion_k_v1/s123/report.md).
+
+Paired AE40 reference checks (seed 123, previously examined IDs 80–119). [Observed motion](../results/lens_motion_k_v1/s123/changes.csv) and [autonomous](../results/lens_roll40_k_v1/summary.json), all 40/40 valid per family and arm. Stiffness motion50 lowered boundary p 37/40 (median −0.000696), vs 2/40 early axis at fixed late motion, 34/40 shuffled and 6/40 autonomous. Motion50 beat shuffled 25/40 head-to-head (median paired Δ −0.0000565, box 25/40), autonomous 36/40 (box 36/40). Large observed 1/20/40-step lowering counts 37/22/18. Node motion50 lowered 15/40 vs 31/40 autonomous, beat shuffled 23/40 and autonomous 8/40. Exploratory, fresh observed fits pending.
+
+### Frozen low-T rollout horizons, AE20 vs AE40
+
+Post hoc CPU readout on danm-ub2-X870-GAMING-WIFI6, modular-network-simulator. [Scorer](../../hpc/experiments/lens_roll40_horizons/score.py). Seed 123 only, response-informed validation IDs 20–39, AE20 trained 0–19 and selected at epoch 4 for frame 499, AE40 trained 0–19 and 40–59 and selected at epoch 20 for OLS10–50. Same development IDs 80–119, 40/40 valid per mode and family, no new selection. Earlier scoring attempt failed before analysis due to an incorrect expected row count (480 rows, two modes, 80 networks, three frames). Corrected and checked true labels and rollout prefix.
+
+Physical folded endpoint R² node/stiffness at 50 → 199 → 200. AE20 reconstruction 0.971/0.544 → 0.963/0.906 → 0.963/0.906, autonomous 0.907/0.326 → 0.945/0.635 → 0.945/0.635. AE40 reconstruction 0.956/0.871 → 0.980/0.959 → 0.980/0.959, autonomous 0.895/0.555 → 0.957/0.573 → 0.957/0.573. Original paper AE20 80/80 per family (40–119) stiffness rollout 0.720 at 199 and 0.721 at 200.
+
+PC PID 5. AE40 boundary OLS10–50 → OLS10–200 R² node/stiffness, 40/40 each. Reconstruction 0.745/0.940 → 0.973/0.959 and rollout 0.882/0.554 → 0.957/0.563. [Results and hashes](../results/lens_roll40_horizons/summary.json) · [Endpoints](../results/lens_roll40_horizons/endpoints.csv).
+
+### Wide AE40 stiffness-family engineering queue
+
+Detached PC jobs [lens_wide_v1](../results/remote_jobs/lens_wide_v1/receipt.json) PID 1358170 (8 CPU workers) and [lens_wide_v1_fits](../results/remote_jobs/lens_wide_v1_fits/receipt.json) PID 1357917 (2 CPU threads), danm-ub2-X870-GAMING-WIFI6, modular-network-simulator. [Protocol](../../hpc/experiments/lens_wide_v1/protocol.json) · [Locked queue and hashes](../results/lens_wide_v1/queue.json) · [Progress](../results/lens_wide_v1/status.json) · [Fits](../results/lens_wide_v1/fits/status.json). Reference AE40 123 and independent 456, 1024, 2048 with matched propagators. Train 0–19 and 40–59 per family, response-informed validation 20–39 boundary OLS10–50, direction calibration 60–79, stiffness development 80–119 only.
+
+All three objectives (initial pair, observed motion, autonomous motion), nodes/springs/both, 10/50/100% fixed participation, caps 0.5/2/5/10% per step, endpoints 1/5/20/40. Relaxed lengths, separation and clearance with periodic planarity, plus standard controls. Nonnegative K including zero. 120 blocks per fit, 76,800 planned endpoints. Each block sealed before physical checks, matching historical simulation hashes reused. 1e−7 K, thermal seed 904298+ID. Primary boundary OLS10–50 with box check. Median Δp per network across three fresh fits, 40 networks, ties/failures nonwins for decreases. Exact tests of any and ≥0.01 reduction vs 50%, Holm across 960 comparisons. Exploratory only. No simulator feedback.
+
+[Local interim reporting](../results/remote_jobs/lens_wide_v1_reports/receipt.json), PID 1358639, writes live.csv at block completion and refreshes fit labels in the per-seed reports. Checked all 120 block specifications and the 480-setting analysis on synthetic data with a missing replicate counted as a nonwin. First joint paths 80 and 82 exported 8/8 designs with graph and script hashes intact, fixed boundary positions and nonnegative stiffnesses. No physical results used in those checks.
+
+### Mixed-T one-step GNN validity audit
+
+Recovered the comparison from all 1,000 archived lens_direct_gnn_h1_200_v1 forecasts, PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, audit process 4. Original comparison stopped on invalid_p_ratio. All trajectories finite, seven node-family forecasts below the predeclared absolute axial-span threshold 0.001. Retained failures and verified raw hashes, labels, checkpoints and validity masks before applying the existing scorer. No retraining or model selection. Seeds 123/456/786/1024/2048, 100–199 per source, observed 0–2, boundary OLS0–199. One-step GNN (0.01–6 K training) node/stiffness R² 0.262±0.444 (493/500), 0.203±0.271 (500/500). LENS (0.01–2 K propagation training) reconstruction 0.918±0.012 / 0.778±0.069 and rollout 0.858±0.021 / 0.453±0.029 (500/500 per source per mode). Matched valid LENS rollout means 0.859 / 0.453. Higher than GNN in 5/5 and 3/5 fits. Development comparison only. [Summary](../results/lens_direct_gnn_h1_200_v1/validity_audit/summary.csv) · [Paired results](../results/lens_direct_gnn_h1_200_v1/validity_audit/paired.csv) · [Hashes](../results/lens_direct_gnn_h1_200_v1/validity_audit/receipt.json).
+
+
+**lens_wide_v1_fits, seed 456**. Selected epoch 2, development boundary OLS10–50.
+- reconstruction node_low R² -0.5761353088509753, 40/40 valid.
+- reconstruction stiffness_low R² 0.4803913566011411, 40/40 valid.
+- rollout node_low R² 0.8404910858026271, 40/40 valid.
+- rollout stiffness_low R² 0.4936107645044142, 40/40 valid.
+[Validation and provenance](../results/lens_wide_v1/fits/s456/completed.json).
+
+
+**LENS motion spring edits, fit 456**. 960/960 valid. [Family and control comparisons](../results/lens_motion_k_v1/s456/report.md).
+
+
+**lens_wide_v1_fits, seed 1024**. Selected epoch 8, development boundary OLS10–50.
+- reconstruction node_low R² 0.9758317492805767, 40/40 valid.
+- reconstruction stiffness_low R² 0.9459539691407054, 40/40 valid.
+- rollout node_low R² 0.958261402483742, 40/40 valid.
+- rollout stiffness_low R² 0.8137225774795054, 40/40 valid.
+[Validation and provenance](../results/lens_wide_v1/fits/s1024/completed.json).
+
+
+**LENS motion spring edits, fit 1024**. 960/960 valid. [Family and control comparisons](../results/lens_motion_k_v1/s1024/report.md).
+
+### Mixed-temperature error by temperature, 2026-12-20
+
+Exploratory reanalysis of the H1 validity audit above, same five seeds and development IDs 100–199 per family, physical OLS frames 0–199. PC process 5. Mean absolute Poisson-ratio error averaged over paired valid seeds per network favored LENS in all six bins. From 0.01 to 2 K the GNN minus LENS gap fell from 0.121 to 0.065 for node (493/500 paired) and 0.054 to 0.034 for stiffness (500/500). Different networks across temperatures. [Counts, errors and provenance](../results/lens_direct_gnn_h1_200_v1/temperature_check/summary.json).
+
+### Figure 3 mixed-temperature paths, 2026-12-20
+
+Frozen fit 123, epoch 22, validation frames 0–199 (observe 0–2). PC export process 5, modular-network-simulator. Retained the two S6 paths and added node 74 by minimizing visual overlap of the encoded paths. The initial layout with node 77 obscured the other paths. All three final paths finite, node 2/2 and stiffness 1/1. The GNN and LENS panel reuses the H1 validity audit without changing any scores. [Export and hashes](../latent_space/paper/figures/mixed_response/paths.json).
+
+**Figure 3b,c paired scatterplots.** Same H1 audit and 200-frame OLS, seed 123 retained from the original LENS panel. Identical measured responses on analysis IDs 100–199 for both models. Node positions and stiffnesses each 100/100 valid for each model. LENS R² 0.873 and 0.429, GNN 0.496 and −0.055. GNN predictions fell below the diagonal for 74/100 and 86/100, respectively, for this fit. [Frozen scores](../results/lens_direct_gnn_h1_200_v1/validity_audit/by_seed.csv).
+
+**Figure 3 revision.** Only LENS is plotted. The text compares the same five H1 audit fits using means over valid responses per fit. Node-position MAE 0.0932 for LENS (500/500) vs 0.2024 for GNN (493/500), stiffness MAE 0.1348 vs 0.1870 (both 500/500). Reductions of 54% and 28% use the unrounded means. [Audit scores](../results/lens_direct_gnn_h1_200_v1/validity_audit/summary.csv).
+
+
+**lens_wide_v1_fits, seed 2048**. Selected epoch 18, development boundary OLS10–50.
+- reconstruction node_low R² 0.9484286417205177, 40/40 valid.
+- reconstruction stiffness_low R² 0.9671352127652214, 40/40 valid.
+- rollout node_low R² 0.9461096238997748, 40/40 valid.
+- rollout stiffness_low R² 0.5755927933246228, 40/40 valid.
+[Validation and provenance](../results/lens_wide_v1/fits/s2048/completed.json).
+
+### Figure 5 — six-step transfer and trajectory controls, 2026-12-20
+
+Reused frozen lens_dense_v1 (PC 1320057), AE40 seed 123, calibration 73→70, analysis IDs 80–119 per family, fixed boundary OLS 10–50. All six-step all-movable designs valid and lower in both families (40/40 each, median Δp −0.04634 and −0.01329). All original responses matched the prior plot. For the separate 40 node-position networks with trajectory edits, median absolute changes relative to median random controls were 3.09× within and 3.26× between (80/80 signed trials per direction). [Six-step data](../engineering/paper_jepa/figures/lens_effects/transfer_six_steps.csv) · [All budgets and failures](../results/lens_dense_v1/report.md) · [Controls](../engineering/paper_jepa/figures/lens_effects/provenance.json).
+
+
+### LENS independent-axis replication results
+
+Boundary fit over frames 10–50. Lowering counts and median changes for the transferred direction follow.
+- node_low seed 456 lowered 39, valid 40/40, median Δp -0.002687828766136621.
+- stiffness_low seed 456 lowered 39, valid 40/40, median Δp -0.0013065768290199398.
+- node_low seed 1024 lowered 40, valid 40/40, median Δp -0.0026484436506621738.
+- stiffness_low seed 1024 lowered 37, valid 40/40, median Δp -0.000946157845519234.
+- node_low seed 2048 lowered 40, valid 40/40, median Δp -0.0029994231318148656.
+- stiffness_low seed 2048 lowered 40, valid 40/40, median Δp -0.0010824915666995333.
+
+Fresh edits valid 960/960, geometry failures 0, physical failures 0.
+[Paired and perpendicular controls](../results/lens_axis_v1/report.md) · [Seed statistics and provenance](../results/lens_axis_v1/summary.json) · [All designs](../results/lens_axis_v1/changes.csv).
+
+
+**LENS motion spring edits, fit 2048**. 960/960 valid. [Family and control comparisons](../results/lens_motion_k_v1/s2048/report.md).
+
+
+### Motion-guided spring stiffness edits
+
+Frozen AE40 fit seed 123 exploratory; fresh fits 456, 1024, 2048. Previously examined node and stiffness networks 80–119; calibrated axes from 60–79. All 12 spring-edit arms and 960 endpoints per fit were frozen before physical verification. Boundary p is OLS10–50; box is a sensitivity check. Reserved final test untouched.
+
+Primary stiffness motion50: 1/40 network-level decreases, 40/40 complete across all three fresh fits; one-sided exact sign p=1; 95% exact success interval 0.001–0.132. Ties and missing fits count as nonwins.
+
+Eight predeclared stiffness control contrasts use paired network medians and Holm adjustment. Node results are descriptive. [Full results](../results/lens_motion_k_v1/summary.json) · [Readable report](../results/lens_motion_k_v1/report.md).
+
+### Result 1 after spatial JEPA fine-tuning — 2026-12-20
+
+Launched `lens_one_jepa_v1` on danm-ub2-X870-GAMING-WIFI6 (modular-network-simulator, RTX 5090, PID 1404819). Seed 123, original low-T 2D warm AE, one trajectory per family (ID 0), validation 20–39, development 40–119, final test 120–199 excluded. Same masked training over 500 frames. Epoch zero is baseline only. Select from epoch 2 onward by fixed-mask hidden-position MSE, then fit a fresh propagator with the original response-informed validation rule at frame 499. Completed with AE epoch 22 and propagator epoch 198. At frame 199, initial coordinate 0 Pearson r, reconstructed and autonomous physical Poisson-ratio R² were −0.886, 0.074 and 0.181 for node positions and −0.825, 0.030 and 0.045 for spring stiffnesses. All measures valid 80/80 per family. One matched fit, no SD. [Baseline comparison](../results/lens_one_jepa_v1/report.md) · [Metrics and hashes](../results/lens_one_jepa_v1/summary.json).
+
+[Protocol](../../hpc/experiments/lens_one_jepa_v1/protocol.json) · [Snapshot hashes](../results/lens_one_jepa_v1/source_snapshot/manifest.json) · [Job](../results/remote_jobs/lens_one_jepa_v1/receipt.json) · [Log](../results/remote_jobs/lens_one_jepa_v1/run.log)
+
+### Mixed-temperature paired errors by temperature — 2026-12-20
+
+Table S5 uses the frozen `lens_direct_gnn_h1_200_v1` comparison, IDs 100–199 per family, seeds 123/456/786/1024/2048. Matched valid frame-199 strain-fit responses within each fit, then averaged MAE equally across fits. LENS had lower mean MAE than the one-step GNN at all six temperatures in both families (node positions 493/500 paired, spring stiffnesses 500/500). Different networks at each temperature. No refitting. [Means, SDs, counts, hashes and per-fit values](../results/lens_direct_gnn_h1_200_v1/validity_audit/paired_by_temperature_frame199.json).
+
+### Supplementary Figure S5 — 2026-12-20
+
+Reused low-T AE40 analyses on the same 40 evaluation networks per family (IDs 80–119, calibration 60–79, boundary strain fit 10–50). No new fitting or simulations. S5a, `lens_transfer_v1` fit 123, ten calibration pairs and 40/40 valid per family and direction, angle versus median change Spearman 0.964/0.988. S5b, `lens_local_cv_v1` fit 123, matched projection Pearson r from 0.925 to 0.985 and 0.197 to 0.973 (40/40 each). S5c, `lens_axis_v1` independently trained fits 456/1024/2048, transferred second axis versus perpendicular, 960/960 valid. The negative second axis is 2.782° from the reference high-to-low pair direction. [Data and provenance](../engineering/paper_jepa/figures/lens_engineering_si/provenance.json).
+
+### Mixed-temperature regular AE validation check — 2026-12-20
+
+PC `danm-ub2-X870-GAMING-WIFI6`, modular-network-simulator, `lens_regular_ae_validation_v1`, PID 5 in sandbox. Reused the frozen shared reconstruction AE and H8 propagators 123/456/786/1024/2048, train 0–59 and validation 60–99 per family only. Fixed-side OLS through frame 200, response-informed selection. AE / mean autonomous R² ± sample SD were 0.953 / 0.835 ± 0.017 for node positions and 0.861 / 0.513 ± 0.274 for spring stiffnesses (40/40 each per fit). Fit 1024 selected epoch 18, stopped at 38, stiffness R² 0.025. It ranked last on stiffness in both halves of 1,000 temperature-stratified random validation partitions (seed 20261220). Overlapping subsets of fixed predictions, no refits or reselection. [Audit](../results/lens_regular_ae_validation_v1/audit.py) · [Results and hashes](../results/lens_regular_ae_validation_v1/summary.json).
+
+### Frame-50 spring edits, replication and interim sweep — 2026-12-21
+
+Rechecked [lens_motion_k_v1](../results/lens_motion_k_v1/summary.json) on stiffness IDs 80–119, calibration 60–79. All-spring 0.5% step, observed motion, boundary OLS10–50. Per-network median across fits 456/1024/2048 lowered p in 1/40 forward (median Δp +0.000521) and 38/40 reverse (−0.000411, box 40/40). Seed 123 gave 37/40 and 2/40 respectively. All 40/40 valid per fit. Reverse is a descriptive control.
+
+Interim [lens_wide_v1 locked queue and hashes](../results/lens_wide_v1/queue.json), first 64/120 blocks per fit on the same PC and split. Across 24 initial, 20 observed and 20 autonomous spring-only settings, fresh-fit median decreases occurred in at most 16/40, 5/40 and 2/40 networks, respectively. All 40/40 valid per setting and fit. No frame-50 spring-only setting had a median reduction ≥0.01 for any network. [Per-fit results](../results/lens_wide_v1/live.csv). No selection or changes to the running queue.
+
+### Does the sign of the within-trajectory edit depend on the original response? — 2026-12-21
+
+Retrospective [readout and input hashes](../results/lens_local_cv_v1/within_sign_by_response.json), `lens_local_cv_v1`, PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator PID 3. AE40 seed 123, IDs 80–119 per family, same paired node edits from frames 1/5/10/20/50. No new simulations. All 40/40 valid per family. For negative / positive original boundary p, forward raised and reverse lowered OLS10–50 p in 24/27 and 12/13 node networks, 21/22 and 17/18 stiffness networks. Frame-199 original sign gave identical groups. Absolute half-contrast vs original frame-199 p had Spearman ρ −0.165 and −0.702. For cumulative p measured through frames 5/20/50, both signs held in 8/33/34 of 40 node and 2/30/34 of 40 stiffness networks. No edited frame 199. Initial readout stopped on an empty early negative group, now explicitly recorded as empty.
+
+### Mechanics of the within-trajectory sign — 2026-12-21
+
+Post hoc [linear elastic check, source and hashes](../results/lens_local_cv_v1/within_elastic_origin.json), PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator PID 3. Frozen lens_local_cv_v1 AE40 seed 123, IDs 80–119 per family, positions only, same ± edits and random relocation. All 40/40 valid per family, no new simulations. Full movable-node gradient projected positively onto linear dp/dX in 40/40 per family. Actual forward edits raised boundary OLS10–50 p in 38/40 per family vs 18/40 and 25/40 relocated. Spearman ρ of forward-minus-original elastic vs measured Δp was −0.588/−0.668 for uniform deformation and +0.953/+0.785 after internal relaxation (node/stiffness). Relaxed axial–transverse coupling increased in 36/40 and 34/40. Independent equilibrium formulations matched p within 5e−15. Exploratory, retrospective polarity.
+
+### Does the forward within edit advance the trajectory by one frame? — 2026-12-21
+
+Post hoc [matched trajectories, vectors, source and hashes](../results/lens_local_cv_v1/within_time_shift.json), PC danm-ub2-X870-GAMING-WIFI6 modular-network-simulator PID 3, lens_local_cv_v1 AE40 seed 123. Same ± position edits, IDs 80–119, 40/40 valid per family. Shift boundary OLS10–49 to 11–50 on originals vs forward edit measured on 10–49. Sign agreement 10/40 node and 11/40 stiffness. Among auxetic originals (boundary OLS10–50), shift lowered p in 27/27 and 22/22 while edits raised p in 26/27 and 21/22, identical box counts. On selected nodes, median cosine of positive edit vs actual frame 49→50 displacement −0.408/−0.245, negative in 37/40 and 36/40. No new simulations.
+
+### Frame-zero stiffness and geometry versus response — 2026-12-21
+
+PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator PID 3. [Post hoc readout, data and hashes](../results/lens_local_cv_v1/frame0_static_correlations.json), original low-T networks 80–119 per family, 40/40 valid each. Pearson r with boundary p OLS10–50 for mean length, mean K and SD(K) was −.992, +.705, −.926 (node) and +.041, −.916, −.964 (stiffness). Frame-199 response gave −.989, +.700, −.918 and +.042, −.906, −.954. AE40 seed 123 frame-zero high-minus-low centroid projections r=.924/.161. Separate affine readouts on both coordinates fitted to p on 60–79 gave r=.904/.059, R²=.816/−.134. All fits (123/456/1024/2048) in artifact, no model selection, no final test.
+
+### Edge-vector displacement reconstruction with ordinary AE40 — 2026-12-21
+
+Does adding the mean squared difference of endpoint displacement errors improve mechanical coordinates and ML-only edits? **Unmasked only**, per [amendment](../../hpc/experiments/lens_edge_v1/unmasked.json), which supersedes the originally planned masked stage. No masked training started. Stopped legacy masked evaluation `lens_edge_v1_baseline` PID 1551961 (exit −15, no results used). The node-only 2D weights are the original pre-fine-tuning fits. Same one-epoch initialization recipe, then uniform training with node loss or equally weighted node and relative-displacement losses. Select by node-only validation MSE. Matched 2D/4D study, 2D engineering. Seeds 123/456/1024/2048, both low-T sources, 500 frames, train 0–19 and 40–59, validation 20–39, calibration 60–79, previously used development 80–119. Reserved test untouched.
+
+PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator CPU. [AE queue](../results/remote_jobs/lens_edge_v1_warm/receipt.json) 1551042, [propagators and diagnostics](../results/remote_jobs/lens_edge_v1_dynamics/receipt.json) 1553667, [engineering](../results/remote_jobs/lens_edge_v1_wide/receipt.json) 1554311. Response-informed [propagator selection](../../hpc/experiments/lens_edge_v1/capacity_protocol.json) every two epochs on autonomous boundary OLS10–50 validation R². [Frozen sources](../results/lens_edge_v1/source/) and [engineering plan](../../hpc/experiments/lens_edge_v1/engineering_protocol.json). Both ordinary arms fit new propagators. Calibration directions are response-informed. Freeze designs before final physics. No simulator-based ranking.
+
+[Unmasked intervention controls](../results/remote_jobs/lens_edge_v1_controls/receipt.json) PID 1554790, same PC, seeds and split. [Protocol](../../hpc/experiments/lens_edge_v1/controls_protocol.json) includes both signs of within, between, relocation, detached reference and spring edits. Preflight passed original input parity, gradient/export checks on ID 80 and matched-compression coverage for all 40/40 in each family. No new physical outcomes at launch.
+
+
+**lens_edge_v1 ordinary AE node2_s123**, development boundary OLS10–50 R². reconstruction node_low 0.8517985291540336 (40/40), stiffness_low 0.9011071635121788 (40/40). autonomous_rollout node_low 0.9022642016558324 (40/40), stiffness_low 0.7526727559582154 (40/40). [Frozen fit](../results/lens_edge_v1/capacity/node2_s123/summary.json).
+
+
+**lens_edge_v1 ordinary AE node2_s456**, development boundary OLS10–50 R². reconstruction node_low -1.5811382974397588 (40/40), stiffness_low 0.7848007629367102 (40/40). autonomous_rollout node_low 0.8853525447577345 (40/40), stiffness_low 0.6895177036885726 (40/40). [Frozen fit](../results/lens_edge_v1/capacity/node2_s456/summary.json).
+
+### CUDA handoff and staged unmasked comparison — 2026-12-21
+
+The user canceled the exhaustive multi-day sweep. Stopped the new wide and control schedulers before physical verification, retained partial designs, and retired the CPU AE queue. The original CPU dynamics job may still finish existing baseline and diagnostic work. Its old all-checkpoint completion condition is superseded. No new masked work. The independent earlier lens_wide_v1 study is unchanged.
+
+On danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, RTX 5090, [GPU AE seed 123](../results/remote_jobs/lens_edge_v1_gpu_123/receipt.json) PID 1558756 restarted the uniform training stage from the saved common one-epoch CPU initialization, before a complete uniform epoch was logged. [Frozen trainer](../results/lens_edge_v1/source/gpu_123/gpu_ae.py), [history](../results/lens_edge_v1/warm_edge2_s123/uniform.json). Validation loss at step zero differed by <2e-9 from CPU. Selected epoch 2 of 14 on validation node displacement error alone. Graph-disjoint FP32 CUDA batches, inactive mask flag only for shared evaluation. [Subsequent GPU stages](../results/remote_jobs/lens_edge_v1_gpu_stages/receipt.json) PID 1560820, same split and four seeds, [sources](../results/lens_edge_v1/source/gpu_stages/manifest.json). First paired reconstruction scores, then 2D repeats and paired 4D controls. Pause before starting another fit after 3 h. Early results do not select models or edits.
+
+[Engineering pilot](../results/remote_jobs/lens_edge_v1_pilot/receipt.json) PID 1560891, CPU, seed 123, [fixed comparison](../../hpc/experiments/lens_edge_v1/pilot_protocol.json). Paired x6 and observed-motion spring edits in both signs, 5 then 35 development networks per family. Stage one 60 endpoints, stage two 420, pause after the first if over 20 min. Both ordinary AEs and all endpoints in each stage sealed before verification. Original boundary OLS10–50 estimator and calibration split unchanged.
+
+
+**Ordinary AE first pair** seed 123, development boundary OLS10–50 reconstruction R². node node_low 0.8517985270396987 (40/40), stiffness_low 0.9011070386859662 (40/40). edge node_low 0.8864569851889924 (40/40), stiffness_low 0.9031842411823725 (40/40). [GPU results](../results/lens_edge_v1/first_comparison.json).
+
+
+**Ordinary AE engineering first** seed 123, fixed boundary OLS10–50. [Per-arm counts and changes](../results/lens_edge_v1/pilot/s123/first/summary.csv).
+
+
+**lens_edge_v1 ordinary AE edge2_s123**, development boundary OLS10–50 R². reconstruction node_low 0.8864567312697349 (40/40), stiffness_low 0.9031842516064827 (40/40). autonomous_rollout node_low 0.8931248659222912 (40/40), stiffness_low 0.7723613668735386 (40/40). [Frozen fit](../results/lens_edge_v1/capacity/edge2_s123/summary.json).
+
+**Initial vs late projection, unmasked 2D AE40**. Post hoc readout of lens_edge_v1_dynamics seed 123 on PC (fit PIDs 1553669/1561140, analysis PID 40). High-minus-low five-network centroid axes per family on calibration 60–79. Pearson r with measured boundary p OLS10–50 on development 80–119, 40/40 valid per family and arm. For z0·d0, z0·d50, z50·d50, node-only → node+edge loss gave (.839, −.472, .968) → (.911, −.548, .969) in node and (.354, .374, .968) → (.421, .432, .965) in stiffness. Stiffness motion alone along d50 gave .965 → .966. [Shared 73→70 axis, paired network bootstrap and fit hashes](../results/lens_edge_v1/initial_projection_pair.json) · [analysis](../results/lens_edge_v1/initial_projection_pair.py). Fixed weights and calibration, no seed inference.
+
+
+**lens_edge_v1_gpu_stages edge2_s456**, development boundary OLS10–50 physical R². reconstruction node_low 0.5690504283424027 (40/40), stiffness_low 0.9342059214164188 (40/40). autonomous_rollout node_low 0.9279314083337336 (40/40), stiffness_low 0.7842628795821569 (40/40). [Selected fit](../results/lens_edge_v1/capacity/edge2_s456/summary.json).
+
+
+**lens_edge_v1_gpu_stages edge2_s1024**, development boundary OLS10–50 physical R². reconstruction node_low 0.9807938094667898 (40/40), stiffness_low 0.9547777310453436 (40/40). autonomous_rollout node_low 0.93284787229759 (40/40), stiffness_low 0.8128478505530033 (40/40). [Selected fit](../results/lens_edge_v1/capacity/edge2_s1024/summary.json).
+
+
+**Ordinary AE engineering rest** seed 123, fixed boundary OLS10–50. [Per-arm counts and changes](../results/lens_edge_v1/pilot/s123/rest/summary.csv).
+
+
+**lens_edge_v1 ordinary AE node2_s1024**, development boundary OLS10–50 R². reconstruction node_low 0.9866882965975338 (40/40), stiffness_low 0.9536796995720658 (40/40). autonomous_rollout node_low 0.9374167097750723 (40/40), stiffness_low 0.7949059096071824 (40/40). [Frozen fit](../results/lens_edge_v1/capacity/node2_s1024/summary.json).
+
+
+**lens_edge_v1_gpu_stages edge2_s2048**, development boundary OLS10–50 physical R². reconstruction node_low 0.9518016366930538 (40/40), stiffness_low 0.9649212311525448 (40/40). autonomous_rollout node_low 0.9255444840025396 (40/40), stiffness_low 0.7294775460291045 (40/40). [Selected fit](../results/lens_edge_v1/capacity/edge2_s2048/summary.json).
+
+
+**lens_edge_v1_gpu_stages node4_s123**, development boundary OLS10–50 physical R². reconstruction node_low 0.8432930320964367 (40/40), stiffness_low 0.8501145468781149 (40/40). autonomous_rollout node_low 0.908436987153463 (40/40), stiffness_low 0.8171919387633162 (40/40). [Selected fit](../results/lens_edge_v1/capacity/node4_s123/summary.json).
+
+
+**lens_edge_v1 ordinary AE node2_s2048**, development boundary OLS10–50 R². reconstruction node_low 0.9247461352980919 (40/40), stiffness_low 0.974139811606305 (40/40). autonomous_rollout node_low 0.9252671134878605 (40/40), stiffness_low 0.7541833316377675 (40/40). [Frozen fit](../results/lens_edge_v1/capacity/node2_s2048/summary.json).
+
+
+**lens_edge_v1_gpu_stages edge4_s123**, development boundary OLS10–50 physical R². reconstruction node_low 0.9772889980538796 (40/40), stiffness_low 0.9527831994641662 (40/40). autonomous_rollout node_low 0.9422297916460324 (40/40), stiffness_low 0.7568956397054487 (40/40). [Selected fit](../results/lens_edge_v1/capacity/edge4_s123/summary.json).
+
+
+**lens_edge_v1_gpu_stages node4_s456**, development boundary OLS10–50 physical R². reconstruction node_low 0.9324667825173879 (40/40), stiffness_low 0.828957408269002 (40/40). autonomous_rollout node_low 0.9175451810251674 (40/40), stiffness_low 0.7509945433770131 (40/40). [Selected fit](../results/lens_edge_v1/capacity/node4_s456/summary.json).
+
+
+**lens_edge_v1_gpu_stages edge4_s456**, development boundary OLS10–50 physical R². reconstruction node_low 0.9254789802386881 (40/40), stiffness_low 0.8305491533712047 (40/40). autonomous_rollout node_low 0.9386894098454628 (40/40), stiffness_low 0.7656301446720092 (40/40). [Selected fit](../results/lens_edge_v1/capacity/edge4_s456/summary.json).
+
+
+**lens_edge_v1_gpu_stages node4_s1024**, development boundary OLS10–50 physical R². reconstruction node_low 0.9161894401569585 (40/40), stiffness_low 0.8714564910659338 (40/40). autonomous_rollout node_low 0.9135512099782545 (40/40), stiffness_low 0.7133959988815981 (40/40). [Selected fit](../results/lens_edge_v1/capacity/node4_s1024/summary.json).
+
+
+**lens_edge_v1_gpu_stages edge4_s1024**, development boundary OLS10–50 physical R². reconstruction node_low 0.967053347912443 (40/40), stiffness_low 0.948101936310139 (40/40). autonomous_rollout node_low 0.9035160830361562 (40/40), stiffness_low 0.6751519146816716 (40/40). [Selected fit](../results/lens_edge_v1/capacity/edge4_s1024/summary.json).
+
+
+**lens_edge_v1_gpu_stages node4_s2048**, development boundary OLS10–50 physical R². reconstruction node_low 0.9713241903752778 (40/40), stiffness_low 0.9785853237481192 (40/40). autonomous_rollout node_low 0.9593726069593858 (40/40), stiffness_low 0.8341957452446099 (40/40). [Selected fit](../results/lens_edge_v1/capacity/node4_s2048/summary.json).
+
+
+**lens_edge_v1_gpu_stages edge4_s2048**, development boundary OLS10–50 physical R². reconstruction node_low 0.9529176667759455 (40/40), stiffness_low 0.9698885528185583 (40/40). autonomous_rollout node_low 0.9543473899984733 (40/40), stiffness_low 0.8284468973122864 (40/40). [Selected fit](../results/lens_edge_v1/capacity/edge4_s2048/summary.json).
+
+### Unmasked AE40 edge-vector comparison, completed 2026-12-21
+
+[Paired report including hashes, seed values and all edits](../results/lens_edge_v1/paired_report.json) · [analysis](../results/lens_edge_v1/paired_report.py), PC PID 4. Seeds 123/456/1024/2048, calibration 60–79, development 80–119 per source (40/40 valid each fit), boundary p OLS10–50. CPU dynamics 1553667 exited 1 waiting for seven 4D fits, after all eight 2D diagnostics completed. GPU stages 1560820 finished all outstanding fits. All 16 summaries and development hashes verified.
+
+Mean ± sample SD, node loss → node + edge loss. Initial high-minus-low projection r for stiffness 2D .202±.217 → .347±.108 and 4D .240±.276 → .607±.311. At frame 50, .950±.043 → .958±.020 and .954±.039 → .977±.010. Node family initial .916±.070 → .934±.033 and .922±.077 → .918±.046. Stiffness 2D motion projected on d50 gave .927±.079 → .958±.027. Per-source physical AE and autonomous rollout R² at 50 and 2D at 199 in report. Stiffness 4D rollout at 50 was .779±.057 → .757±.063.
+
+Pilot 1560891, 2D seed 123, development only, 480/480 valid. Six position steps lowered p for 27→38 of 40 node networks (median Δp −.00414 → −.02197) and 34→37 of 40 stiffness networks (−.00263 → −.00399). Neither spring sign reduced p by .01 in any network (0/320 designs).
+
+**Position-only mean reductions against a 0.15 target**. [Arithmetic reductions and input hashes](../results/lens_edge_v1/position_means.json) · [analysis](../results/lens_edge_v1/position_means.py), PC PID 4, existing development IDs 80–119, boundary OLS10–50, p(original) − p(edited), valid designs only. Edge-loss AE 2D pilot 1560891 seed 123, all free sites, 6 steps capped at 5% mean rest length, node/stiffness .01987/.00438 (40/40 each, 0 reached .15). Distinct historical AE40 seed 123 with local holds 1328211 at 20 → 40 steps gave node .06438 (39/40) → .06616 (39/40), stiffness .03319 (38/40) → .05327 (34/40). Earlier wide 1358170 stiffness, seeds 123/456/1024/2048, relaxed geometry 40 steps, 100% free, caps 5/10% gave .04512/.05261 (160/160 each, 0 reached .15). Repeated fits on 40 networks. No new designs or verification.
+
+### Position optimizers for a 0.15 mean reduction — 2026-12-21
+
+[Detached lens_position_v1](../results/remote_jobs/lens_position_v1/receipt.json), wrapper 1583829, PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, RTX 5090 gradients + 8 geometry and 6 verification workers. [Frozen protocol](../results/lens_position_v1/source/hpc/experiments/lens_position_v1/protocol.json). Original positions, fixed K, 2D unmasked edge-loss AE seed 123, downstream node calibration 73→70. Per family training 0–19 and 40–59, validation 20–39, calibration 60–79, development 80–119. Global maximum, per-site unit and projected Adam steps, fixed top 50/100% of free sites, 2/5/10% original mean length caps, 10/20/40/80/160 iterations. Each block sealed before independent LAMMPS, thermal seed 904298+ID. Mean boundary p reduction OLS10–50, paired comparisons, failures and box sensitivity. Planned 7,200 designs.
+
+First paired block [manifest and source hashes](../results/lens_position_v1/manifest.json), PID 1583830. RTX 5090 batched gradients matched original single-graph implementation (max absolute error 5.36e−9). [10 steps, 5% cap, all free nodes](../results/lens_position_v1/p100_r050_b80_t010/changes.json), IDs 80–84, 5/5 valid per arm per source, 30/30 overall. Global / unit / Adam mean original minus edited p was +.0241 / −.1821 / −.1753 in node and +.0082 / +.0056 / +.0039 in stiffness. 0/30 reached .15. [Cumulative summary](../results/lens_position_v1/summary.csv). No change to the queue.
+
+**Position grid, 20 and 40 steps**. Same 5% all-free IDs 80–84, 5/5 valid each method per source and endpoint. Global/unit/Adam mean boundary reductions at 20 steps were node +.0128/−.1913/−.1732 and stiffness +.0143/+.0033/−.0024. At 40 steps node −.0285/−.1913/−.1847 and stiffness +.0206/−.0034/−.0151. [20](../results/lens_position_v1/p100_r050_b80_t020/changes.json) · [40](../results/lens_position_v1/p100_r050_b80_t040/changes.json).
+
+### Reverse Adam from original networks — 2026-12-21
+
+[Detached lens_adam_reverse_v1](../results/remote_jobs/lens_adam_reverse_v1/receipt.json), wrapper 1586591, PID 1586592, PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, 3 CPU workers while lens_position_v1 owns the GPU. [Manifest, model, protocol and hashes](../results/lens_adam_reverse_v1/manifest.json) · [runner](../results/lens_adam_reverse_v1/run.py). Same frozen 2D edge-loss model seed 123 and split, projected Adam 10 steps, all free nodes, 5% length cap, fixed K. Reverse the response-calibrated axis before every gradient. IDs 80–119 in blocks of five per family, locked before LAMMPS. Boundary OLS10–50, positive reduction = original minus edited. No simulation feedback or final-test use.
+
+**First reversal check**, seed 123, IDs 80–84 per family, 10 steps, 5% cap. [Paired changes](../results/lens_adam_reverse_v1/matched_10_10.json). Both signs valid 5/5 per family. Mean forward/reverse reductions node −.1753/−.1202, stiffness +.0039/+.0009. Both signs raised p on the four initially negative node networks. No top-quartile cases in these first ten.
+
+### Prioritize high initial p — 2026-12-21
+
+Use the [ten highest original boundary p values within each family](../results/lens_high_p_v1/cohorts.json) as the main engineering subgroup, alongside all positives (13 node, 18 stiffness). Descriptive development analysis of IDs 80–119, seed 123, fixed boundary OLS10–50. Membership uses only original p. [First report and hashes](../results/lens_high_p_v1/report_15284929a81aa145.json) · [refreshing table](../results/lens_high_p_v1/summary.csv) · [report job](../results/remote_jobs/lens_high_p_v1_report/receipt.json), PC modular-network-simulator PID 1587781, CPU. No changes to designs or optimization.
+
+Top ten, earlier AE40 (lens_length_hold_v1), 40 steps at 5% all free. Node 9/10 valid, all 9 lower, mean .331→.194, 3 reductions ≥.15. Stiffness 8/10 valid, all 8 lower, mean .212→.149, none ≥.15. Three geometry failures. Unmasked edge-loss AE six-step pilot means fell by .0056 node and .0045 stiffness (10/10 valid each).
+
+Reverse Adam completed, IDs 80–119. In the fixed top ten per family (10/10 valid each), the 10-step edit lowered boundary p for 10 node and 10 stiffness networks, mean reductions .07556 and .04818. None of those 20 reached a .15 reduction.
+
+### Three-hour high-p design goal with stiffness redistribution — 2026-12-21
+
+[PC job](../results/remote_jobs/lens_high_goal_v1/receipt.json) 1592281/1592282 on danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, 4 CPU workers during the original GPU grid. [Frozen protocol, four model receipts, source hashes and time budget](../results/lens_high_goal_v1/manifest.json). Top ten per family, development only. Frozen unmasked 2D edge AEs 123/456/1024/2048, response-calibrated axes 73→70, ensemble projection gain penalized by 0.25 SD. Three paths from the original per arm, one ML-selected sealed endpoint for positions, K, or both. Fixed total K, nonnegative, per-spring change ≤35% original mean K. No simulator selection. Boundary OLS10–50, box check, thermal 904298+ID. Design cutoff schedule ends by 19:08 PC time with verification margin.
+
+First six designs verified 6/6. Node 107 p .3731 → .0919 positions, .3646 springs, .0987 joint. Stiffness 116 p .3527 → .1376 positions, .3539 springs, .1216 joint. Two stiffness-family paths reached time limits. [Verification](../results/lens_high_goal_v1/rank01/changes.json).
+
+Completed 19:01 PC time. [All 20 originals and 60 verified outcomes](../results/lens_high_goal_v1/all_networks.csv) · [seal and path audit](../results/lens_high_goal_v1/audit.json). Every arm valid 10/10 per family. Mean boundary reductions node/stiffness: [position](../results/lens_high_goal_v1/positions/summary.json) .2129/.1556, [spring](../results/lens_high_goal_v1/springs/summary.json) .0028/.0081, [joint](../results/lens_high_goal_v1/joint/summary.json) .2469/.1677. Box reductions .1892/.1413, .0024/.0080 and .2201/.1532 respectively. Position and joint lowered all 20, with 10/10 and 6/10 ≥.15 in each arm. Joint crossed zero in 1 node and 2 stiffness networks by boundary, 1 and 1 by box. Joint beat positions in 7/10 and 8/10. Adam supplied all 20 joint designs, steps 60–90. The deadline truncated some paths for 16/60 designs (8 stiffness networks × 2 arms). Development cohort, one four-model ensemble.
+
+
+**lens_wide_v1, seed 123**. All 19,200 planned endpoints accounted for. [Counts, effects and failures](../results/lens_wide_v1/s123/report.md).
+
+
+**lens_wide_v1, seed 456**. All 19,200 planned endpoints accounted for. [Counts, effects and failures](../results/lens_wide_v1/s456/report.md).
+
+
+**lens_wide_v1, seed 1024**. All 19,200 planned endpoints accounted for. [Counts, effects and failures](../results/lens_wide_v1/s1024/report.md).
+
+
+**lens_wide_v1, seed 2048**. All 19,200 planned endpoints accounted for. [Counts, effects and failures](../results/lens_wide_v1/s2048/report.md).
+
+
+**lens_wide_v1 completed**. [All matched comparisons](../results/lens_wide_v1/comparisons.csv) · [Network and seed analysis](../results/lens_wide_v1/report.md).
+
+### Completed position grid on high-p networks — 2026-12-22
+
+lens_position_v1 PID 1583830, single edge-loss AE seed 123. [Grid](../results/lens_position_v1/summary.csv) node 3186/3600 and stiffness 3461/3600 valid, 414 and 139 geometry failures, no physical failures. [Fixed top-ten breakdown](../results/lens_high_p_v1/report_0a2a63c59b4bf40a.json), boundary OLS10–50. All free nodes, Adam 5% fixed cap, 40/80/160 steps gave mean reductions .1394/.1411/.1411 node and .0729/.0756/.0755 stiffness (10/10 per family per step). No grid condition reached .15 in both family means. The separate four-AE goal used different schedules and ML-only path selection, so the comparison does not isolate the ensemble effect.
+
+Single AE descriptive grid maxima, same top ten and seed 123. Adam 2%, node 100% free at 160 steps .14454 and stiffness 50% free at 80 steps .07789, each 10/10 valid and lower. Largest individual reductions .19274 (node 95) and .13595 (stiffness 116). Retrospective development comparisons only, no design selection. [All endpoints](../results/lens_position_v1/changes.csv).
+
+### Matched high-p single-encoder controls — 2026-12-22
+
+[Detached PC job](../results/remote_jobs/lens_high_single_v1/receipt.json) wrapper 1729238 / PID 1729239, danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, 12 CPU search and 2 verification workers. [Manifest and budget hashes](../results/lens_high_single_v1/manifest.json) · [frozen runner](../results/lens_high_single_v1/run.py). Each unmasked 2D edge AE (123, 456, 1024, 2048) independently drives the parent high-p design protocol on the same 10 development originals per family. Same response-calibrated direction per model, global/clipped/Adam cosine paths, per-path limits matched to parent time cutoffs, own geometry stops, ML-only iterate selection and final sealed LAMMPS verification. Positions, fixed-total K and joint, 240 planned designs. Paired single minus ensemble reductions in boundary p OLS10–50 plus box sensitivity. No seed selection.
+
+Completed 2026-12-22 17:41 PC time. [Paired designs](../results/lens_high_single_v1/paired.csv) · [seed breakdown](../results/lens_high_single_v1/summary.json). All 240/240 valid, 10/10 per seed, family and method. Mean boundary reductions ± seed SD for node/stiffness were positions .157±.040/.091±.027, springs .006±.004/.007±.005, joint .171±.049/.112±.030. Each position and joint edit reduced p. Joint ensemble reductions .247/.168 exceeded the per-network single-model mean on 10/10 in each family. Box reductions for joint .150/.101 single vs .220/.153 ensemble. Same development cohort, no reserved test.
+
+### Transverse strain across the latent plane — 2026-12-22
+
+PC GPU PID 1752144, frozen low-T AE40 seed 123 as in Fig. 5. [Receipt](../results/lens_strain_map_v1/receipt.json) · [Measured box strains and unmasked coordinates](../results/lens_strain_map_v1/points.csv) · [Diagnostics](../results/lens_strain_map_v1/checks.txt). Per family 20/20 calibration and 40/40 development systems, 51 frames each (0–50), 6120/6120 points. Heatmap averages within each network then across networks in 0.08-square bins. At 0.10% axial compression, development Pearson r of second coordinate with transverse box strain was .986 node and .958 stiffness. Of development systems crossing from expansion to contraction, 8/26 node and 0/21 stiffness had a local maximum of the first coordinate within two frames of the interpolated crossing. Exploratory, no final test or training.
+
+Exploratory [standardized strain fits](../results/lens_strain_map_v1/strain_fit.txt) for the same frozen model on development frames 0–50, 40/40 networks per family. Pooled linear fits of changes in manuscript z0 and z1 to positive compression and transverse box strain gave descriptive R² .949/.978 for node and .804/.943 for stiffness. No predictions or checkpoint selection.
+
+### Prospective high-response engineering replication — 2026-12-23
+
+Does the Fig. 6a procedure transfer to new topologies? PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, detached CPU [originals](../results/remote_jobs/lens_fresh_cohort_v1/receipt.json) 1769183/1769184 and [designs](../results/remote_jobs/lens_fresh_holdout_v1/receipt.json) 1770071. The initial 40-per-family intake (lens_fresh_baseline_v1, PID 1768700) could not fill the node pool. Before any simulation, excluding all 400 manifest files and duplicate indexed topologies left 31 fresh node topologies. [Frozen protocol](../results/lens_fresh_holdout_v1/protocol.json) f6bf51e7… selected 31 node and 40 stiffness originals by deterministic order (20261223), then top 8/10 by original boundary p OLS10–50. Verification temperature 1e−7 K, original/edited seed 904298+ID, box sensitivity. Four frozen 2D unmasked AEs (123/456/1024/2048), same calibrated 73→70 pair and ranked budgets from lens_high_single_v1. Joint first, positions and springs controls, 216 designs. No simulator feedback. [Run log](../results/remote_jobs/lens_fresh_holdout_v1/run.log).
+
+Baseline completed at 09:17 PC time. Geometry and measurements valid 31/31 node and 40/40 stiffness, [cohort](../results/lens_fresh_holdout_v1/cohort.json) afd2a20e… . Selected original mean p .31275 (8 node), .31072 (10 stiffness). [Design manifest](../results/lens_fresh_holdout_v1/design_manifest.json) 520c8b4e… frozen at 09:17:40, PID 1770072, 12 design and 3 verification workers. Earlier intake exited before any simulation at 31 distinct node topologies, with 150 duplicates.
+
+First sealed joint pair (seed 123, rank 1), 1/1 valid per family. Boundary p node 228 .3871 → .1989 and stiffness 217 .3529 → .2686. Interim only. [Paired outcomes](../results/lens_fresh_holdout_v1/results.json).
+
+### Mixed temperature, one versus three observed configurations — 2026-12-23
+
+PC RTX 5090, modular-network-simulator. [Protocol and code hashes](../results/lens_mixed_start_v1/protocol.json), [GPU retry](../results/remote_jobs/lens_mixed_start_v1_retry1/receipt.json) PID 1771879. Initial lens_mixed_start_v1 PID 1771805 stopped before scoring on filename hashing (40ef339f). Five response-selected paper spatial_jepa H8 fits (123/456/786/1024/2048), train 0–59, validation 60–99 per family. Frozen weights, physical boundary OLS frames 0–199. Compare observed 0–2, only 0 repeated to initialize then rolling, and only 0 with each current state repeated throughout. No refitting.
+
+[Validation](../results/lens_mixed_start_v1/seed_metrics.csv), 40/40 per family, arm and fit. Mean ± SD p R² node/stiffness in order above .852±.018/.664±.040, .856±.016/.629±.032, .857±.016/.629±.032. AE reconstruction .928±.014/.812±.027. Three-frame control reproduced archived validation R² through frame 200 within 9e−6. Stiffness IDs 60 and 70 at 2 K accounted for almost the entire difference in summed squared error. [Network pairs](../results/lens_mixed_start_v1/temperature_paired.csv).
+
+Same frozen contrasts on the pre-existing manuscript analysis IDs 100–199, not a new test. [GPU job](../results/remote_jobs/lens_mixed_start_v1_paper/receipt.json) PID 1772140, [input hashes](../results/lens_mixed_start_v1/paper/protocol.json). No training or selection. Collect paired temperature differences after averaging within each network.
+
+Mixed-temperature initialization, paper IDs 100–199, 2026-12-23. [Paper initialization scores](../results/lens_mixed_start_v1/paper/seed_metrics.csv), 100/100 per family and fit. Mean ± SD physical p R² node/stiffness for three initial frames, one, current repeated throughout and AE reconstruction, respectively, 0.858±0.021/0.453±0.029, 0.867±0.025/0.449±0.028, 0.868±0.023/0.448±0.029, 0.918±0.012/0.778±0.069. [Paired temperature breakdown](../results/lens_mixed_start_v1/paper/temperature_summary.csv).
+
+### Paired temperature response, 2026-12-23
+
+How much does measured p change for a fixed network from 0.01 to 2 K? [Detached job](../results/remote_jobs/lens_temp_pairs_v1/receipt.json) lens_temp_pairs_v1 PID 1773917, PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, LAMMPS 4 Feb 2025, six single-threaded workers. [Protocol and input hashes](../results/lens_temp_pairs_v1/protocol.json) · [Code](../results/lens_temp_pairs_v1/run.py) 341df8fe. Mixed validation IDs 60–69 from each family, original network.lmp and compression recipe, 20k equilibration and 39,800 driven steps, seeds 904298/104730/224738 + ID matched across temperatures. Three repeats per temperature. Compare the absolute change of each network's mean boundary p (q=.1 OLS frames 0–199) to single-pair changes and same-temperature repeat differences. Simulation box control. [Readout check](../results/lens_temp_pairs_v1/archived_check.json) agreed with stored physical truth on all 20/20 original trajectories within 5.6e−7.
+
+[Completed](../results/lens_temp_pairs_v1/summary.json) in 162 s, 60/60 runs and 10/10 paired networks per family, 200 frames each. Node/stiffness mean absolute change of three-run mean p .0766/.0480, signed −.0371/+.0119, Pearson r .970/.972. Single-pair mean absolute change .1196/.1032. Same-temperature mean absolute repeat differences .0129/.0122 at 0.01 K and .1804/.1763 at 2 K. Direct box three-run absolute shifts .0665/.0302, r .977/.988. Small pilot, shifts include sampling noise. [Checks](../results/lens_temp_pairs_v1/paired_check.json) showed zero periodic jumps. Archived image flag warnings persisted, with extent warnings on node 60/69. First box audit differed by up to 7.5e−7 in p because LAMMPS prints axial length one deformation increment before the dump. Matching that sampling phase gave agreement within 2.5e−15, with no changes to scoring.
+
+### Single-frame MLP on mixed temperatures — 2026-12-23
+
+Can the low-T delta MLP replace the mixed propagator, and do more thermal trajectories help? PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator. [Protocol](../results/lens_mlp_mix_v1/thermal1/protocol.json) · [queue hashes](../results/lens_mlp_mix_v1/queue_source.json). Frozen mixed spatial AEs for seeds 123/456/786/1024/2048. Mean context16, latent2, hidden64×2, H1/H8, one observed frame. IDs 0–59/source, 500 frames, one or three paired thermal runs at original T (seeds ID + 904298/104730/224738), same updates and normalized loss averaged over repeats. Validation 60–99 original only, physical p boundary OLS frames 0–199, every two epochs from 0, require 40/40 per source, mean R² improvement >1e−4, earliest tie, patience20 cap200. Freeze all before paper analysis IDs 100–199. No final test. [GPU single](../results/remote_jobs/lens_mlp_mix_single_v1/receipt.json) 1776569, [CPU simulations](../results/remote_jobs/lens_mlp_mix_repeats_v1/receipt.json) 1776266, [queue](../results/remote_jobs/lens_mlp_mix_queue_v1/receipt.json) 1777934 for lens_mlp_mix_three_v1. Original conversion parity at five frames on ID0 per family within 1.5e−6 latent.
+
+[Interim](../results/lens_mlp_mix_v1/first_pair_progress.csv) validation, seeds 123/456, 40/40 per family/fit, node/stiffness mean±SD. Original .847±.031/.629±.042, one-frame H1 .858±.015/.527±.013, H8 .845±.014/.539±.013. AE reconstruction .936±.023/.827±.046. Against the mean strain curves of three archived validation runs, same H1 predictions give .890±.009/.721±.001. Changing the evaluation target does not test training augmentation.
+
+### Mixed-temperature response averaged over three simulations — 2026-12-23
+
+Average the axial and transverse boundary strain curves at every frame for the same network and temperature (seeds ID + 904298/104730/224738), then fit p via OLS over frames 0–199. Keep each frozen prediction unchanged. [All five validation fits](../results/lens_mlp_mix_v1/all5_thermal1_validation_summary.csv) on IDs 60–99, 40/40 per family/model/seed (123/456/786/1024/2048). Original target → average, node/stiffness mean±SD R². One-frame MLP H1 .862±.010/.532±.025 → .889±.007/.727±.016, H8 .851±.016/.546±.024 → .877±.016/.725±.013. History model .852±.018/.664±.040 → .851±.025/.816±.034. Single-trajectory AE reconstruction .928±.014/.812±.027; versus the different averaged target .914±.027/.553±.029. Validation selected on the original target. This change of target does not change the trained models.
+
+[Detached repeats](../results/remote_jobs/lens_thermal_mean_v1/receipt.json) PID 1778948 (wrapper 09e41598), six single-threaded LAMMPS workers on danm-ub2-X870-GAMING-WIFI6, modular-network-simulator. Analysis IDs 100–199/source at original temperatures. [Scorer](../results/remote_jobs/lens_thermal_mean_scores_v1/receipt.json) PID 1779124 ([protocol](../results/lens_thermal_mean_v1/protocol.json) 67430fdf) reports original and averaged targets, both model-specific valid and shared valid pairs, first 10 then 100 per family. No checkpoint selection on analysis results.
+
+[Interim 60 networks](../results/lens_thermal_mean_v1/interim_60_summary.csv), first IDs 100–129/source. On common valid pairs across five fits (144/150 node, 150/150 stiffness), original → mean target GNN R² .499±.383 → .479±.443 node and .150±.351 → .010±.678 stiffness. GNN MAE .179 → .184 and .230 → .189. LENS observed3 mean-target R² .867±.027/.673±.031 on those pairs. Fixed predictions. The 240/240 additional training simulations completed. Serial GPU continuation lens_mlp_mix_three_v1 PID 1779719 is encoding them.
+
+Mixed-temperature MLP, frozen [analysis scores](../results/lens_mlp_mix_v1/analysis/summary.csv), IDs 100–199, frames 0–199. Mean ± SD p R² across fits, minimum valid per family. [Selection and failures](../results/lens_mlp_mix_v1/frozen_ledger.json).
+mlp_h1_thermal1 node_mixed 0.888±0.009 (100/100, 5/5 fits), stiffness_mixed 0.576±0.017 (100/100, 5/5 fits)
+mlp_h1_thermal3 node_mixed 0.898±0.012 (100/100, 5/5 fits), stiffness_mixed 0.539±0.040 (100/100, 5/5 fits)
+mlp_h8_thermal1 node_mixed 0.873±0.016 (100/100, 5/5 fits), stiffness_mixed 0.556±0.060 (100/100, 5/5 fits)
+mlp_h8_thermal3 node_mixed 0.864±0.012 (100/100, 5/5 fits), stiffness_mixed 0.570±0.022 (100/100, 5/5 fits)
+observed1 node_mixed 0.867±0.025 (100/100, 5/5 fits), stiffness_mixed 0.449±0.028 (100/100, 5/5 fits)
+observed3 node_mixed 0.858±0.021 (100/100, 5/5 fits), stiffness_mixed 0.453±0.029 (100/100, 5/5 fits)
+reconstruction node_mixed 0.918±0.012 (100/100, 5/5 fits), stiffness_mixed 0.778±0.069 (100/100, 5/5 fits)
+
+Thermal means, analysis IDs 100–199. [Full table](../results/lens_thermal_mean_v1/all_models_summary.csv). Unchanged predictions versus mean strain response, 0–199. Mean±SD p R² and valid/total over fits.
+current_only node_mixed 0.881±0.028 (500/500, 5/5 fits), stiffness_mixed 0.569±0.039 (500/500, 5/5 fits)
+gnn_h1 node_mixed 0.258±0.502 (493/500, 5/5 fits), stiffness_mixed 0.106±0.441 (500/500, 5/5 fits)
+mlp_h1_thermal1 node_mixed 0.905±0.008 (500/500, 5/5 fits), stiffness_mixed 0.686±0.017 (500/500, 5/5 fits)
+mlp_h1_thermal3 node_mixed 0.917±0.014 (500/500, 5/5 fits), stiffness_mixed 0.644±0.044 (500/500, 5/5 fits)
+mlp_h8_thermal1 node_mixed 0.891±0.021 (500/500, 5/5 fits), stiffness_mixed 0.667±0.063 (500/500, 5/5 fits)
+mlp_h8_thermal3 node_mixed 0.893±0.013 (500/500, 5/5 fits), stiffness_mixed 0.690±0.009 (500/500, 5/5 fits)
+observed1 node_mixed 0.881±0.029 (500/500, 5/5 fits), stiffness_mixed 0.570±0.038 (500/500, 5/5 fits)
+observed3 node_mixed 0.879±0.027 (500/500, 5/5 fits), stiffness_mixed 0.557±0.040 (500/500, 5/5 fits)
+reconstruction node_mixed 0.905±0.015 (500/500, 5/5 fits), stiffness_mixed 0.708±0.240 (500/500, 5/5 fits)
+
+**Paper Fig. 4 and Tables S1/S5, 2026-12-23.** `lens_thermal_mean_scores_v1`, IDs 100–199 per family, seeds 123/456/786/1024/2048. One-step MLP trained on one trajectory per network, selected by validation rollout before scoring. Against three-run mean strains (OLS, frames 0–199), paired autonomous physical p R² (mean ± SD) for LENS vs GNN was 0.909 ± 0.006 vs 0.258 ± 0.502 for node positions (493/500) and 0.686 ± 0.017 vs 0.106 ± 0.441 for stiffnesses (500/500). Seven GNN predictions failed the axial strain criterion. All LENS predictions were valid. [Per-fit scores](../results/lens_thermal_mean_v1/paper_tables/mlp_scores.csv) and [protocol](../results/lens_thermal_mean_v1/paper_tables/mlp_protocol.json). [Boundary vs box](../results/lens_thermal_mean_v1/box_check.json) R² was 0.988 and 0.980 (100/100 each).
+
+### Forecast errors in deformation, 2026-12-23
+
+Do the frozen Fig. 3b and 4 rollouts reproduce the two strains and individual displacements? PC GPU [lens_low_rmse_v1](../results/remote_jobs/lens_low_rmse_v1/receipt.json), low IDs 40–119, seed 123, and [lens_strain_rmse_v1](../results/remote_jobs/lens_strain_rmse_v1/receipt.json), mixed IDs 100–199, seeds 123/456/786/1024/2048. No refitting. Frames 1–199, fixed q=.10 boundary groups, equal network weights. Strains relative to three-run mean at mixed T, all-node Euclidean displacement relative to the original run. Frozen physical p reproduced within 6.1e−7. [Low provenance](../results/lens_thermal_mean_v1/low_errors.json), [mixed provenance](../results/lens_thermal_mean_v1/errors/protocol.json), [per-fit metrics](../results/lens_thermal_mean_v1/paper_tables/deformation_fits.csv).
+
+RMSE (axial, transverse, nodal in Å), all ×10⁻³. Low node (0.727, 0.222, 3.81), stiffness (1.107, 0.264, 6.83), 80/80 each. Mixed node (0.947±0.362, 0.566±0.100, 11.86±0.39), stiffness (1.053±0.352, 0.435±0.017, 16.77±0.49), 500/500 each. No failures. [Aggregation and input hashes](../results/lens_thermal_mean_v1/paper_tables/deformation.json).
+
+### Matched joint direction controls, 2026-12-23
+
+Does the Fig. 6a calibration direction outperform its reverse and both perpendicular orientations? [Detached PC job lens_joint_axis_v1](../results/remote_jobs/lens_joint_axis_v1/receipt.json) wrapper 1793551, danm-ub2-X870-GAMING-WIFI6, modular-network-simulator. [Frozen plan and axes](../results/lens_joint_axis_v1/protocol.json) 0276eef7, [runner](../results/lens_joint_axis_v1/controls.py). Same ten high-p development originals per family and frozen models 123/456/1024/2048 as [Fig. 6a](../results/lens_high_single_v1/paired.csv). Nine CPU search workers and two verification workers reuse the parent CPU float64 joint optimization, exact path budgets, constraints, scoring, sealing, then LAMMPS boundary and box OLS 10–50. Staged by rank and seed, 240 planned controls. Primary paired advantage over reverse, secondary over each perpendicular, averaging fits within each network. No selection from verification. [Progress](../results/lens_joint_axis_v1/progress.json) · [Pairs](../results/lens_joint_axis_v1/paired.csv).
+
+Completed 2026-12-23 14:07 PC time. [Matched controls](../results/lens_joint_axis_v1/paired.csv) 240/240 valid, 40/40 per direction and family. Mean boundary reduction ± SD of four fit means (node/stiffness) forward .171±.049/.112±.030, reverse .052±.075/.054±.041, +90° .086±.027/.076±.044, −90° .132±.017/.085±.028. Forward beat all controls on the same 10/10 networks per family after averaging fits, also by box strain, and on 29/40 and 27/40 individual network–fit pairs. Other directions also lowered p. No failures. [Completion hashes](../results/lens_joint_axis_v1/completed.json).
+
+Fresh topology study lens_fresh_holdout_v1 completed 2026-12-23 11:04 PC time. [Summary](../results/lens_fresh_holdout_v1/summary.json) · [All designs](../results/lens_fresh_holdout_v1/results.json). All 216/216 valid, 32/32 node and 40/40 stiffness per method. Mean boundary reduction ± SD of four fit means (node/stiffness) joint .181±.039/.137±.038, positions .164±.043/.118±.034, springs .005±.005/.005±.004. Joint edits lowered both boundary and box p for 32/32 and 40/40 designs on 8 and 10 new high-p networks. Box reductions .159/.123. No matched direction controls on this new cohort.
+
+### 2026-12-24 — Engineering controls on independent targets
+
+PC, existing modular-network-simulator environment, low-priority CPU, no training. Original cohort and four frozen edge AEs from lens_fresh_holdout_v1. All 8 node and 10 stiffness targets, ranked by original boundary p only. OLS 10–50, 1e−7 K, 904298+ID. No outcome feedback. [Axis plan](../results/lens_fresh_axis_v1/protocol.json) job lens_fresh_axis_v1 (1877077), seeds 123/456/1024/2048, reversed and ±90° axes, identical budgets and selection, compare 216 designs with the sealed joint results. [Single-step plan](../results/lens_fresh_single_v1/protocol.json) lens_fresh_single_v1 (1878119), AE40 seed 123, frames 1/5/10/20/50, top 5% movable nodes, both signs, both projections. Ten random sets per sign with base seed 617419 and two additional negative doses on node targets. [408 designs locked](../results/lens_fresh_single_v1/all_sealed.json) at full requested scale before verification. [Progress](../results/lens_fresh_axis_v1/progress.json).
+
+Projection study lens_fresh_geometry_v2 (1878907) completed on the PC. The v1 loader (1878362) stopped on a missing receipt key before evaluating any target. Used the verified selected AE40 seed 123 with the family-specific calibration sets only. Boundary p OLS 10–50 versus matched low-to-high projection at frame 50 gave Pearson r=.988 on 31/31 node and .943 on 40/40 stiffness originals. [Inputs, code hashes and measurements](../results/lens_fresh_geometry_v2/figure_data.json).
+
+lens_fresh_single_v1 complete. Valid node/stiffness 368/368, 40/40. Median guided/random absolute effect ratios within/between 3.02/4.05. Opposite signs bracket original p (within, between) ['8 and 8 of 8', '9 and 8 of 10']. [Sealed results](../results/lens_fresh_single_v1/completed.json). [Checked manuscript](../results/lens_fresh_paper_v1/single/paper.pdf).
+
+### 2026-12-24 — Replay of the 2 K node designs at low temperature
+
+[lens_hot_replay_v1](../results/lens_hot_replay_v1/plan.json) PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, wrapper 1883264, 4 CPU workers, seal 3a47c801. All five frozen position edits per node-family development original from high-t-opt/simple2k_v1 (mixed AE60 seed 123, downstream response calibration, 150 cycles, per-node 3.5% step, 70% cap, fixed K). Replayed unchanged at 1e−7 K with the exact lens_high_goal_v1 seeds 904298+ID and boundary groups. Originals matched exactly. All 60/60 valid, geometry 51/51 each, OLS 10–50, 41/41 frames. Mean reductions boundary/box, each 10/10 valid: mean16 .32835/.29652 (7/10 boundary reductions ≥.30), PC1 .32436/.29264, z0 .24341/.21884, static with observed motion .33607/.30406, propagated .33489/.30350. No stiffness family or unseen targets. [Paired data](../results/lens_hot_replay_v1/paired.csv) · [Hashes](../results/lens_hot_replay_v1/comparison.json) · [Results](../results/lens_hot_replay_v1/progress.json).
+
+### 2026-12-24 — Direct 20-step LENS position optimization
+
+[lens_direct20_v1](../results/lens_direct20_v1/plan.json) PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, detached wrapper 1885119, six low-priority CPU workers, lock 3ab83691. Both frozen high-p development cohorts from lens_high_goal_v1, 10 per family. Edge AE40 seed 123, frozen MLP epoch 4 (response-selected on validation), live edited reference and 20 autonomous updates. Minimize decoded boundary slope ratio 0–20. Per-node 3.5% step, 70% cap, up to 150 cycles, fixed K and boundary, geometry holds and backtracking. No physics in search. Hash terminal and original before verification at 1e−7 K, seed 904298+ID. Primary boundary and box OLS 10–50, matched 0–20 secondary. Initial checks passed for 20/20 inputs, gradient and full decoder prefix agreement in both families. [Progress](../results/lens_direct20_v1/progress.json) · [Per-network results](../results/lens_direct20_v1/results.json) · [Log](../results/remote_jobs/lens_direct20_v1/run.log).
+
+First two completed node designs (IDs 117 and 115), 2/2 valid, boundary 10–50 reductions .2664 and .2216, box .2361 and .1860. Predicted negative 20-step responses remained positive in physical replay. Interim only. [Final verification collector](../results/remote_jobs/lens_direct20_v1_collect/receipt.json) PID 1885241.
+
+lens_direct20_v1 complete. node_low 10/10 valid, mean reductions predicted 0–20 / physical 0–20 / physical 10–50 / box 10–50 0.5868 / 0.2169 / 0.2953 / 0.2647, 10/10 lower, 4/10 ≥.30. stiffness_low 10/10 valid, mean reductions predicted 0–20 / physical 0–20 / physical 10–50 / box 10–50 0.1536 / -0.0407 / -0.0538 / -0.0500, 0/10 lower, 0/10 ≥.30. [Final hashes](../results/lens_direct20_v1/completed.json).
+
+lens_fresh_axis_v1 complete. Paired mean control minus calibrated final boundary p (reverse, +90, −90), valid designs, node then stiffness: 0.1431 (32/32), 0.1078 (32/32), 0.0445 (32/32), 0.0643 (40/40), 0.0433 (40/40), 0.0245 (40/40). [By-family paired results](../results/lens_fresh_axis_v1/progress.json). [Checked manuscript](../results/lens_fresh_paper_v1/complete/paper.pdf).
+
+### 2026-12-24 — Can an uncompressed latent target prescribe p?
+
+PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, lens_target_calibration_v1 (1902049), [8/8 references](../results/lens_target_calibration_v1/targets.json) from IDs 60–79. Nearest actual boundary p to −.3, −.1, .1, .3 by family. Node 76/68/75/74, stiffness 72/77/60/65. Node ID 68 is −.0254. [lens_target_v1](../results/lens_target_v1/plan.json) (1902278), lock 99fb2f8f, 12 low-priority CPU workers. Frozen edge AE40 seed 123. Each of ten high-p development originals per family independently minimizes squared initial 2D latent distance to all four same-family references via per-node gradient descent, 3.5% step, 70% cap, 150 cycles, geometry safeguards, fixed K. No regression or rollout. Hash each final design before physics at 1e−7 K, 904298+ID, boundary OLS10–50 and box check against matching preserved originals. Primary p error before vs after, within-network slopes and conditional means, latent distance, failures. [Progress](../results/lens_target_v1/progress.json) · [All edits](../results/lens_target_v1/results.json) · [Log](../results/remote_jobs/lens_target_v1/run.log).
+
+Interim, first five node edits 5/5 valid. Node 115 originally .365, target −.025/.081/.334 gave .242/.264/.343 despite terminal latent distances below .0001 in all three. Stiffness edits in progress. No selection or changes based on these results.
+
+The four-target study lens_target_v1 was superseded at user request. Stopped after 9/80 completed cases, preserving all records. The partial sample is not an ensemble estimate.
+
+### 2026-12-24 — One common low-p reference for both families
+
+PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator. [lens_one_target_cal_v1](../results/lens_one_target_cal_v1/target.json) (1902551), node 70 minimum calibration p=−.645676 across both families. [lens_one_target_v1](../results/lens_one_target_v1/plan.json) (1902702) lock 31f659bd, 12 low-priority CPU workers. All ten high-p development originals per family started from scratch, same target z and unmasked edge AE40 seed 123. Minimize squared initial latent distance. Fixed K, 3.5% per-node step, 70% cap, 150 cycles and geometry checks. Terminal designs sealed before verification, 1e−7 K, seed 904298+ID. Primary boundary p reduction OLS10–50 with box check. [Log](../results/remote_jobs/lens_one_target_v1/run.log) · [Progress](../results/lens_one_target_v1/progress.json).
+
+lens_one_target_v1 complete. [Results](../results/lens_one_target_v1/results.json) · [Summary](../results/lens_one_target_v1/progress.json).
+node_low 10/10 valid, mean reduction boundary/box 0.2057/0.1834, 10/10 lower, 0/10 ≥.30, 0/10 negative. Mean latent distance 1.0964 → 0.3883.
+stiffness_low 10/10 valid, mean reduction boundary/box 0.1731/0.1599, 10/10 lower, 0/10 ≥.30, 3/10 negative. Mean latent distance 1.1091 → 0.5491.
+
+### 2026-12-24 — Does a longer search or changing stiffness bring networks closer to node 70?
+
+In the [position-only paths](../results/lens_one_target_v1/results.json), mean distance at 50/100/150 cycles was .3905/.3885/.3883 (node, 10/10 valid) and .5538/.5498/.5491 (stiffness, 10/10 valid). Every design had at least one node at the displacement cap.
+
+[lens_one_target_budget_v1](../results/lens_one_target_budget_v1/plan.json) on danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, wrapper 1904262, PID 1904263, lock e8b04b84, 12 low-priority CPU workers. Same 10+10 development originals, target node 70, frozen edge AE40 seed 123 and physical protocol (seed 904298+ID). Compare positions, springs and joint editing at 150/450 cycles from each original. Retain 3.5% position steps and 70% cap, project spring ratios to [.5,2] with fixed total stiffness and .08 step. Seal both terminal designs per path before verification, require exact position-150 replay. [Log](../results/remote_jobs/lens_one_target_budget_v1/run.log) · [Progress](../results/lens_one_target_budget_v1/progress.json).
+
+Spring-only comparison complete. Node 10/10 valid at each budget, mean distance .2716 → .2676, boundary p reduction −.0006 → −.0017. Stiffness 10/10 valid, .6859 → .6794, reduction −.0057 → −.0028. First three joint node designs (107, 115, 117, 3/3 valid) stopped after 23–34 cycles with d < .00005, mean p reduction .1916 vs .2092 for their position-only baselines. Partial results only. The first extended position run (115) reproduced the 150-cycle file exactly and stopped at cycle 206 with unchanged p.
+
+### 2026-12-24 — Is the transverse response nearly linear by frame 200?
+
+PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator. lens_linearity200_v1 (1905760) failed before reading inputs due to unavailable hashlib.file_digest. [lens_linearity200_v2](../results/lens_linearity200_v2/check.py) (1905781/1905782), [input hashes](../results/lens_linearity200_v2/metadata.json), [slopes](../results/lens_linearity200_v2/slopes.csv). Descriptive OLS of transverse box strain vs positive axial compression with intercept, archived seed rule 904298+ID. Low T IDs 80–119, 40/40 valid per family. Node/stiffness median absolute slope differences between 100–199 and 200–499 were .0139/.0068, with 0/40 and 1/40 above .05. For 10–50 vs 100–199, 14/27 and 11/23 auxetics exceeded .05 vs 0/13 and 0/17 nonauxetics (group by 0–199 slope). Mixed T IDs 0–59, 60/60 valid per family. Median absolute changes 0–199 vs 1000–1499 were .0604/.0627, one thermal realization each. No intervention or inference of independent control.
+
+### 2026-12-24 — Freeing side nodes during periodic position optimization
+
+[lens_periodic_v1](../results/lens_periodic_v1/plan.json), lock f349c311, wrapper 1906680, PID 1906681, danm-ub2-X870-GAMING-WIFI6 modular-network-simulator, four low-priority CPU workers. Development ranks 1–3 per family (node 107/115/117, stiffness 116/117/102), fixed position-150 controls from lens_one_target_v1. Same seed 123 AE40, target 70, geometry checks, fixed K and 150-cycle limit. All nodes movable with continuous displacements and wrapped model inputs. Check image sensitivity. Seal designs before 1e−7 K verification seed 904298+ID. Box p OLS10–50 primary, edited side sets with unwrapped coordinates secondary. Predeclared examples rank 1. [Job](../results/remote_jobs/lens_periodic_v1/run.log).
+
+First two completions shown by request, node 115/117 (2/2 valid). Box p original / fixed / periodic .3463/.1886/.1782 and .3581/.1686/.1112, 4/3 wrapped nodes. Identical physical graphs represented by continuous vs wrapped coordinates shift the encoded state by .134/.042. A near-zero wrapped latent distance is image dependent. Rank-1 plot queued as lens_periodic_plot_v1 (1907905).
+
+### 2026-12-24 — Does changing the periodic origin alter the encoder or its derivatives?
+
+[lens_origin_v1](../results/lens_origin_v1/plan.json), PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, wrapper 1908393, PID 1908394. Same high-p originals as lens_one_target_v1, frozen edge AE40 seed 123, zero motion. Five translations per original with wrapping and rebuilt minimum-image vectors. [All shifts](../results/lens_origin_v1/results.json). Node/stiffness each 10/10 valid originals (50/50 translations). Median latent shifts .0936/.0551. Median cosine of flattened full position Jacobians .046/.034 and log-K Jacobians −.015/.024. Zeroing both absolute-position columns of the reference layer in memory gave shifts below 2e−15 and relative Jacobian changes below 1.5e−14 with nonzero derivatives. Diagnostic only, no new training, trajectory or intervention claims.
+
+lens_one_target_budget_v1 complete. [All endpoints](../results/lens_one_target_budget_v1/results.json) · [Summary](../results/lens_one_target_budget_v1/progress.json). Values give mean latent distance and boundary p reduction for 150 then 450 cycles.
+node_low springs 10/10 valid d=0.2716 reduction=-0.0006 → 10/10 valid d=0.2676 reduction=-0.0017, joint 10/10 valid d=0.0000 reduction=0.2052 → 10/10 valid d=0.0000 reduction=0.2052, positions 10/10 valid d=0.3883 reduction=0.2057 → 10/10 valid d=0.3883 reduction=0.2057.
+stiffness_low springs 10/10 valid d=0.6859 reduction=-0.0057 → 10/10 valid d=0.6794 reduction=-0.0028, joint 10/10 valid d=0.1957 reduction=0.1807 → 10/10 valid d=0.1734 reduction=0.1807, positions 10/10 valid d=0.5491 reduction=0.1731 → 10/10 valid d=0.5482 reduction=0.1734.
+
+lens_periodic_v1 [all results](../results/lens_periodic_v1/results.json). Mean box p original / fixed / periodic on matched valid rows.
+node_low 3/3 valid [0.3571, 0.1733, 0.1141] failed []
+stiffness_low 3/3 valid [0.3001, 0.1232, 0.0367] failed []
+
+### 2026-12-24 — Invariant encoder with decoder-only absolute reference positions
+
+PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, RTX 5090. [lens_invariant_v1](../results/lens_invariant_v1/plan.json) 1909240/1909241, [downstream queue](../results/lens_invariant_v1/downstream.json) 1909561/1909562, [status](../results/lens_invariant_v1/status.json). Unmasked edge AE40 2D from scratch on GPU, seeds 123/456/1024 serial. Reuse training-only scaling tensors, encoder displacement in initial box units, decoder target in node-span units. Train 0–19/40–59, validation 20–39, calibrated projections 60–79, development 80–119 by family. AE selected by validation reconstruction loss. Propagators selected by validation boundary p R² OLS10–50 per locked protocol. Reconstruction, rollout, projection and origin tests all seeds, engineering seed 123 with six original high-p networks and shared node 70 target. Separate position, joint, stiffness, and fixed-side position edits, box p OLS10–50. No final test. Validation-only export and decoder check 1909601/1909602.
+
+[Validation-only check](../results/lens_invariant_v1/validation_check/validation.json), seed 123 epoch 5 snapshot. Measured reconstruction p R² OLS10–50/10–199 node .9702/.9819, stiffness .9223/.9574, 20/20 valid each. Decoder separation and unedited LAMMPS serialization passed for both original rank-1 inputs. Snapshot check excluded from selection, no rollout or intervention inference.
+
+Seed 123 frozen at epoch 5 (ef0ca054, identical weights to validation snapshot). [Origin and image checks](../results/lens_invariant_v1/s123/origin.json), 1909836. Per family 10/10 high-p originals valid across 50/50 shifts and 10/10 individual-image changes. Zero-motion maximum latent difference <4e−15 and relative position/log-K Jacobian change <1.5e−14 across both. Paired AE evaluation 1909832.
+
+lens_invariant_v1 s123, validation response-selected [rollout](../results/lens_invariant_v1/s123/rollout.json), boundary OLS10–50 and 10–199. {'node_low': {'50': {'valid': 40, 'total': 40, 'r2': 0.9557850907040071}, '199': {'valid': 40, 'total': 40, 'r2': 0.9665563017927241}}, 'stiffness_low': {'50': {'valid': 40, 'total': 40, 'r2': 0.8475067752943121}, '199': {'valid': 40, 'total': 40, 'r2': 0.7537754016661882}}}
+
+lens_invariant_v1 s456, validation response-selected [rollout](../results/lens_invariant_v1/s456/rollout.json), boundary OLS10–50 and 10–199. {'node_low': {'50': {'valid': 40, 'total': 40, 'r2': 0.909782283065834}, '199': {'valid': 40, 'total': 40, 'r2': 0.9690458111117053}}, 'stiffness_low': {'50': {'valid': 40, 'total': 40, 'r2': 0.7960378722777792}, '199': {'valid': 40, 'total': 40, 'r2': 0.733116125112161}}}
+
+lens_invariant_v1 s1024, validation response-selected [rollout](../results/lens_invariant_v1/s1024/rollout.json), boundary OLS10–50 and 10–199. {'node_low': {'50': {'valid': 40, 'total': 40, 'r2': 0.9526417145860446}, '199': {'valid': 40, 'total': 40, 'r2': 0.9631750390594156}}, 'stiffness_low': {'50': {'valid': 40, 'total': 40, 'r2': 0.7394573503516096}, '199': {'valid': 40, 'total': 40, 'r2': 0.704955342348665}}}
+
+### 2026-12-25 — Invariant encoder, matched checks and calibration recovery
+
+All three AE and MLP fits and all origin checks completed. Frozen development scores (seeds 123/456/1024, 40/40 per family per fit, node/stiffness, mean ± sample SD). Initial projection Pearson r with boundary p OLS10–50 .964±.049/.717±.270 vs prior edge .933±.040/.344±.132. AE reconstruction R² OLS10–50 .930±.022/.893±.009. Autonomous OLS10–199 R² .966±.003/.731±.024 vs prior .935±.013/.778±.021, paired truth parity <1e−9. No final-test access. [First fit](../results/lens_invariant_v1/capacity/edge2_s123/summary.json).
+
+The three standalone eval jobs failed on a calibration assertion, blocking engineering. [Recovery](../results/lens_invariant_v1/recovery/plan.json) PC danm-ub2-X870-GAMING-WIFI6 modular-network-simulator, wrapper 1918203, PID 1918204. Recheck the historical calibration with its original estimator and precision. Preserve double precision for physical scoring and all frozen fits, splits and designs.
+
+[Target verification](../results/lens_invariant_v1/s123/calibration_check.json) recovered node 70 exactly, historical −.64567590 versus physical double −.64561280. Same target and original 24-design [engineering plan](../results/lens_invariant_v1/s123/engineering/plan.json), lock 23ddd062, wrapper 1918327, PID 1918328, six low-priority workers. [Progress](../results/remote_jobs/lens_invariant_v1_engineering/run.log).
+
+lens_invariant_v1 s123 [AE reconstruction](../results/lens_invariant_v1/s123/reconstruction.json), [latent correlations](../results/lens_invariant_v1/s123/correlations.json). Development boundary OLS10–50 and 10–199. node_low {'50': {'valid': 40, 'total': 40, 'r2': 0.9476524060704643}, '199': {'valid': 40, 'total': 40, 'r2': 0.9680468211438003}} r0/r50 0.9912572099828718/0.9900648602579412 stiffness_low {'50': {'valid': 40, 'total': 40, 'r2': 0.9030348641639463}, '199': {'valid': 40, 'total': 40, 'r2': 0.9688896622987325}} r0/r50 0.9048897606037661/0.9644131187540544
+
+lens_invariant_v1 s456 [AE reconstruction](../results/lens_invariant_v1/s456/reconstruction.json), [latent correlations](../results/lens_invariant_v1/s456/correlations.json). Development boundary OLS10–50 and 10–199. node_low {'50': {'valid': 40, 'total': 40, 'r2': 0.905903378491876}, '199': {'valid': 40, 'total': 40, 'r2': 0.9618157059305734}} r0/r50 0.9928273270877331/0.9829786142197888 stiffness_low {'50': {'valid': 40, 'total': 40, 'r2': 0.8922295111331633}, '199': {'valid': 40, 'total': 40, 'r2': 0.9470971930772694}} r0/r50 0.83822277770184/0.9408522122226143
+
+lens_invariant_v1 s1024 [AE reconstruction](../results/lens_invariant_v1/s1024/reconstruction.json), [latent correlations](../results/lens_invariant_v1/s1024/correlations.json). Development boundary OLS10–50 and 10–199. node_low {'50': {'valid': 40, 'total': 40, 'r2': 0.9373445944731279}, '199': {'valid': 40, 'total': 40, 'r2': 0.9511025302386655}} r0/r50 0.9080255228719278/0.9862624390078795 stiffness_low {'50': {'valid': 40, 'total': 40, 'r2': 0.8846899641002615}, '199': {'valid': 40, 'total': 40, 'r2': 0.965192185645}} r0/r50 0.40733385637664987/0.926188997715924
+
+lens_invariant_v1 [paired AE and rollout three-seed means, sample SD and counts](../results/lens_invariant_v1/aggregate.json).
+
+Recovered [three-seed scores](../results/lens_invariant_v1/aggregate.json). AE reconstruction R² OLS10–199 node/stiffness .960±.009/.960±.012, 40/40 valid per family and fit. Mean per-fit median within-path r with compression .983/.977. Matched calibration-axis r at frame 199 against OLS10–50 p .985/.980.
+
+[Engineering interim](../results/lens_invariant_v1/s123/engineering/results.json), seed 123. Node family periodic position-only 3/3 valid, box p mean .3571 → −.1077 (mean reduction .4649), 3/3 negative versus previous periodic .1141, 0/3 negative. Checked sealed networks and recomputed box fits from LAMMPS lengths. Single seed, high-p development ranks 1–3 only.
+
+lens_invariant_v1 seed 123 engineering complete: [all endpoints](../results/lens_invariant_v1/s123/engineering/results.json), [summary](../results/lens_invariant_v1/s123/engineering/summary.json). Box p OLS10-50 primary; three development ranks per family, four arms, all endpoints reported.
+
+[Final engineering check](../results/lens_invariant_v1/s123/engineering/summary.json), seed 123, same high-p development ranks 1–3. All 24/24 sealed designs valid and box fits reproduced from compression.dat. Stiffness family 3/3 per arm. Mean p .3001 originally, .0367 prior periodic positions, −.0718 invariant periodic positions (3/3 negative, mean reduction .3719), −.0317 joint, .0454 fixed-side positions, .3206 springs only. Node family 3/3 per arm. Mean p .3571 originally, −.1077 periodic positions (3/3 negative, reduction .4649), −.0662 joint, .1020 fixed-side positions, .3662 springs only.
+
+### 2026-12-25 — Invariant AE40 rescored with manuscript estimators
+
+PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator, frozen seeds 123/456/1024, development 80–119 per family. [Endpoint and RMSE](../results/lens_invariant_v1/paper_check/scores.json) CPU 1920550, original frame 0 to 199 folded physical p, 40/40 valid per family per fit. Mean ± SD node/stiffness reconstruction R² .969±.005/.959±.015, autonomous .971±.003/.751±.024. Paper AE20 same IDs .963/.906 and .945/.635 (40/40), different training sets. AE40 MLP originally selected on validation OLS10–50. Detached sandbox launch invariant_paper_endpoint_v1 produced no worker log, recovered via remote.py exec.
+
+[Curvature](../results/lens_invariant_v1/paper_check/shape.json) calibrated 60–79, t0–20. Strain mixture wins vs mean template for coordinates 1/2, node then stiffness, 40/40 paired valid each. Seed 123 28/8 and 24/35, 456 21/8 and 13/33, 1024 27/34 and 31/23. Initial parity checks failed (source change during run, then max 1.914e−5 strain difference vs reloaded boundary computation). Used archived manuscript strain curves for this comparison. No new training or final-test access.
+
+### 2026-12-25 — Invariant LENS rollout queue
+
+PC danm-ub2-X870-GAMING-WIFI6 RTX 5090, modular-network-simulator, [lens_invariant_paper_v1](../results/lens_invariant_paper_v1/plan.json) 1922239/1922240 [log](../results/remote_jobs/lens_invariant_paper_v1/run.log). Serial unmasked 2D AE + residual MLP from scratch, node and relative spring motion, one initial frame, no temperature input. Paired low-T one and twenty per source (seeds 123/456/1024) validation 20–39, analysis 40–119. Mixed 60 per source plus seeds 786/2048, validation 60–99, paper analysis 100–199 against three-run mean strain. AE response-blind validation, MLP response-informed validation every two epochs. Frame 0–199 folded endpoint low T, OLS mixed. No new final-test access.
+
+Invariant paper [one_s123](../results/lens_invariant_paper_v1/one_s123/summary.json) physical p R², reconstruction node_low 0.07756920092823016 (80/80), stiffness_low -0.0687123701802248 (80/80) | rollout node_low 0.17230301868850018 (80/80), stiffness_low -0.013891401517565738 (80/80)
+
+Invariant paper [twenty_s123](../results/lens_invariant_paper_v1/twenty_s123/summary.json) physical p R², reconstruction node_low 0.9732443577612852 (80/80), stiffness_low 0.9490680365369687 (80/80) | rollout node_low 0.9423533044333529 (80/80), stiffness_low 0.8201420032371538 (80/80)
+
+### 2026-12-25 · Invariant LENS held-out engineering and paper checks
+
+PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator. [Protocol and sealed cases](../results/lens_invariant_fresh_v1/engineering/plan.json) SHA-256 771259130511dec8d3dee816743b05c253d30f964dcab5bfb0b891974af0da3c. Training and method-development holdouts previously evaluated with other methods. Seed 123 projection at frame 50 on 31/40 originals and [408 frozen single edits](../results/lens_invariant_fresh_v1/single/all_sealed.json) on 8/10 high originals. After controls and 11 dynamics fits, periodic position-only distance to initial node 70 on all 71 originals with AE40 seeds 123/456/1024, 150 cycles, plus 5 controls per high original and fit. Terminal design only. LAMMPS box OLS 10–50, 904298+ID, boundary sensitivity, all outcomes. Jobs in [remote_jobs](../results/remote_jobs/), prefix lens_invariant_fresh_: single_v1 1923940, sequence_v1 1924474, geometry_v1 1924478, stage_v1 1924937, scheduled design_v1 and export_v1. [Script snapshot](../results/lens_invariant_fresh_v1/stage/code/).
+
+Invariant paper [mixed_s123](../results/lens_invariant_paper_v1/mixed_s123/summary.json) physical p R², reconstruction node_mixed 0.8986934005714848 (100/100), stiffness_mixed 0.7211947000875034 (100/100) | rollout node_mixed 0.9401189057670001 (100/100), stiffness_mixed 0.7093728869138305 (100/100)
+
+First invariant fit 123 [matched comparison](../results/lens_invariant_fresh_v1/first_tables/gnn_lens_scores.csv) to three-run mixed mean, frame 199. LENS vs frozen GNN R² node 0.940 vs 0.520, stiffness 0.709 vs −0.320, each 100/100. [Box sensitivity](../results/lens_invariant_fresh_v1/first_tables/box_sensitivity.csv) same LENS forecasts 0.954 / 0.748 (100/100 each), low twenty 0.954 / 0.826 (80/80 each). Preliminary, remaining fits queued. Geometry seed 123 independently re-encoded all 71, max absolute latent discrepancy 1.54e−6.
+
+Invariant paper [one_s456](../results/lens_invariant_paper_v1/one_s456/summary.json) physical p R², reconstruction node_low 0.04639762807959591 (80/80), stiffness_low -0.17856939955535278 (80/80) | rollout node_low 0.09268012794359293 (80/80), stiffness_low -0.05634960023085411 (80/80)
+
+Invariant paper [twenty_s456](../results/lens_invariant_paper_v1/twenty_s456/summary.json) physical p R², reconstruction node_low 0.9709555017221159 (80/80), stiffness_low 0.9408793369026803 (80/80) | rollout node_low 0.960340924646237 (80/80), stiffness_low 0.8475596583029814 (80/80)
+
+Invariant AE40 seed 123 [geometry](../results/lens_invariant_fresh_v1/geometry/figure_data.json) r50 0.9939 node 31/31, 0.9733 stiffness 40/40. [Single-step checks](../results/lens_invariant_fresh_v1/single/completed.json) 408/408 valid.
+
+### 2026-12-25 · Reference transfer on 71 held-out networks
+
+PC danm-ub2-X870-GAMING-WIFI6, modular-network-simulator. [Frozen plan](../results/lens_reference_transfer_v1/plan.json) e02e5826, jobs lens_reference_transfer_v1 1927632/3 (6 workers), lens_reference_transfer_thermal_v1 1927747/8 (3), lens_reference_transfer_analysis_v1 1928005/6 (1). No new fitting or GPU competition. AE40 123/456/1024. Node calibration 60–79 boundary rank min/median-nearest/max gives 70/78/73, box p −.564917/−.174901/+.365204. Same three references for all 31 node + 40 stiffness originals, position-only terminal 150, reuse 213 sealed-plan low endpoints. No tuning. Low-target 10/50 matched prefixes seed123, compare within-network latent and box response gaps OLS10–50 and audit against 150 traces. [Analysis](../results/lens_reference_transfer_v1/analysis.json) includes matched vs permuted references, bootstrap by original. [Thermal](../results/lens_reference_transfer_v1/temperature.json) checks originals, unchanged low-target endpoints and 54 matched joint controls. Paired OLS boundary and box 0–199 at 1e−7 K 904298+ID and 2 K 5100181/6200213/7300249+ID. [Progress](../results/lens_reference_transfer_v1/progress.json). The first 15/15 states and 29/29 thermal baselines were valid, edits pending at 2 K.
+
+Invariant paper [mixed_s456](../results/lens_invariant_paper_v1/mixed_s456/summary.json) physical p R², reconstruction node_mixed 0.8522309397919688 (100/100), stiffness_mixed 0.7948922859605425 (100/100) | rollout node_mixed 0.9381919359526052 (100/100), stiffness_mixed 0.695070792147201 (100/100)
+
+Invariant paper [one_s1024](../results/lens_invariant_paper_v1/one_s1024/summary.json) physical p R², reconstruction node_low 0.0660084675036936 (80/80), stiffness_low -0.13839721402345728 (80/80) | rollout node_low 0.09124502747240415 (80/80), stiffness_low 0.02659687114787357 (80/80)
+
+Invariant paper [twenty_s1024](../results/lens_invariant_paper_v1/twenty_s1024/summary.json) physical p R², reconstruction node_low 0.968656588712608 (80/80), stiffness_low 0.9190603577127525 (80/80) | rollout node_low 0.9568059558747019 (80/80), stiffness_low 0.8133920921424482 (80/80)
+
+Invariant paper [mixed_s1024](../results/lens_invariant_paper_v1/mixed_s1024/summary.json) physical p R², reconstruction node_mixed 0.8836755971935472 (100/100), stiffness_mixed 0.7628015556838542 (100/100) | rollout node_mixed 0.9405105591040401 (100/100), stiffness_mixed 0.6370277377360345 (100/100)
+
+Invariant paper [mixed_s786](../results/lens_invariant_paper_v1/mixed_s786/summary.json) physical p R², reconstruction node_mixed 0.8934944214337769 (100/100), stiffness_mixed 0.7042271721625313 (100/100) | rollout node_mixed 0.92707675012582 (100/100), stiffness_mixed 0.6305579916070567 (100/100)
+
+### 2026-12-25 · Invariant trajectory replication and image certificate
+
+All three paired low-T fits independently rescored from frozen positions-derived p pairs (123/456/1024, 80/80 per family and fit, frame 199). Node/stiffness R² mean ± sample SD: one per family reconstruction .063±.016/−.129±.056 and rollout .119±.046/−.015±.041, twenty reconstruction .971±.002/.936±.016 and rollout .953±.010/.827±.018. One-trajectory mean absolute first-axis r .969/.936. [Scores](../results/lens_invariant_paper_v1/aggregate.json).
+
+Network 211 alone hit an overconservative image-range check before design. [Certificate](../results/lens_image_certificate_v1/certificate.json) b018836a, PC modular-network-simulator lens_image_certificate_v1 1931008, lens_image_certificate_merge_v1 1931145. Fixed-winding segment endpoints plus full .70 displacement allowance and double clearance span 16.755 × 17.945, below second periodic copy 24.463 on each axis. No change to images checked, collision tests, optimizer, seeds or terminal rule. Isolated verification node 211 3/3 primary valid, p originally −.5292, edited −.5454/−.5238/−.5685. Preserve failed preflight records and reconcile only that ID across core, target and temperature studies.
+
+Invariant paper [mixed_s2048](../results/lens_invariant_paper_v1/mixed_s2048/summary.json) physical p R², reconstruction node_mixed 0.8361928762283686 (100/100), stiffness_mixed 0.7733760073493324 (100/100) | rollout node_mixed 0.9180674243847531 (100/100), stiffness_mixed 0.6826062638602302 (100/100)
+
+[Network 211 certification recovery](../results/lens_image_certificate_v1/completed.json), pre-optimization extent bound only. Node position primary 3/3, auxiliary 8/8, paired replays 12/12. Source records preserved.
+
+### 2026-12-25 · First complete invariant target series and all mixed forecasts
+[Independent audit](../results/lens_image_certificate_v1/audit.py), PC, thermal mean at frame 199, mixed AE60 123/456/1024/786/2048. Reconstruction R² .873±.027 node / .751±.038 stiffness and rollout .933±.010 / .671±.035 (500/500 each, 100 unique each). Paired 493/500 node, 500/500 stiffness. LENS vs GNN R² .934 vs .258 / .671 vs .106, MAE .061 vs .194 / .097 vs .171. All 11 dynamics fits and horizon export complete.
+First invariant AE40 fit 123 only, 211 recovery included. All 71 low-target edits rechecked from LAMMPS box lengths, 30/31 and 39/40 reduced, mean reduction .290/.229, 15/15 and 25/26 positive originals converted. All 213 target outcomes valid, ordered low/mid/high 31/31 and 39/40. At 2 K, 91/93 and 46/120 edited trajectories valid, 29/31 and 4/40 complete triplicates. [Independent strict crossing check](../results/lens_image_certificate_v1/crossing_check.py) confirmed all 2 and 74 rejected trajectories had nonincident spring intersections at the flagged frame. No general thermal transfer claim. No changes to locked runs.
+
+### 2026-12-25 · All 213 primary low-target designs verified
+[Raw seal and box audit](../results/lens_image_certificate_v1/audit.py), AE40 123/456/1024 fixed, 211 certification recovery included. All 93/93 node and 120/120 stiffness position edits valid OLS10–50. Mean reductions over 3 fits .224±.066 and .092±.118. Per fit .290/.225/.158 and .229/.022/.027. Averaging paired changes within each original, 30/31 and 35/40 decreased, 29/31 and 26/40 decreased in every fit. On the preselected high-p subsets 24/24 and 30/30 decreased, mean reduction .348±.102 and .174±.156. Complete node-family 2 K replays 277/279 valid, 91/93 complete triplicates with 87 decreases. Other comparisons still running.
+
+### 2026-12-25 · All target and temperature outcomes, control directions ongoing
+[Independent paired audit](../results/lens_image_certificate_v1/transfer_audit.json) includes isolated 211 certification recovery. All 639 terminal position edits and 142 prefixes valid, 71/71 optimizer traces matched. Low/middle/high ordered p in 89/93 node and 67/120 stiffness design triples. Across all three fits a consistent ordering holds for 27/31 and 1/40 unique networks, respectively. Mean matched vs shuffled absolute target errors .210 vs .426 and .351 vs .394. Seed 123 low-reference progress: smaller latent distances accompany smaller box response gaps in 30/31 and 39/40 (positive rank r), yet final absolute p gaps average .244 and .411. First-fit result only.
+All 1,352 thermal study cases audited, 1,238 valid. All 114 invalid 2 K trajectories independently confirmed nonincident spring crossings. Position-only 277/279 and 254/360 hot runs valid. Complete triplicates for 91/93 node designs (87 lowered p at both temperatures) and 65/120 stiffness designs (48 decreased at 2 K, 44 decreased at both temperatures). Joint high subset 6 additional stiffness failures. Do not infer reliable thermal transfer across both families.
+
+Invariant [engineered designs](../results/lens_invariant_fresh_v1/engineering/summary.json) 480/483 valid, all endpoints including failures saved. Primary all 71 position-only across three seeds. Paired controls on 18 high-p originals.
+
+Reference transfer [target comparisons](../results/lens_reference_transfer_v1/analysis.json) 770/781 verified states incl. 213 reused low endpoints and 142 prefixes. [Temperature](../results/lens_reference_transfer_v1/temperature.json) 1226/1352 valid physical runs. [Prefix audit](../results/lens_reference_transfer_v1/prefix_check.json) 70/71 complete and matched.
+
+[Reconciled node 211 technical recovery](../results/lens_image_certificate_v1/verified/completed.json). 483/483 core, 781/781 reference states, 1238/1352 thermal runs. Pre-optimization guard exceptions preserved separately.
+
+Invariant paper [staged figure and table hashes](../results/lens_invariant_fresh_v1/stage/ready.json), [per-source scores](../results/lens_invariant_fresh_v1/stage/source_data/figure_data/invariant_tables/source_aggregate.csv), [sensitivity to box readout](../results/lens_invariant_fresh_v1/stage/source_data/figure_data/invariant_tables/box_sensitivity.csv).
+
+### 2026-12-25 · Invariant LENS manuscript verification complete
+All 12 detached jobs exited successfully. [Final audit](../results/lens_invariant_fresh_v1/stage/draft/validate_series.py) verified 11 dynamics fits (3,920 per-network records, 1,000 GNN pairs) and all 483/483 sealed designs after node 211 certification. For the high-response subset, position-only mean box reductions were .348/.174 vs reversed −.029/.010, +90° .065/.069 and −90° .070/.051 (node 24/24, stiffness 30/30 per arm). All 408 single perturbations valid. [Reconciled transfer](../results/lens_image_certificate_v1/verified/transfer/analysis.json) and [thermal data](../results/lens_image_certificate_v1/verified/transfer/temperature.json) agree with the independent audit. The dedicated manuscript was rebuilt locally with the 71-network analysis, crossing failures and target limitations included.
+
+### 2026-12-25 · Stiffness-family reference swap
+[lens_stiffness_reference_v1](../results/remote_jobs/lens_stiffness_reference_v1/receipt.json), [frozen plan](../results/lens_stiffness_reference_v1/plan.json) 7d1463fb3cc519ebd5ec187f88ac39bdff5d443482a9f95f0fa2b6ad5588efb3. Lowest boundary p among stiffness calibration IDs 60–79 is ID 72 (box p −.296 vs node 70 −.565). Frozen AE40 seeds 456, 1024, 123. Same 10 stiffness and 8 node high-p originals, 150-cycle position, joint and spring edits with box OLS10–50 verification. 162 matched cases, exploratory comparison of two exemplars with different responses. No interim selection.
+
+[lens_stiffness_reference_v1 completed](../results/lens_stiffness_reference_v1/completed.json), plan 7d1463fb3cc519ebd5ec187f88ac39bdff5d443482a9f95f0fa2b6ad5588efb3. Mean box p reductions vs node reference 70, matched cases, valid/total:
+- stiffness_low_periodic_positions 30/30, 0.0391 vs 0.1735, 0 negative
+- stiffness_low_periodic_joint 30/30, 0.0336 vs 0.1317, 0 negative
+- stiffness_low_springs 30/30, -0.0234 vs -0.0200, 0 negative
+- node_low_periodic_positions 24/24, 0.0663 vs 0.3480, 0 negative
+- node_low_periodic_joint 24/24, 0.0465 vs 0.2716, 0 negative
+- node_low_springs 24/24, -0.0032 vs -0.0031, 0 negative
+- lens_size_design_v1 n40_node_low_high 24/24, mean reduction 0.3480 ± 0.1015.
+- lens_size_design_v1 n40_node_low_all 93/93, mean reduction 0.2242 ± 0.0658.
+- lens_size_design_v1 n40_stiffness_low_high 30/30, mean reduction 0.1735 ± 0.1557.
+- lens_size_design_v1 n40_stiffness_low_all 120/120, mean reduction 0.0924 ± 0.1179.
+
+### 2026-12-25 · Invariant LENS engineering by number of training networks
+[Design plan](../results/lens_size_v1/design/plan.json) 31856fa5119f805254c9e2b429a3cd81312064c778fcc7c15d134f0f1a8fa115, lens_size_design_v1 PID 1965466. [Live metrics](../results/lens_size_v1/design/summary.json). Same 71 inputs, high-p 8+10 first, node reference 70, 150-step position-only box OLS10–50, seeds 123/456/1024. One 500-frame trajectory per training network. AE1/20 checkpoints reused, AE40 reuses all 213 sealed outcomes (different validation IDs and feature scales). AE5/10 use same nested training and validation as AE20 via lens_size_queue_v1 → lens_size_fit_v1 when PC GPU free. Exploratory learning curve across training sizes, no selection by measured designs.
+
+AE1 seed 123, high-p node positions 8/8 valid, 8/8 positive to negative, mean box reduction .39485. Verified all eight seals and independently recomputed OLS10–50 from compression.dat. Interim only, remaining seeds and stiffness in progress. [GPU dispatch](../results/lens_size_v1/fit_queue.json) waiting for availability.
+- lens_size_design_v1 n1_node_low_high 24/24, mean reduction 0.3795 ± 0.0136.
+
+### 2026-12-25 · AE1 only
+User stopped the size comparison. Both lens_size_queue_v1 and lens_size_design_v1 exited by request. No new GPU fits started. Five completed AE20 cases and all partial files preserved. [lens_one_only_v1](../results/lens_size_v1/one/resume.json) retains the frozen AE1 plans on the same 71 networks with seeds 123/456/1024. Reuse 51 verified cases, repeat verification only for sealed stiffness 219 seed 1024, restart unsealed 231 and 237 seed 1024 from originals and continue remaining AE1 cases.
+- lens_one_only_v1 n1_node_low_high 24/24, mean reduction 0.3795 ± 0.0136, 20 conversions.
+- lens_one_only_v1 n1_stiffness_low_high 30/30, mean reduction 0.4532 ± 0.0049, 29 conversions.
+
+### 2026-12-25 · AE1 high-p geometry and linear response
+[Saved design audit](../results/lens_size_v1/one/geometry_high_54.json), [local constraints](../results/lens_size_v1/one/local_response_high.json), [ID 228](../results/lens_size_v1/one/local_response_228.json). Post hoc CPU analysis of lens_one_only_v1, all 24/24 node and 30/30 stiffness high-p designs (3 fits × 8/10 originals). Box p fit 10–50 negative 20/24 and 29/30, endpoint 0–50 negative 16/24 and 27/30. Unchanged k and connectivity, more nodes with incident angular gaps >180° in all 54. In stress-free linear response, constraining these nodes to affine motion raised p more than the mean of 100 degree-matched sets in 22/24 and 30/30 designs, 7/8 and 10/10 topologies averaging fits. ID 228 seed 123 free −.039, 14 sites constrained +.057, random mean +.007 (500 draws, seed 20261225). Exploratory diagnostic, no model or design selection.
+
+### 2026-12-25 · AE1 stiffness-only edits
+[lens_one_springs_v1](../results/remote_jobs/lens_one_springs_v1/receipt.json) PID 1970023, [plan](../results/lens_size_v1/one_springs/plan.json) 441c46314c8568181bf0ddba502aa753754ed6cbaca2c2d0d3bf634c96793c7b. Same initial structures, frozen invariant AE1 fits 123/456/1024, reference node 70 and final box p OLS10–50 as lens_one_only_v1. All positions fixed, total K fixed, each spring 0.5–2× its original coefficient, max 150 steps. High 8+10 first, then full 31+40. [Summary](../results/lens_size_v1/one_springs/summary.json).
+- lens_one_springs_v1 n1_node_low_high 24/24, mean reduction 0.0011 ± 0.0029, 0 conversions.
+- lens_one_springs_v1 n1_stiffness_low_high 30/30, mean reduction -0.0089 ± 0.0029, 0 conversions.
+
+### 2026-12-25 · AE1 wider spring bounds
+[lens_one_wide_springs_v1](../results/remote_jobs/lens_one_wide_springs_v1/receipt.json) PID 1971377, [plan](../results/lens_size_v1/one_wide_springs/plan.json) 6f972740848cf1f903d43d09f2cb4608415cfa36096d13c80f7fe84ed2661d92. Paired with lens_one_springs_v1 on the same originals, AE1 seeds 123/456/1024 and node reference 70. Stiffness only, ratios 0.001–5× at fixed total K, 150 steps maximum. Both bounds change together. Box p OLS10–50, high 8+10 first then all 31+40. [Summary](../results/lens_size_v1/one_wide_springs/summary.json).
+- First paired checks (seed 123, 1/1 valid per family). Node 228 box p 0.37464 → 0.38782, latent distance reduced 98.9%. Stiffness 217 box p 0.35628 → 0.20494, distance reduced 29.6%, 348/521 springs below 1% and 26/521 at 5×. No change to plan.
+- First complete high-p fit, seed 123. Node 8/8 valid, stiffness 10/10 valid. Mean p reductions wide 0.0316/0.0560 (6/8 and 7/10 lower, no conversions), narrow 0.0045/−0.0119, position-only 0.3949/0.4477. Mean fraction of latent distance closed with wide spring bounds 98.9%/29.3%.
+- lens_one_only_v1 n1_node_low_all 93/93, mean reduction 0.2343 ± 0.0078, 41 conversions.
+- lens_one_wide_springs_v1 n1_node_low_high 24/24, mean reduction 0.0103 ± 0.0184, 0 conversions.
+- lens_one_wide_springs_v1 n1_stiffness_low_high 30/30, mean reduction 0.0118 ± 0.0393, 0 conversions.
+
+### 2026-12-25 · AE1 stiffness edits informed by length
+Stored coefficients audit, all 31/31 node originals kℓ≈1 (within-network CV <6e−7), 40/40 stiffness originals mean CV .405. High-p subset (8/10) original mean CV <5e−7/.092, after wide spring edits seed 123 .909/1.685. [lens_one_length_springs_v1](../results/remote_jobs/lens_one_length_springs_v1/receipt.json) PID 1974631, [plan](../results/lens_size_v1/one_length_springs/plan.json) 9e38f62375659c2b7521392bd80ec8bfa03c55bad2e263f6d3580939c6f54971. Exploratory high-p 8+10 previously evaluated originals × AE1 fits 123/456/1024 × three methods. Fixed positions, rest lengths, sum K, 0.001–5×. Transfer inverse virtual lengths of all matching frozen ML position edits, preserve K totals within length deciles, or penalize kℓ changes during latent descent. Node target 70, terminal designs only, box p OLS10–50. [Summary](../results/lens_size_v1/one_length_springs/summary.json).
+- lens_one_springs_v1 post-run audit, 213/213 valid, 2 ratio flags at 1e-7. n1_node_low_all 93/93 mean p reduction 0.0054 ± 0.0046. n1_stiffness_low_all 120/120 mean p reduction -0.0338 ± 0.0055.
+- [Spring export audit](../results/lens_size_v1/spring_export_audit/plan.json), lens_spring_export_audit_v1 PID 1975329. Earlier baseline aggregation stopped at 116 despite preserved individual endpoints. For each ratio verify the literal 10-decimal coefficient vs the exact sealed design, including exporter tolerance 5.1e−11 and unrounded bounds. The narrow run's two relative ratio flags were both stiffness 207 (K min .000381). No new optimization or verification simulations. [Narrow](../results/lens_size_v1/spring_export_audit/one_springs.json), [wide](../results/lens_size_v1/spring_export_audit/one_wide_springs.json).
+- lens_one_length_springs_v1, first pair seed 123 valid 1/1 per method per family. Node 228 / stiffness 217 p reductions: inverse map −.0197/−.0208, deciles .0215/.1712, soft penalty .0516/−.0020. All other designs fixed in advance.
+- lens_one_wide_springs_v1 post-run audit, 213/213 valid, 2 ratio flags at 1e-7. n1_node_low_all 93/93 mean p reduction 0.0100 ± 0.0123. n1_stiffness_low_all 120/120 mean p reduction -0.1311 ± 0.0137.
+- lens_one_only_v1 n1_stiffness_low_all 120/120, mean reduction 0.3136 ± 0.0066, 77 conversions.
+
+### 2026-12-25 · One trajectory per family, high p at 2 K
+[lens_one_hot_v1](../results/remote_jobs/lens_one_hot_v1/receipt.json) PID 1977780, [plan](../results/lens_size_v1/one_hot/plan.json) 222569ad1e4d18cc2c2eaf2f1e36788946e32a70b4431b95cf892ad9095deea0. [Screen](../results/lens_size_v1/one_hot/screen.json) on three original 2 K runs, mean box p >.25, 8+8 of 31+40. Independent paired repeats 8100311/8200337/8300377+ID at 2 K. Replay all AE1 fits 123/456/1024, node 70 target, position-only primary, wide springs and three length-informed methods. Nine new spring designs for node 223, rest reused. OLS box p 0–199, boundary secondary. Require all three valid pairs and no crossings. [Live outcomes](../results/lens_size_v1/one_hot/summary.json).
+- lens_one_length_springs_v1 length_map n1_node_low_high 24/24, mean p reduction -0.0149 ± 0.0009, 0 conversions.
+- lens_one_length_springs_v1 deciles n1_node_low_high 24/24, mean p reduction 0.0217 ± 0.0395, 0 conversions.
+- lens_one_length_springs_v1 soft_kl n1_node_low_high 24/24, mean p reduction 0.0139 ± 0.0244, 0 conversions.
+- First 2 K matched position checks, fit 123. Node 228 (3/3 pairs) p .3999 → .0772. Stiffness 217 (1/3 pairs) excluded from mean, geometry violations at frames 191 and 26 in the first two edited repeats. No replacement.
+- lens_one_length_springs_v1 length_map n1_stiffness_low_high 30/30, mean p reduction -0.0164 ± 0.0009, 0 conversions.
+- lens_one_length_springs_v1 deciles n1_stiffness_low_high 30/30, mean p reduction 0.0433 ± 0.0377, 0 conversions.
+- lens_one_length_springs_v1 soft_kl n1_stiffness_low_high 30/30, mean p reduction 0.0000 ± 0.0003, 0 conversions.
+- lens_one_hot_v1 positions_node_low 24/24 complete paired triplicates, mean Δp (original minus edited) 0.3564, 16 conversions.
+- lens_one_hot_v1 positions_stiffness_low 0/24 complete paired triplicates, no valid triplicates.
+- lens_one_hot_v1 wide_node_low 24/24 complete paired triplicates, mean Δp (original minus edited) -0.0062, 0 conversions.
+- lens_one_hot_v1 wide_stiffness_low 21/24 complete paired triplicates, mean Δp (original minus edited) -0.1902, 0 conversions.
+- lens_one_hot_v1 deciles_node_low 24/24 complete paired triplicates, mean Δp (original minus edited) 0.0277, 0 conversions.
+- lens_one_hot_v1 deciles_stiffness_low 20/24 complete paired triplicates, mean Δp (original minus edited) 0.0113, 2 conversions.
+- lens_one_hot_v1 soft_kl_node_low 23/24 complete paired triplicates, mean Δp (original minus edited) 0.0225, 0 conversions.
+- lens_one_hot_v1 soft_kl_stiffness_low 24/24 complete paired triplicates, mean Δp (original minus edited) -0.0023, 0 conversions.
+- lens_one_hot_v1 length_map_node_low 24/24 complete paired triplicates, mean Δp (original minus edited) -0.0168, 0 conversions.
+- lens_one_hot_v1 length_map_stiffness_low 24/24 complete paired triplicates, mean Δp (original minus edited) -0.0075, 0 conversions.
+- Completed 699/768 valid, all 48 original trajectories valid. Position edits at 2 K, node family 72/72 valid, mean p .3131 → −.0433, reduction .3564 ± .0148 across fits, all 24 lower, 5/8 networks negative on all fits. Stiffness family 12/72 valid with 60 geometry failures, zero complete triplicates. Remaining nine invalid trajectories failed the compression criterion in spring-only arms. [All case records](../results/lens_size_v1/one_hot/results.json).
+
+### 2026-12-25 · Small supervised static MLP at 1e−7 K
+[Fit](../results/lens_size_v1/static_mlp_low/plan.json) lens_static_mlp_low_cpu_v1 PID 1982768, one PC CPU thread after GPU submission was blocked by active shared jobs. Standalone response-supervised baseline, no changes to LENS. Within each family shuffle sorted cohort with Random(123), 10 train, 5 validation, rest test. Box p OLS10–50. [Validation](../results/lens_size_v1/static_mlp_low/selection.json) chose mean L and SD(K), 8 tanh units, over 6 inputs in both. Seeds 123/456/1024 [test](../results/lens_size_v1/static_mlp_low/test.json) R² mean±SD node .99005±.00065, stiffness .93862±.00111, 16/16 and 25/25 networks per fit. Mean-prediction R² .9901/.9393, MAE .0214/.0354.
+[Engineering](../results/lens_size_v1/static_mlp_low/engineering/plan.json) lens_static_mlp_low_design_v1 PID 1983104 seal ea1dd2dbf89ee35eaf082f31ee721b36dc3056f6d622853e19c1e1a6936dba69. Five high-p test originals per source, 40 cycles maximum, position, stiffness and joint descent toward predicted p ≤−.30. Terminal frozen graphs only. [Results](../results/lens_size_v1/static_mlp_low/engineering/summary.json).
+- Descriptive check on MLP test originals, Pearson r with low-T p for mean rest length and SD(K) respectively. Node 16/16 −.993 and −.973, stiffness 25/25 +.038 and −.968. First four completed node position edits (205,208,210,213) increased mean rest length 14.8–19.6% at fixed K, all changed sign. No outcome used for selection.
+- lens_static_mlp_low_design_v1 node_low_springs 5/5, mean reduction -0.0057, 2 lower, 0 converted.
+- lens_static_mlp_low_design_v1 node_low_joint 5/5, mean reduction 0.3619, 5 lower, 4 converted.
+- lens_static_mlp_low_design_v1 node_low_positions 5/5, mean reduction 0.5024, 5 lower, 5 converted.
+- lens_static_mlp_low_design_v1 stiffness_low_springs 5/5, mean reduction 0.0286, 3 lower, 0 converted.
+- lens_static_mlp_low_design_v1 stiffness_low_joint 5/5, mean reduction -0.0402, 1 lower, 0 converted.
+- lens_static_mlp_low_design_v1 stiffness_low_positions 5/5, mean reduction -0.0735, 0 lower, 0 converted.
+
+### 2026-12-25 · Raw periodic graph MLP
+[lens_raw_pool_low_v1](../results/remote_jobs/lens_raw_pool_low_v1/receipt.json) PID 1984307 [plan](../results/lens_size_v1/raw_pool_low/plan.json) f6f6ec23d09f43589684d310518205dd783e37d87ef3a60d9da0d8e1c7a62abb. PC single CPU thread while GPU occupied. Matched low-T supervised split, training and validation rule as static MLP. Directed periodic offsets and K only, learned 12-channel edge map, sum at nodes, 8-channel node map, mean and linear head. [Test](../results/lens_size_v1/raw_pool_low/test.json), seeds 123/456/1024: node 16/16 each, R² .9877±.0036, stiffness 25/25 .8630±.0049. Ensemble R² .9887/.8646, MAE .0275/.0477.
+[lens_raw_pool_low_design_v1](../results/remote_jobs/lens_raw_pool_low_design_v1/receipt.json) PID 1984352, [plan](../results/lens_size_v1/raw_pool_low/engineering/plan.json) 23ce2e2a94f52c77d57d4e75cd484ee8463b0514edb587cb07618d49ab82befd. Same high-p five test originals per family, 40 cycles toward predicted p ≤−.30 for positions, stiffness, joint. Freeze before physical box p OLS10–50. [Summary](../results/lens_size_v1/raw_pool_low/engineering/summary.json).
+- lens_raw_pool_low_design_v1 node_low_springs 5/5, mean reduction 0.0007, 3 lower, 0 converted.
+- lens_raw_pool_low_design_v1 node_low_joint 5/5, mean reduction 0.0696, 5 lower, 0 converted.
+- lens_raw_pool_low_design_v1 node_low_positions 5/5, mean reduction 0.3601, 5 lower, 5 converted.
+- lens_raw_pool_low_design_v1 stiffness_low_springs 5/5, mean reduction -0.0183, 0 lower, 0 converted.
+- lens_raw_pool_low_design_v1 stiffness_low_positions 5/5, mean reduction 0.2713, 5 lower, 2 converted.
+- lens_raw_pool_few_v1 node_low_n10 1 subsets, 16/16 valid per fit. Mean ensemble R² 0.9831, median 0.9831, MAE 0.0340. Seed R² 0.9806 ± 0.0084.
+- lens_raw_pool_few_v1 stiffness_low_n10 1 subsets, 25/25 valid per fit. Mean ensemble R² 0.9136, median 0.9136, MAE 0.0406. Seed R² 0.9069 ± 0.0464.
+- lens_raw_pool_few_v1 node_low_n1 10 subsets, 16/16 valid per fit. Mean ensemble R² -0.5906, median -0.4461, MAE 0.3119. Seed R² -0.5936 ± 0.1187.
+- lens_raw_pool_few_v1 stiffness_low_n1 10 subsets, 25/25 valid per fit. Mean ensemble R² -2.5214, median -3.1571, MAE 0.2726. Seed R² -2.6136 ± 0.9516.
+
+### 2026-12-25 · One or two labelled networks for the pooled static MLP
+[lens_raw_pool_few_v1](../results/remote_jobs/lens_raw_pool_few_v1/receipt.json) PID 1985308, [plan](../results/lens_size_v1/raw_pool_few/plan.json) 240f1627f0a9bd456f45c3d7eda78dd56ba62b734be078fc2df74b69e6b59a04. One CPU worker on PC while GPU busy. Same 10 training candidates and 16/25 test graphs per source as raw pool. All 10 singles, 45 pairs, 10 together × 123/456/1024. Low-T box p OLS10–50. Fixed 300 epochs, unscaled labels, no validation or test selection. Mean of subset R² values, mean training label control. [Summary](../results/lens_size_v1/raw_pool_few/summary.json).
+- lens_raw_pool_few_v1 node_low_n2 45 subsets, 16/16 valid per fit. Mean ensemble R² 0.6574, median 0.8475, MAE 0.1172. Seed R² 0.6389 ± 0.0725.
+- lens_raw_pool_few_v1 stiffness_low_n2 45 subsets, 25/25 valid per fit. Mean ensemble R² -0.5854, median 0.5999, MAE 0.1414. Seed R² -0.6981 ± 0.2560.
+- All 336 checkpoints and results verified. Exploratory breakdown for opposite-sign label pairs vs same-sign pairs: node median test R² .907 (25) vs .591 (20), stiffness .736 (24) vs .484 (21). No singleton produced positive ensemble test R². No model choice from these results.
+- lens_raw_pool_low_design_v1 stiffness_low_joint 5/5, mean reduction 0.2117, 5 lower, 0 converted.
+
+### 2026-12-25 · Matched 40-cycle AE1 and raw pooled MLP position edits
+[lens_raw_pool_matched_v1](../results/remote_jobs/lens_raw_pool_matched_v1/receipt.json) PID 1986024, [plan](../results/lens_size_v1/raw_pool_matched/plan.json) 911b25b6f6635fad4d3914d58c9578d39ec569d1474e4ed3b59d4b26d1a81e96. PC CPU with shared GPU occupied. Same low-T high-p ten test networks node 205/208/210/213/219 and stiffness 200/212/213/217/237. AE1 target 70, three individual designs, vs gradients of mean predictions of pooled MLP seeds 123/456/1024. MLP2/5 nested prefixes of MLP10 shuffle, same 5 additional validation labels per source, same test 16/25. Compare 40-cycle position-only caps, same K and paired box p OLS10–50. Reuse MLP10 and 15 early-stopped AE1 node endpoints. AE1 original 150-cycle budget reductions .3630/.4363 on those ten networks, 15/15 valid per family. [Results](../results/lens_size_v1/raw_pool_matched/summary.json).
+- Matched MLP2/5 test, all 16/16 node and 25/25 stiffness per fit. Ensemble R² node .8241/.9683, stiffness .9038/.8188. Mean±SD over 3 fits node .8174±.0542/.9637±.0103, stiffness .9029±.0067/.8100±.0062. [MLP2](../results/lens_size_v1/raw_pool_matched/mlp2/test.json), [MLP5](../results/lens_size_v1/raw_pool_matched/mlp5/test.json). These nested fits use five validation labels, unlike the earlier all-pairs fixed schedule.
+- lens_raw_pool_matched_v1 ae1_node_low 15/15, mean reduction 0.3630, 13 converted.
+- lens_raw_pool_matched_v1 mlp10_node_low 5/5, mean reduction 0.3601, 5 converted.
+- lens_raw_pool_matched_v1 mlp10_stiffness_low 5/5, mean reduction 0.2713, 2 converted.
+- lens_raw_pool_matched_v1 mlp2_node_low 5/5, mean reduction 0.4655, 5 converted.
+- lens_raw_pool_matched_v1 mlp5_node_low 5/5, mean reduction 0.4173, 5 converted.
+- [Matched table](../results/lens_size_v1/raw_pool_matched/comparison.md) generated by [lens_raw_pool_matched_report_v1](../results/remote_jobs/lens_raw_pool_matched_report_v1/receipt.json) PID 1986266. For every valid endpoint verify the original hash, edit and response seals, unchanged stiffness, MLP prediction parity or AE1 trace prefix where applicable, and OLS10–50 from the saved box dimensions.
+- lens_raw_pool_matched_v1 mlp2_stiffness_low 5/5, mean reduction 0.2843, 1 converted.
+- lens_raw_pool_matched_v1 mlp5_stiffness_low 5/5, mean reduction 0.2176, 0 converted.
+- lens_raw_pool_matched_v1 ae1_stiffness_low 15/15, mean reduction 0.4331, 14 converted.
+
+### 2026-12-25 · Frozen raw MLP on all unused low-T originals
+[lens_raw_pool_extend_v1](../results/remote_jobs/lens_raw_pool_extend_v1/receipt.json) PID 1986579 [plan](../results/lens_size_v1/raw_pool_extend/plan.json) 08af04bd47edbc555188a88ed702275008a20edf9ebc08cbeb452b1d6124b649. [Prediction](../results/lens_size_v1/raw_pool_extend/prediction.json) prior MLP2/5/10 fits 123/456/1024 at 1e-7 K, box OLS10–50, excludes each training subset and all validation IDs. Ensemble R² node .8254/.9599/.9887 (24/24,21/21,16/16), stiffness .8825/.8455/.8646 (33/33,30/30,25/25). Per-seed mean±SD node .8193±.0505/.9549±.0086/.9877±.0036, stiffness .8816±.0048/.8369±.0072/.8630±.0049. Common test 16/25. [Live report](../results/lens_size_v1/raw_pool_extend/comparison.md), same position-only optimization as matched, 93 additional edits over remaining 11/20 and 30 reused high-p edits.
+- lens_raw_pool_extend_v1 mlp2_node_low_remaining 11/11, mean reduction 0.1944, 8 lower, 4/4 converted.
+- lens_raw_pool_extend_v1 mlp2_node_low_common 16/16, mean reduction 0.2791, 13 lower, 9/9 converted.
+- lens_raw_pool_extend_v1 mlp10_node_low_remaining 11/11, mean reduction 0.0772, 5 lower, 4/4 converted.
+- lens_raw_pool_extend_v1 mlp10_node_low_common 16/16, mean reduction 0.1656, 10 lower, 9/9 converted.
+- lens_raw_pool_extend_v1 mlp5_node_low_remaining 11/11, mean reduction 0.1323, 5 lower, 4/4 converted.
+- lens_raw_pool_extend_v1 mlp5_node_low_common 16/16, mean reduction 0.2214, 10 lower, 9/9 converted.
+- lens_raw_pool_extend_v1 mlp2_stiffness_low_remaining 20/20, mean reduction 0.0210, 13 lower, 10/10 converted.
+- lens_raw_pool_extend_v1 mlp2_stiffness_low_common 25/25, mean reduction 0.0736, 18 lower, 11/15 converted.
+- lens_raw_pool_extend_v1 mlp10_stiffness_low_remaining 20/20, mean reduction -0.0067, 10 lower, 9/10 converted.
+- lens_raw_pool_extend_v1 mlp10_stiffness_low_common 25/25, mean reduction 0.0489, 15 lower, 11/15 converted.
+- lens_raw_pool_extend_v1 mlp5_stiffness_low_remaining 20/20, mean reduction 0.0338, 13 lower, 9/10 converted.
+- lens_raw_pool_extend_v1 mlp5_stiffness_low_common 25/25, mean reduction 0.0706, 18 lower, 9/15 converted.
+
+### 2026-12-25 · MLP2 trained exclusively on p > .1
+[lens_raw_pool_positive_pairs_v1](../results/remote_jobs/lens_raw_pool_positive_pairs_v1/receipt.json) PID 1989070, [plan](../results/lens_size_v1/raw_pool_positive_pairs/plan.json) c4a106733c31d3f2dfab8f71aaf64af16be19938aa0eff63a13d8f5b48b4f305. Reused all 6 eligible pairs per family from lens_raw_pool_few_v1, 300 fixed epochs, seeds 123/456/1024, no validation labels. [Prediction audit](../results/lens_size_v1/raw_pool_positive_pairs/prediction.json) verified 16/16 and 25/25 per fit. Mean pair ensemble R² .1667/−.5877, Pearson .9757/.7669; negative signs recovered 23/42 and 0/60 pair-by-network predictions. Across seeds mean pair R² .1454±.1896/−.7515±.8122. [Physical test](../results/lens_size_v1/raw_pool_positive_pairs/summary.json) position-only 40 cycles as in matched, same five high-p networks per family × 6 pairs, 1e−7 K box OLS10–50.
+- lens_raw_pool_positive_pairs_v1 node_low 30/30 designs (6 pairs × 5 originals), mean reduction 0.3652, 30 lower, 22 converted.
+- lens_raw_pool_positive_pairs_v1 stiffness_low 30/30 designs (6 pairs × 5 originals), mean reduction 0.3396, 30 lower, 24 converted.

@@ -1,0 +1,55 @@
+{
+  "job": "lens_wide_v1",
+  "seed": 123,
+  "workers": 8,
+  "sources": [
+    "stiffness_low"
+  ],
+  "ids": [
+    80,
+    119
+  ],
+  "modes": [
+    "initial",
+    "observed",
+    "rollout"
+  ],
+  "edits": [
+    "both",
+    "x",
+    "k"
+  ],
+  "percent": [
+    100,
+    10,
+    50
+  ],
+  "rates": [
+    0.05,
+    0.005,
+    0.1,
+    0.02
+  ],
+  "steps": [
+    1,
+    5,
+    20,
+    40
+  ],
+  "ae": "5dc61c89b5b8226acda4e16e0fb2b1cc63d8299a6d0559a34d59ffbab188e417",
+  "propagator": "6afd7f4492460119c5d05b65a907a2cf772d241c2b55b11e38b6f53d001200e1",
+  "cohort": "Exploratory paired sweep on all 40 original stiffness-optimized networks, IDs 80-119. Frozen AE40 seed 123 trained on 0-19 and 40-59 per source. MLP epoch 20 selected on autonomous physical boundary p OLS10-50 validation IDs 20-39. Calibration IDs 60-79. No reserved test.",
+  "objectives": "Initial: ascend frame-zero z along original node calibration pair 73 to 70. Observed: descend d50 dot (z50-z0), holding original displacements fixed. Rollout: descend d50 dot (predicted z50-z0) with derivatives through the edited initial encoding, mean reference context and 50 autonomous steps. Both d50 objectives use the frozen stiffness high-minus-low five-centroid unit axis. These are response-calibrated directions, not direct predictions of p. No target response or simulation in optimization.",
+  "matrix": "Cross all three objectives, edits, percentages and rates with relaxed geometry. K-only has no geometry changes. Also run standard geometry for position-only and joint at 5% step, 10% and 100% participation, for all objectives. 120 blocks x 40 originals x four checkpoints. All planned in advance. No result-dependent changes, no ranking or restarts.",
+  "steps_rule": "Each path starts from the physical original. Select top ceil(percent*N/100) free nodes and/or springs by original gradient norm or absolute value with stable ties. Keep that subset for the path. Recompute gradients after each update. Divide node gradient by largest selected Euclidean norm and K gradient by largest selected absolute value separately. Maximum increments are rate times original mean rest length and rate times original mean stiffness. Joint gradients evaluated at same pre-step state. K projected onto [0,infinity), reversible zero. Preserve topology, angles, box, boundary and reset incident rest lengths. If position step blocked in joint, hold positions for that step and still apply K. For position-only declare that endpoint and subsequent ones failed if no feasible position step. Zero gradient gives zero increment. No latent stopping or response feedback.",
+  "geometry": "Original bounds 0.25-1.75 times initial spring lengths using lens_length_hold_v1. Relaxed bounds 0.1-2.5 with 20% of standard model separation and pair clearance margins. No physical crossings, overlap or periodic winding changes. Local holds, unrenormalized, up to four planar repairs, step factors 1 to 1/16.",
+  "verification": "Hash all endpoints in each block before any verification in that block. Identical network and script hashes with same original and simulator can reuse frozen verification. LAMMPS at 1e-7 K, seed 904298+ID, 20k equilibration and 10k compression. Check all 51 frames for geometry. Boundary OLS10-50, fixed original boundary nodes, box sensitivity. Per setting report all failures, valid/planned, decreases, median changes, decreases >=0.01/0.05/0.1 and positive-to-negative transitions. Never use verification for proposals, stopping, selection, or restarts.",
+  "seeds": [
+    123,
+    456,
+    1024,
+    2048
+  ],
+  "replication": "Repeat the entire matrix for each seed. AE40 and matching MLP refitted per seed, same splits, training and selection rules. Hashes above name the original reference only. Each fresh seed uses the same response calibration IDs to compute its own native directions. Freeze weights per fit before edits. Interleave seeds as available, preserving protocol order within each seed. CPU fits run independently of design/physics.",
+  "statistics": "Single stiffness family. Reference 123 exploratory. For each of 480 settings use ONE median of paired \u0394p across 456,1024,2048 per network, require all three valid, missing/non-decreases count as nonwins. Boundary exact one-sided sign tests vs 1/2 on 40 networks for lower p and \u22650.01 decrease, Holm over 960 tests, alpha .05. Network bootstrap CI on complete-case medians, 10000 resamples seed 20261220. Box descriptive. Report seed variability and failures. Exploratory on previously examined networks; no final-test claims."
+}

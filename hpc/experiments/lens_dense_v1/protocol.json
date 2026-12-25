@@ -1,0 +1,14 @@
+{
+  "job": "lens_dense_v1",
+  "question": "Does extending the original high-to-low position edit to many nodes produce larger p reductions when we allow larger single moves or recompute gradients?",
+  "parent_freeze_sha256": "f979a56736fd8b6b9d6f26ec0b8e675d461fe9893e68f2be02b1d5b4a6694f30",
+  "model": "Frozen AE40 seed 123, train 0-19 and 40-59 per source, validation 20-39. Frame-zero unit direction from the highest to lowest measured calibration responses of node_low 60-79 (73 to 70). Project z0 onto that direction. No target motion, target p or simulator-selected initialization.",
+  "cohort": "All previously examined original node_low and stiffness_low networks 80-119 per source. No reserved final test. Use previous 5% step results as comparisons only.",
+  "percent": [50,100],
+  "steps": [3,6,10],
+  "increment": 0.05,
+  "workers": 6,
+  "edits": "Rank eligible nonboundary nodes once by initial gradient norm, stable order, ceil fraction. Reconstruct the first step from the original and verify parity against the frozen lens_fraction_v1 design. For each fraction take 10 steps recomputing the full encoder derivative at the current geometry, normalizing each step to max 5% of original mean rest length. Report every predeclared endpoint at 3,6,10 steps, alongside separate original-gradient one-step edits capped at 15%,30%,50% respectively. All budgets are nominal upper bounds per node. Fixed K and connectivity. Reset rest lengths. One trajectory per fraction without score-based selection.",
+  "constraints": "For both modes try multipliers 1,1/2,1/4,1/8,1/16. At each multiplier, if periodic planarity or winding blocks a move, hold only the implicated nodes at their previous positions for that step and retry up to four local repairs. Otherwise halve the full proposed increment. Apply the same unmodified full geometry checks to every candidate including the original-to-final and incremental sweeps; use first feasible nonzero step. No feasible step invalidates that endpoint and later iterative endpoints. No restarts. Report local repairs and realized displacement. Seal every final graph before any LAMMPS call. Simulation results never change the designs.",
+  "verification": "Match lens_fraction_v1 low-T 1e-7 K, seed 904298+ID, 20000 equilibration and 10000 compression steps with all 51 frames checked for geometry, frames 10-50 inclusive boundary strain OLS with intercept p=-m_y/m_x primary and box check. Report all 960 planned edits and 160 previous comparisons, valid/total, reductions >=0.01,0.05,0.10, positive-to-negative crossings, paired comparisons and failures by source. No pooled reliability or new test-set claim."
+}

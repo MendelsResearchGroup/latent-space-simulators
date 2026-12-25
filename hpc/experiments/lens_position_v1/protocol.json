@@ -1,0 +1,18 @@
+{
+  "job": "lens_position_v1",
+  "seed": 123,
+  "model": "Frozen 2D unmasked node + relative edge-vector AE as in lens_edge_v1_pilot. No retraining. No propagator.",
+  "pilot_freeze_sha256": "c4339df8a41f7081b5713ea2138c405a2fc1f13474fa3bbe66cf678da19c46f5",
+  "objective": "Ascend d0 dot E(G0,G0) for the edited reference. d0 is the frozen response-calibrated node 73 to 70 axis from the pilot, never a target-network p label. Recompute gradient at every step. No simulation feedback.",
+  "split": "Per low-T family train 0-19 and 40-59, validation 20-39, calibration 60-79, development 80-119. No reserved test.",
+  "sources": ["node_low", "stiffness_low"],
+  "groups": [[100,0.05],[100,0.02],[100,0.10],[50,0.05],[50,0.02],[50,0.10]],
+  "methods": ["global","unit","adam"],
+  "steps": [10,20,40,80,160],
+  "update": "Fixed top ceil(free*percent/100) by original gradient norm with stable ties. Global divides by largest selected norm, unit divides by own Euclidean norm (zero stays zero), Adam uses elementwise bias-corrected first/second moments with betas 0.9/0.999, eps 1e-8, then clips each node update norm to 1. Multiply by rate times original network mean rest length. Standard projected Adam retains moments when a coordinate is held.",
+  "geometry": "Original start each path, fixed boundary, connectivity and spring K, reset moved rest lengths, standard 25–175% length bounds and local holds, separation, periodic planarity, box and backtracking checks from the pilot. A blocked step fails that and all later endpoints; no substitution.",
+  "staging": "For each percent/rate group process consecutive batches of five IDs per source and all three methods. Freeze each 30-endpoint step block and hash exported graphs and scripts before physical verification. Continuations depend only on unrounded optimizer state. No ranking, restart selection or simulator feedback.",
+  "verification": "LAMMPS 1e-7 K, thermal seed 904298+ID, 20k equilibration + 10k compression. All 51 frames checked. Report every planned endpoint, geometry/physics failures, mean original minus edited boundary p (fixed sides, OLS10–50) among valid per source, counts >=0.15, paired improvements and box sensitivity. Target mean reduction >=0.15 in each family. Development only.",
+  "geometry_workers": 8,
+  "verification_workers": 6
+}

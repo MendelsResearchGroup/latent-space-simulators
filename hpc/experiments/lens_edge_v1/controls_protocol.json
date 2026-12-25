@@ -1,0 +1,35 @@
+{
+  "job": "lens_edge_v1_controls",
+  "question": "Does edge-vector displacement training change paired LENS position and observed-motion spring intervention directions?",
+  "model_arms": ["edge", "node"],
+  "model_scope": "Both arms use unmasked AEs with the widened zero flag for compatible loading. No masked AE controls or masked-model result reuse.",
+  "seeds": [123, 456, 1024, 2048],
+  "sources": ["node_low", "stiffness_low"],
+  "calibration_ids": [60, 79],
+  "development_ids": [80, 119],
+  "frames": [1, 5, 10, 20, 50],
+  "workers": 3,
+  "position": {
+    "arms": ["within", "relocated", "between", "within_detached", "between_detached"],
+    "signs": [-1, 1],
+    "selected_fraction": 0.05,
+    "radius_fraction_mean_rest": 0.05,
+    "geometry_factors": [1.0, 0.5, 0.25],
+    "relocation_seed": 617419
+  },
+  "spring": {
+    "small_motion_frames": [1, 20, 50],
+    "small_radius_fraction_mean_k": 0.005,
+    "large_motion_frame": 50,
+    "large_radius_fraction_mean_k": 0.05,
+    "iterative_endpoints": [1, 20, 40],
+    "signs": [-1, 1],
+    "sign_meaning": "+1 ascends the frozen latent score; -1 descends it"
+  },
+  "split": "AE training IDs 0-19,40-59; validation 20-39; response-calibration 60-79; previously examined development 80-119 per family. No reserved final test.",
+  "objective": "Within: detached local latent tangent dot (z_t-z_0), averaged over five observed frames. Between: response-calibrated high-minus-low latent axis at matched compression, dot z_t. Within and between detached controls stop gradient through the AE reference encoder. Spring: response-calibrated direction d_t dot (z_t(K)-z_0(K)) on fixed observed positions; both gradient signs; iterative frame-50 path recomputes gradients at each step.",
+  "matrix": "Per fit and model arm: 80 original development networks x 22 frozen signed designs = 1760 endpoints: within/relocated/between/within_detached/between_detached node edits in both signs, frame-1/20/50 one-step spring edits in both signs, and frame-50 5% iterative spring endpoints 1/20/40 in both signs. Eight seed-arm folders total.",
+  "selection": "Rank nonboundary nodes by mean per-frame gradient norm, stable index ties; select ceil(5%). Normalize mean signed gradient by largest selected norm. Apply both signs and deterministic relocated sites, with common geometry factor for paired within and relocated edits. Spring updates use physical K, projected nonnegative steps, no response-based choice.",
+  "verification": "All design files and code hashed and sealed before final-only original-seed 1e-7 K LAMMPS. Three CPU workers, 20000 equilibration and 10000 compression steps at 200-step cadence. Boundary OLS frames 10-50 primary, box sensitivity. Original baselines reused from sealed lens_dense_v1 parent rows after exact input hashes. Geometry and physical failures retained; no retries or simulator feedback.",
+  "analysis": "Report every arm and seed source-wise with valid/total and median edited-minus-original response. Within paired up>p0>down and up>down counts separated by original boundary-p sign. Fit seed 123 exploratory; 456/1024/2048 fresh, one network median across fits. Do not select an arm or fit by development response."
+}

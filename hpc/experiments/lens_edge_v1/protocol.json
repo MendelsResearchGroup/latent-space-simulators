@@ -1,0 +1,11 @@
+{
+ "job":"lens_edge_v1",
+ "question":"Does explicitly reconstructing relative displacements improve the shared mechanical coordinates and their intervention gradients?",
+ "seeds":[123,456,1024,2048],
+ "data":"AE40 low T 1e-7 K, both sources, train 0-19 and 40-59, validation 20-39, calibration 60-79, reused development 80-119, never 120+. Train all 500 frames with cadence 200 MD steps.",
+ "comparison":"Primary 2D edge vs frozen paper_jepa_lowt_v1/forty_s123 and lens_axis_v1 independent AE40 fits. Same one-epoch CPU node warm-up from each seed, 60 uniform epochs maximum, Adam 1e-4 decay 1e-5 clip1, batches 32. Node-only validation averages each graph then source equally. Earliest improvement >1e-8, patience 12, epoch zero eligible. No extra features or response supervision.",
+ "loss":"After the common one epoch, mean of node MSE and edge MSE in the same standardized displacement coordinates. For each stored spring i,j compare predicted u_j-u_i to true u_j-u_i. The identical periodic image term cancels in the residual. Average components, then edges within graph, then graphs. No separate edge head. Masked stage includes edges incident to masked nodes. Paired scale normalization, region predictor, masks, EMA and frozen reference features exactly as paper_jepa_lowt_v1. All AE selection stays node-only. Report any unchanged winners.",
+ "capacity":"Secondary unmasked warm-stage 2D and 4D comparison for both losses, same seeds, frozen node-only 2D references. Separate from primary 2D masked fits and engineering.",
+ "propagator":"lens_roll40_k_v1 one-step residual MLP, all 499 transitions with normalized delta targets. Response-informed selection on autonomous physical boundary p via fixed q0.1 groups and OLS10-50 from frame zero, mean source R2, require 20/20 per family and all frames finite, epoch 0 and every 2 through 200, strict gain >1e-4, earliest tie, patience 20. Freeze before development. Log one-step and rollout scores.",
+ "outcomes":"Per-source paired valid counts, AE reconstruction and autonomous physical response R2 separately, latent alignment and physical intervention measures on originals. Calibration orientations downstream only. Keep every seed and failure. Engineering and control protocols sealed separately before design. No simulator feedback or selection using development data."
+}

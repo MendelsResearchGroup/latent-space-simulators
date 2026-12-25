@@ -1,0 +1,16 @@
+{
+  "job": "lens_motion_k_v1",
+  "parent_freeze_sha256": "d92d3914fbd2252263551a9f00c813f0fde9216f442da39fc97537a94e6deaf1",
+  "question": "Does descending the projected observed motion along a later between-network direction lower physical p by editing spring stiffnesses? Does changing the axis itself help at fixed observed motion?",
+  "workers": 4, "seeds": [123,456,1024,2048], "permutation_seed": 20261220,
+  "small": 0.005, "large": 0.05, "endpoints": [1,20,40],
+  "motion_axes_and_frames": {"motion1":[1,1], "motion20":[20,20], "motion50":[50,50], "d1_motion50":[1,50], "d50_motion1":[50,1]},
+  "cohort": "Original low-T node_low and stiffness_low IDs 80-119 each, previously examined development. No final test. AE40 train 0-19,40-59, validation 20-39. Reference 123 exploratory. Independent fits 456,1024,2048 from lens_axis_v1, same split, all retained without selection on these results.",
+  "calibration": "Within each family, rank separate IDs 60-79 by boundary p OLS10-50 breaking ties by ID. At each matched compression frame t use d_t = unit(mean z_t of highest five minus mean z_t of lowest five). Response-calibrated analysis. Report axis rotation. No target p or physical gradients in designs.",
+  "objective": "s(a,t,K) = d_a dot (z_t(K)-z_0(K)). Use the original observed target motion held fixed and both K derivatives through the frozen AE. No updated trajectory, simulator or propagator. Not a prospective structure-only prediction.",
+  "edits": "All springs from exact physical K. Descend s via K'=max(0,K-radius*gradient/max(abs(gradient))) with reversible zeros, no-op for zero gradient. Radius = small or large times original mean K. Keep node positions, rest lengths, topology, box and angles. No renormalization, stopping, accept/reject, or restarts.",
+  "controls": "Nine small one-step arms: five motion axis/frame combinations plus reverse50 (ascend s(50,50)), random50 (permute its descent gradient before projection, PCG64 seeded [permutation_seed,seed,source_number,index], node=0, stiffness=1), static50 and state50 (descend d50 dot z0 or z50). Large steps iter1,iter20,iter40 share a path using s(50,50), recomputing the gradient at each step. Report every endpoint.",
+  "verification": "Lock this full matrix up front. Hash and seal 960 designs per fit before that fit's final-only LAMMPS. No feedback between fits. Same original seed 904298+ID, 1e-7 K, 20000 equilibration, 10000 compression. Boundary p from OLS10-50 versus verified originals in lens_fraction_v1. Box check. Report valid/planned and failures including zero K.",
+  "primary": "stiffness_low motion50 vs original boundary p. One vote per network: median of paired changes across all three fresh fits < 0, ties or missing nonwins. One-sided exact sign test vs 0.5, alpha .05. 26/40 needed. Power .807 at .70 and .946 at .75 under independent network wins. Exact interval and network bootstrap for effect size. Exploratory inference due to prior inspection of these networks.",
+  "secondary": "Paired median differences across the same three fits for motion50 vs each other small arm on stiffness_low. One-sided sign tests with Holm across eight. d1_motion50 isolates change of axis; d50_motion1 isolates change in observed motion. Node family, box, larger edits and individual seeds descriptive. Report fit variability. No arm or fit selection."
+}

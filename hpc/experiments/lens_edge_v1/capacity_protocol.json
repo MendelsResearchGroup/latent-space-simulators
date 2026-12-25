@@ -1,0 +1,11 @@
+{
+  "question": "Does the unmasked warm-stage node or edge objective benefit from 4D rather than 2D latent capacity?",
+  "seeds": [123, 456, 1024, 2048],
+  "arms": ["node", "edge"],
+  "dimensions": [2, 4],
+  "warm_checkpoints": "Frozen response-blind warm-stage checkpoints. node/2 uses the existing selected warm model through api.fit_context and J.load_warm; node/4, edge/2, edge/4 use warm_{arm}{dim}_s{seed}/ae.pt. No masked fine tuning or AE updates.",
+  "splits": "Each source: train 0-19 and 40-59, validation 20-39, descriptive calibration 60-79, development 80-119. No 120+ access.",
+  "propagator": "DeltaLatentDynamicsMLP latent width 2 or 4, hidden 64, mean frame-zero graph context 16, no temperature/source/response input. Train all 499 transitions per training trajectory with train-only population z/dz/context statistics, normalized dz MSE averaged equally over present sources, batch 32, Adam 1e-4 weight decay 1e-5 clip 1.",
+  "selection": "Response-informed validation epoch 0 and every 2 through 200. Autonomous rollout from frame 0 through 50; physical positions decoded. Fixed frame-zero q=.1 boundary groups, separate-intercept OLS axial and transverse slopes over frames 10-50, p=-transverse/axial. Maximize equal source p R2, require 20/20 valid per source and all 51 frames finite. Strict absolute gain >0.0001, earliest tie, patience 20 epochs from best eligible. Record one-step and state losses beside rollout R2. Freeze before development.",
+  "outcomes": "Development IDs 80-119: AE reconstruction and autonomous rollout physical p R2 separately, source-wise with valid/total. Descriptive high-minus-low calibration axes from 60-79, z0/z50 projection correlations with true response. No result-based checkpoint selection."
+}

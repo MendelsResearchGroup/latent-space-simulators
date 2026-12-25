@@ -1,0 +1,13 @@
+{
+  "job": "lens_spring_v1",
+  "question": "Can the same fixed high-to-low initial latent direction lower the response by changing only spring stiffnesses, including exact zeros?",
+  "parent_freeze_sha256": "c2e005c61bd18211f595964d3438687dfd101c34dfe1f11909daffebee7fd481",
+  "direction_sha256": "06222dff07daf36b1f04d48094d6ffbff7521221e5fd7fbe69cc7d748c0c329b",
+  "steps": [20, 40],
+  "increment": 0.05,
+  "workers": 4,
+  "model": "AE40 seed 123, train 0-19 and 40-59, validation 20-39 per family. Fixed unit difference in frame-zero latent positions from node calibration 73 to 70 (highest to lowest measured p among 60-79). Use one direction for both families.",
+  "cohort": "All 40 original node_low and 40 original stiffness_low networks 80-119, previously examined development cohort. No reserved final test.",
+  "edits": "Start at physical original K and fixed original positions. At each step take g=d(dot(z0(K),direction))/dK through the frozen encoder, all springs including boundary springs. K_next=max(0,K+0.05*mean(K_original)*g/max(abs(g))) componentwise. A zero gradient gives a no-op. No upper clipping, renormalization, stiffness conservation or edge deletion. Exact zero removes harmonic stretching force and is reversible. Rest lengths, angles, connectivity, node positions and box unchanged. Save both endpoints on each path, no restarts, acceptance test or simulator feedback.",
+  "verification": "Seal and hash all 160 endpoints before final-only LAMMPS at 1e-7 K, seed 904298+ID, 20000 equilibration and 10000 compression steps. Retain all bonds including zero K for conservative 51-frame geometry checks. Boundary p=-slope_y/slope_x OLS with intercept frames 10-50 inclusive and box check, same original responses as lens_fraction_v1. Report both endpoints, all failures, lower counts, median changes, thresholds, positive crossings, zero stiffnesses and paired 20 vs 40 results separately by family."
+}

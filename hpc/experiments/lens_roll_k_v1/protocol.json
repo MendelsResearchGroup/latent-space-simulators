@@ -1,0 +1,7 @@
+{
+  "job":"lens_roll_k_v1", "seed":123, "workers":4, "step":0.005,
+  "model":"Matched paper low-T AE20 and residual MLP, trained 0-19 per family, validation 20-39, response-informed propagator selection epoch 4, no new fitting. Original engineering AE40 has no matching spatial propagator identified.",
+  "calibration":"Per family observed AE20 mean z50 of five highest minus five lowest boundary OLS10-50 p among IDs 60-79, normalized. Reuse only calibration IDs/ranking from lens_motion_k_v1.",
+  "design":"Development IDs 80-119 node_low and stiffness_low. All K, original physical K, reversible zero, no change to geometry, lengths, angles or connectivity. One descent step of 0.005 times original mean K divided by max absolute gradient. Project onto K>=0. Objective d50 dot (z50-z0) from frozen observed motion vs autonomous 50-step rollout through live edited context and z0. Separate matched arms. No target p, simulator or saved future latent in optimization.",
+  "analysis":"Descriptive pilot. Predeclare all 160 endpoints, stiffness family first. Seal inputs and designs before final-only LAMMPS, T 1e-7, seed 904298+ID. Report sourcewise valid/planned lower counts, median change of boundary p OLS10-50 vs original physical baseline, box check and all failures. Separately report archived projected motion Pearson correlation vs original boundary p, no selection or test-set inference."
+}

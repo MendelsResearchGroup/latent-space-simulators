@@ -1,0 +1,11 @@
+{
+  "question": "Does the oriented mechanical direction identified retrospectively in AE40 seed 123 transfer across independent initializations after response-free alignment?",
+  "reference": 123, "seeds": [456, 1024, 2048],
+  "temperature_K": 1e-7, "sources": ["node_low", "stiffness_low"],
+  "per_source": {"train": [[0,19],[40,59]], "validation": [20,39], "alignment": [60,79], "evaluation": [80,119]},
+  "training": "Fresh model initialization for each seed. Repeat count40_seed123 exact 500-frame warm recipe (1 epoch then uniform 0..60, mean validation position MSE, patience 12), then paper_jepa_lowt_v1 forty fit including epoch 0 and original validation selection. No propagator, no p or strain supervision. All seeds kept.",
+  "alignment": "Center each family's frame-zero states by its own alignment mean, pool both families, solve min ||X_seed Q - X_ref||_F with Q orthogonal including reflections. Freeze Q before evaluation. No p labels or sign refits. Record singular values, residuals and held-out orientation diagnostics.",
+  "arms": {"yminus":[0,-1],"yplus":[0,1],"xplus":[1,0],"xminus":[-1,0]},
+  "design": "Each native direction Q d is applied to that model's full frame-zero encoder Jacobian for the original graph. Same top ceil(5% free nodes) and maximum shift 0.05 mean rest length as lens_transfer_v1. Fixed K and connectivity, reset rest lengths. First geometrically feasible factor 1, 1/2, 1/4 or report failure. Freeze all 960 planned designs before any LAMMPS verification. Reuse original reference-arm results.",
+  "outcome": "Previous development cohort only. Per seed and family, primary boundary-node Poisson ratio fit frames 10..50, box check. Report decreases, yminus < original < yplus, median paired yplus minus yminus vs perpendicular xplus minus xminus, full denominators, fresh-seed mean and sample SD. No seed selection. No new final-test claims."
+}

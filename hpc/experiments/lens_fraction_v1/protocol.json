@@ -1,0 +1,14 @@
+{
+  "question": "For the same frame-zero high-to-low direction, does moving more interior nodes produce a larger physical decrease in p?",
+  "job": "lens_fraction_v1",
+  "parent": "lens_pair_v1",
+  "parent_freeze_sha256": "23b78e02e8d02e5094d808a6cd96ad1e649c99722c19f377dfb154910f4c174f",
+  "model": "Frozen low-T AE40 seed 123, training 0-19 and 40-59 per family, validation 20-39. No training or selection. Use the sealed parent encoder Jacobian at each unmodified structure.",
+  "direction": "Unit vector z0(node_low 70) minus z0(node_low 73), normalized after subtraction. Selected by measured low/high p among node_low calibration 60-79. No target response, observed target motion, decoder or propagator in the edit.",
+  "cohort": "All previously examined node_low and stiffness_low evaluation IDs 80-119 each. No final test. Reuse the original 5% arm only after exact ID, site, displacement and seal checks.",
+  "new_percent": [10,20,50,100],
+  "design": "One gradient step from each original per fraction. Nested top ceil(fraction times eligible count) by position-gradient norm, stable ties. Keep original per-node vector and global normalization. Maximum move 5% of original mean rest length. Total displacement is allowed to grow. Fixed boundary nodes, spring stiffness and topology. Reset affected rest lengths. First feasible common multiplier 1, 1/2 or 1/4 by the original fixed-side, clearance and periodic planarity gates. Otherwise report geometry failure. No replacement or physical feedback. Hash the complete matrix before LAMMPS.",
+  "physical": "Same as lens_pair_v1, 1e-7 K, seed 904298+ID, 20000 equilibration and 10000 compression steps; save every 200 steps. Check all 51 frames for geometry. Primary p from boundary strains, secondary box strains, minus transverse/axial fitted slopes over frames 10-50 inclusive with intercepts.",
+  "report": "All arms per family plus descriptive combined values. Report valid/planned, geometry reductions, failures, p decreases, median change and paired difference against 5%, decreases >=0.01 and positive-to-negative crossings. Never choose a design using its verified p.",
+  "workers": 6
+}

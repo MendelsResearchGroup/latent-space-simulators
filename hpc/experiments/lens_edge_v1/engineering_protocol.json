@@ -1,0 +1,25 @@
+{
+  "job": "lens_edge_v1_engineering",
+  "question": "Does an edge-vector-trained unmasked AE40 improve frozen-model gradient engineering against a matched unmasked node-loss AE40?",
+  "host": "alexz@132.68.141.139",
+  "environment": "existing modular-network-simulator environment on user's PC",
+  "seeds": [123, 456, 1024, 2048],
+  "arms": ["edge", "node"],
+  "workers": 4,
+  "source": "stiffness_low",
+  "development_ids": [80, 119],
+  "training_ids_per_source": [[0, 19], [40, 59]],
+  "validation_ids_per_source": [20, 39],
+  "calibration_ids_per_source": [60, 79],
+  "reserved_test": "untouched",
+  "matrix": "The 120 lens_wide_v1 stiffness_low blocks, same order and constraints, all 40 originals and steps 1,5,20,40. Add step 6 to initial_x_p100_r050_standard, and a separate initial_x_p100_r050_standard_node block for node_low 80-119 with steps 1,5,6,20,40. Each model seed uses its own calibration directions. All paths start from original networks.",
+  "priority_blocks": [
+    "initial_x_p100_r050_standard", "initial_x_p100_r050_standard_node", "observed_x_p100_r050_standard", "rollout_x_p100_r050_standard",
+    "initial_k_p100_r050_relaxed", "observed_k_p100_r050_relaxed", "rollout_k_p100_r050_relaxed",
+    "initial_both_p100_r050_standard", "observed_both_p100_r050_standard", "rollout_both_p100_r050_standard"
+  ],
+  "selection": "Frozen AE and selected propagator are provided by lens_edge_v1.api. The node arm uses the corresponding node-only wide fit. Initial objective ascends the node calibration pair 73-to-70 axis. Observed and autonomous objectives descend the stiffness high-minus-low five-centroid axis at frame 50. These are response-calibrated directions, not a physical response prediction. No development or physical outcome selects a design.",
+  "optimization": "Exactly lens_wide_v1 path updates, top-site ties, step budgets, nonnegative K projection, standard or relaxed periodic planar geometry and fixed original boundaries. Same 5 percent standard all-free x block gains the sixth checkpoint without changing its path.",
+  "verification": "Seal the entire block including failures, final graphs and scripts before LAMMPS. Both model arms design all paths anew. Reuse existing physical results only when exact network and script hashes and LAMMPS hash agree. Check 51 trajectory frames for periodic winding, crossings and overlap; primary physical boundary p uses separate-intercept OLS frames 10-50 inclusive, with box p as check. Every predeclared endpoint and failure remains in the report. Verification never changes proposals, stopping, or selection.",
+  "comparison": "Pair edge and node by seed, source, network, block, and step. Report valid/total, decreases, at-least-0.01 reductions, positive-to-negative transitions, median edited-minus-original physical p, and paired edge-minus-node effects; retain missing and failed endpoints in denominators. The development cohort and response-calibrated directions do not support final-test reliability claims."
+}

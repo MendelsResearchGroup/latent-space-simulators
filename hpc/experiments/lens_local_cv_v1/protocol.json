@@ -1,0 +1,19 @@
+{
+  "study": "lens_local_cv_v1",
+  "scope": "Conditional low-temperature local edits of original networks only. Historical node/position results are known. No new training, trajectory optimization, or high-T claim.",
+  "checkpoint": "notebooks/results/paper_jepa_lowt_v1/forty_s123/selected_ae.pt",
+  "split": "Per source AE training 0-19 and 40-59, validation 20-39, calibration 60-79, evaluation 80-119. No reserved IDs. One model seed 123.",
+  "sources": ["node_low", "stiffness_low"],
+  "frames": [1,5,10,20,50],
+  "objectives": {
+    "within": "Project z_t-z_0 onto detached unit local tangent (z_t-z_[t-1]). No labels. Positive polarity hypothesized to raise p based on prior node edits, a retrospective orientation.",
+    "between": "Project z_t onto detached unit difference between mean paths of highest five and lowest five calibration p at matched axial strain, per family. Positive polarity predicted to raise p. Uses measured calibration responses."
+  },
+  "selection": "One gradient step per objective and polarity. Hold observed motion fixed. Rank eligible sites by mean of five gradient norms, descending, ties by cached index. Choose ceil(5%). Divide signed mean gradient vectors by largest selected norm. Node edits on nonboundary nodes only, radius 5% of original mean spring rest length; reset incident rest lengths. Spring edits on all original springs, max |delta ln K|=0.10, preserve positions and rest lengths. No response-based selection, no retries.",
+  "constraints": "Both signs and within location control share first feasible node radius factor in [1,.5,.25] per objective using original fixed-side geometry gate incl periodic planarity. K strictly positive. All failures retained. Existing node position arm uses original frozen factors and control 0 for balanced comparisons, all ten in archive audit.",
+  "control": "For within, relocate same signed changes without replacement to uniformly drawn eligible sites excluding selected sites, mirrored signs, numpy PCG64 seed 617419+1000*source_index+100*edit_index+ID (node_low,stiffness_low and x,k). Historical node x uses archived trial 0.",
+  "matrix": "All 40 networks per source. Reuse archived node_low baselines and node moves. New 40 stiffness_low baselines plus 3 cells x 40 x (within +/- and relocated +/- and between +/-) = 760 new MD conditions. 1040 unique including archived baselines and chosen arms.",
+  "verification": "Hash all scripts and final graphs before any new mechanics. LAMMPS 1e-7 K, original seeds, 20000 equilibration and 10000 compression steps at 200-step cadence. 51 frames checked for finite trajectories, periodic winding and crossings. Fixed initial boundary p primary, box p robustness, separate OLS slopes over frames 10-50 incl intercept, p=-slope_y/slope_x.",
+  "outcomes": "Per cell and objective report p+>p0>p-, directional hits per polarity, median (p+ - p-)/2, within absolute paired contrast vs control, physical failures and valid counts. Paired unit is a network. No pooling families or representing a single seed as reliability.",
+  "mechanism": "After freeze evaluate equilibrium linearized, stress-free, periodic harmonic spring sensitivity dp/dX and dp/dlnK with free y, prescribed x, fixed shear. Compare selected vs all eligible mean site sensitivity, signed alignment, signed predicted vs measured contrasts, finite difference derivative checks. Check chord vs tangent, compare with orthogonal and alternate projections on existing random node probes. Mechanical derivatives used only in analysis."
+}

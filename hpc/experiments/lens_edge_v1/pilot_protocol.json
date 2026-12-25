@@ -1,0 +1,18 @@
+{
+  "job": "lens_edge_v1_pilot",
+  "question": "In a small paired development pilot, do unmasked edge-loss AE gradients yield better physical edits than matched unmasked node-loss AE gradients?",
+  "host": "alexz@132.68.141.139",
+  "environment": "existing modular-network-simulator environment on user's PC",
+  "seeds": [123, 456, 1024, 2048],
+  "model_arms": ["node", "edge"],
+  "stages": {"first": [80, 84], "rest": [85, 119]},
+  "families": ["node_low", "stiffness_low"],
+  "split": "AE warm training 0-19 and 40-59, validation 20-39, calibration 60-79, development 80-119 per family; no reserved test.",
+  "models": "Use api.load(seed, arm) unmasked AE40 2D weights only. No propagator or masked training. Freeze each model before design. No response in model training or losses.",
+  "calibration": "For each AE separately, initial position axis is z(node70,frame0)-z(node73,frame0). Observed motion axis at frame50 is the stiffness high-minus-low five-centroid unit direction, with groups from the frozen lens_motion_k_v1/s123 calibration. These response-calibrated directions are downstream readouts, not autonomous position predictions.",
+  "position_edit": "On each original, optimize minus the initial-axis projection for six gradient steps, all free nodes, maximum Euclidean displacement per step 5% original mean rest length. Recompute gradient after every step, normalize by largest free-node norm, use lens_wide_v1 standard geometry projection with fixed boundary, length, separation, swept periodic planarity, and incident rest-length updates. K stays original. Only step-6 final design is verified; a blocked path is a recorded failure.",
+  "stiffness_edit": "On each original, optimize observed frame50 minus frame0 latent-motion projection on the stiffness high-minus-low axis with one all-spring step of 0.5% original mean stiffness. Forward uses negative gradient and reverse uses positive gradient at the same original. Normalize each by largest absolute component and project K to [0,infinity). Positions and rest lengths remain original. Both signs are predeclared final designs.",
+  "verification": "Freeze all 3 endpoints per original for both model arms and both families in a stage, including failed designs, and seal model, code, network and script hashes before any LAMMPS call. Exact frozen network+script+LAMMPS hashes may reuse a previous result. Final-only LAMMPS is 1e-7 K, thermal seed 904298+ID, 20k equilibration and 10k compression. Check all 51 frames for periodic winding, crossings and overlap. Primary physical boundary p uses separate-intercept OLS frames 10-50 inclusive; box p is descriptive. Neither first-stage nor physical verification may change the declared rest-stage design rule or select winners.",
+  "analysis": "Pair edge and node by source, network, and edit; show every failure, valid/total, physical edited-minus-original boundary p, decrease counts, at-least-0.01 reduction counts, positive-to-negative counts, and paired edge-minus-node effect. Stages are development evidence, not held-out reliability.",
+  "workers": 4
+}
