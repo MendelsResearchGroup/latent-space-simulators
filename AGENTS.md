@@ -1,5 +1,7 @@
 # Repository instructions
 
+Use direct, declarative prose in scientific writing. Avoid rhetorical questions throughout the manuscript and supplement, including abstract openings, headings, transitions and captions. State the finding, aim or comparison directly.
+
 Follow the research and notebook conventions below and `docs/project_structure.md`. Before proposing or launching experiments, read `notebooks/latent_space/experiment_results_index.md` and the relevant logs. Preserve exact recipes, splits, seeds, code hashes, job identities, failures, and source-wise metrics with valid/total counts. Update the index after collecting results. For notebook 07b, also update `notebooks/latent_space/07b_experiment_log.md`.
 
 Keep experiment handling lean. Run a smoke test only when a specific compatibility or resource risk justifies it; otherwise run the experiment directly. Keep human-readable result logs short: the question, recipe/split/seeds/job IDs, outcome, primary metrics with valid/total counts, and any failure. Store detailed provenance in machine-readable run artifacts instead of repeating it in prose.
