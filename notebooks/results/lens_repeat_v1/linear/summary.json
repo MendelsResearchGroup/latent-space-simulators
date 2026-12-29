@@ -1,0 +1,142 @@
+{
+  "node_low/original": {
+    "valid": 31,
+    "total": 31,
+    "sign_agreement": 31,
+    "negative": 16,
+    "failures": [],
+    "max_two_solve_abs": 2.9976021664879227e-15,
+    "max_box_abs": 0.14431779904837022,
+    "min_negative_margin": 0.011179576475953761,
+    "max_negative_margin": 0.6382250589108384,
+    "mean_p_linear": -0.06465210090497937,
+    "mean_p_box_ols_10_50": -0.03132531705448714,
+    "moduli": {
+      "cross_affine": {
+        "mean": 0.6952017116043188,
+        "min": 0.5844837133982395,
+        "max": 0.8499981045867577
+      },
+      "cross_relaxed": {
+        "mean": 0.05499339031858123,
+        "min": -0.4794679230916122,
+        "max": 0.7246859918925453
+      },
+      "transverse_affine": {
+        "mean": 2.34701273559181,
+        "min": 2.0820919084848892,
+        "max": 2.658328897359933
+      },
+      "transverse_relaxed": {
+        "mean": 1.4429566982072661,
+        "min": 0.7028413148709789,
+        "max": 2.0765759894208324
+      }
+    }
+  },
+  "node_low/edited": {
+    "valid": 31,
+    "total": 31,
+    "sign_agreement": 31,
+    "negative": 31,
+    "failures": [],
+    "max_two_solve_abs": 2.9976021664879227e-15,
+    "max_box_abs": 0.1439714624990277,
+    "min_negative_margin": 0.056868804801137644,
+    "max_negative_margin": 0.6485656742410931,
+    "mean_p_linear": -0.32610223705618635,
+    "mean_p_box_ols_10_50": -0.28344273690223787,
+    "moduli": {
+      "cross_affine": {
+        "mean": 0.9233456741874458,
+        "min": 0.7902413961238051,
+        "max": 1.0692641939844771
+      },
+      "cross_relaxed": {
+        "mean": -0.2845543863233812,
+        "min": -0.4856198348455265,
+        "max": -0.058671982602152624
+      },
+      "transverse_affine": {
+        "mean": 2.7841660311244416,
+        "min": 2.397630571779577,
+        "max": 3.364130037005625
+      },
+      "transverse_relaxed": {
+        "mean": 0.9388937288648325,
+        "min": 0.6864023404041368,
+        "max": 1.2424463486606345
+      }
+    }
+  },
+  "stiffness_low/original": {
+    "valid": 40,
+    "total": 40,
+    "sign_agreement": 39,
+    "negative": 15,
+    "failures": [],
+    "max_two_solve_abs": 1.3322676295501878e-15,
+    "max_box_abs": 0.1363587813433751,
+    "min_negative_margin": 0.0011271996798577846,
+    "max_negative_margin": 0.375134242775969,
+    "mean_p_linear": 0.0546566997407373,
+    "mean_p_box_ols_10_50": 0.07502752792988705,
+    "moduli": {
+      "cross_affine": {
+        "mean": 0.3522673106545528,
+        "min": 0.26767509914131393,
+        "max": 0.42249777131828187
+      },
+      "cross_relaxed": {
+        "mean": 0.09122719847459466,
+        "min": -0.2256818059300563,
+        "max": 0.36892637094300496
+      },
+      "transverse_affine": {
+        "mean": 1.570719962027886,
+        "min": 1.0481029600173961,
+        "max": 1.812639604690104
+      },
+      "transverse_relaxed": {
+        "mean": 1.1043153159703547,
+        "min": 0.4333133532675353,
+        "max": 1.4578782005970186
+      }
+    }
+  },
+  "stiffness_low/edited": {
+    "valid": 40,
+    "total": 40,
+    "sign_agreement": 40,
+    "negative": 40,
+    "failures": [],
+    "max_two_solve_abs": 1.8041124150158794e-14,
+    "max_box_abs": 0.11901403716628306,
+    "min_negative_margin": 0.050583493612577225,
+    "max_negative_margin": 0.4873048248128187,
+    "mean_p_linear": -0.2886642856122556,
+    "mean_p_box_ols_10_50": -0.23964284323511595,
+    "moduli": {
+      "cross_affine": {
+        "mean": 0.7214225530819189,
+        "min": 0.5242673145531721,
+        "max": 0.9554306026558016
+      },
+      "cross_relaxed": {
+        "mean": -0.12541139282098923,
+        "min": -0.20045237620202033,
+        "max": -0.02507639932066901
+      },
+      "transverse_affine": {
+        "mean": 2.3336952840436895,
+        "min": 1.64637907948685,
+        "max": 2.874637335662335
+      },
+      "transverse_relaxed": {
+        "mean": 0.45717656947334084,
+        "min": 0.1157479918797437,
+        "max": 0.7337142524395927
+      }
+    }
+  }
+}

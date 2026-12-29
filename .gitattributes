@@ -1,3 +1,6 @@
 # Frozen receipts and notebook inputs are verified byte for byte.
 notebooks/results/** -text
+# The frozen Python CSV exports retain their recorded CRLF terminators.
+notebooks/results/lens_raw_step_v1/**/per_fit.csv whitespace=cr-at-eol
+notebooks/results/lens_strain_ratio_v1/**/per_fit.csv whitespace=cr-at-eol
 docs/snapshots/**/artifacts.sha256.gz binary

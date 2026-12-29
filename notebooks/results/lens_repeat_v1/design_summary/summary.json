@@ -1,0 +1,1919 @@
+{
+  "protocol_sha256": "12299ca570f94922150ad1e2806ad8279e9aad371406117e601b8dfb2a5e959f",
+  "bootstrap_seed": 20261230,
+  "bootstrap_draws": 10000,
+  "pairs": {
+    "node_low": {
+      "p0": {
+        "arms": {
+          "trained": {
+            "valid": 31,
+            "total": 31,
+            "failures": [],
+            "lower": 30,
+            "sign_reversals": 15,
+            "positive_originals": 15,
+            "converted_positive": 15,
+            "all_descent": 31,
+            "box_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.25211741984775077,
+              "sd": 0.15819761538923266
+            },
+            "boundary_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.2535394321703458,
+              "sd": 0.16020816600691928
+            },
+            "accepted_steps": {
+              "valid": 31,
+              "total": 31,
+              "mean": 123.03225806451613,
+              "sd": 45.50420044418445
+            },
+            "displacement_rms_normalized": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.18782591634137977,
+              "sd": 0.13617224547318432
+            },
+            "distance_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.037247696855523316,
+              "sd": 0.0740759533492588
+            },
+            "cosine": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.990497581646816,
+              "sd": 0.004214936017493428
+            },
+            "top_overlap": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.8520629342822991,
+              "sd": 0.06465142574812777
+            },
+            "acute_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.996943481636742,
+              "sd": 0.00405718816128346
+            }
+          },
+          "untrained": {
+            "valid": 31,
+            "total": 31,
+            "failures": [],
+            "lower": 30,
+            "sign_reversals": 15,
+            "positive_originals": 15,
+            "converted_positive": 15,
+            "all_descent": 31,
+            "box_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.25968286545320385,
+              "sd": 0.18963276092206996
+            },
+            "boundary_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.2591311707250751,
+              "sd": 0.1913715927720456
+            },
+            "accepted_steps": {
+              "valid": 31,
+              "total": 31,
+              "mean": 141.61290322580646,
+              "sd": 32.48145873094869
+            },
+            "displacement_rms_normalized": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.27304186362997995,
+              "sd": 0.14838698837500508
+            },
+            "distance_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.11153617076602834,
+              "sd": 0.054434511026445115
+            },
+            "cosine": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.4268369500310187,
+              "sd": 0.20579764942790932
+            },
+            "top_overlap": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.344768556574459,
+              "sd": 0.1108698059584506
+            },
+            "acute_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.7097945958540927,
+              "sd": 0.11742327786661619
+            }
+          }
+        },
+        "complete_valid_pairs": 31,
+        "total_originals": 31,
+        "box_gain": {
+          "mean": -0.007565445605453132,
+          "sd_across_originals": 0.057300602225321316,
+          "bootstrap_95": [
+            -0.028429596235279065,
+            0.011341735543482244
+          ]
+        },
+        "boundary_gain": {
+          "mean": -0.005591738554729321,
+          "sd_across_originals": 0.0630033555536491,
+          "bootstrap_95": [
+            -0.028985437529792695,
+            0.015001673695120107
+          ]
+        }
+      },
+      "p1": {
+        "arms": {
+          "trained": {
+            "valid": 31,
+            "total": 31,
+            "failures": [],
+            "lower": 29,
+            "sign_reversals": 15,
+            "positive_originals": 15,
+            "converted_positive": 15,
+            "all_descent": 30,
+            "box_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.3217524317817681,
+              "sd": 0.21111053881856431
+            },
+            "boundary_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.3197176098341344,
+              "sd": 0.20767301612623879
+            },
+            "accepted_steps": {
+              "valid": 31,
+              "total": 31,
+              "mean": 142.3548387096774,
+              "sd": 26.842191151365633
+            },
+            "displacement_rms_normalized": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.24968709458999006,
+              "sd": 0.1574574835788445
+            },
+            "distance_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.06588432954883244,
+              "sd": 0.0701154484053674
+            },
+            "cosine": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.7453813908863924,
+              "sd": 0.2695021709966268
+            },
+            "top_overlap": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.5210137001995087,
+              "sd": 0.09473221958114608
+            },
+            "acute_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.8640747980525213,
+              "sd": 0.1570288350976084
+            }
+          },
+          "untrained": {
+            "valid": 31,
+            "total": 31,
+            "failures": [],
+            "lower": 30,
+            "sign_reversals": 15,
+            "positive_originals": 15,
+            "converted_positive": 15,
+            "all_descent": 30,
+            "box_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.29173715867278693,
+              "sd": 0.20281115948133413
+            },
+            "boundary_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.29075467600411914,
+              "sd": 0.20355059139564474
+            },
+            "accepted_steps": {
+              "valid": 31,
+              "total": 31,
+              "mean": 140.7741935483871,
+              "sd": 29.56316365278402
+            },
+            "displacement_rms_normalized": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.25305663481166946,
+              "sd": 0.15281628887349982
+            },
+            "distance_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.06808279357471679,
+              "sd": 0.10431380815738783
+            },
+            "cosine": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.42641677387763627,
+              "sd": 0.22688690519559018
+            },
+            "top_overlap": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.2861811914555848,
+              "sd": 0.06659220213862371
+            },
+            "acute_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.7029362059594004,
+              "sd": 0.11830898480208396
+            }
+          }
+        },
+        "complete_valid_pairs": 31,
+        "total_originals": 31,
+        "box_gain": {
+          "mean": 0.03001527310898121,
+          "sd_across_originals": 0.06317549112071341,
+          "bootstrap_95": [
+            0.007468349497492559,
+            0.05194025618391001
+          ]
+        },
+        "boundary_gain": {
+          "mean": 0.028962933830015403,
+          "sd_across_originals": 0.06628885902578215,
+          "bootstrap_95": [
+            0.00547345026212593,
+            0.051783333296178874
+          ]
+        }
+      },
+      "p2": {
+        "arms": {
+          "trained": {
+            "valid": 31,
+            "total": 31,
+            "failures": [],
+            "lower": 26,
+            "sign_reversals": 14,
+            "positive_originals": 15,
+            "converted_positive": 14,
+            "all_descent": 28,
+            "box_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.1883307640303024,
+              "sd": 0.18505507675171115
+            },
+            "boundary_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.18505707462595825,
+              "sd": 0.18349981063277088
+            },
+            "accepted_steps": {
+              "valid": 31,
+              "total": 31,
+              "mean": 142.83870967741936,
+              "sd": 25.982169237374496
+            },
+            "displacement_rms_normalized": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.29473225462555896,
+              "sd": 0.15099008356136784
+            },
+            "distance_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.23976571965382817,
+              "sd": 0.20928229899487558
+            },
+            "cosine": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.8237656582639182,
+              "sd": 0.38455948440314214
+            },
+            "top_overlap": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.7177184612181617,
+              "sd": 0.09815701898752047
+            },
+            "acute_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.9143142469984135,
+              "sd": 0.1941497377319758
+            }
+          },
+          "untrained": {
+            "valid": 31,
+            "total": 31,
+            "failures": [],
+            "lower": 29,
+            "sign_reversals": 15,
+            "positive_originals": 15,
+            "converted_positive": 15,
+            "all_descent": 30,
+            "box_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.28086269580029416,
+              "sd": 0.19447723489579144
+            },
+            "boundary_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.2757228873733089,
+              "sd": 0.1948060101507834
+            },
+            "accepted_steps": {
+              "valid": 31,
+              "total": 31,
+              "mean": 142.1290322580645,
+              "sd": 30.576398235113608
+            },
+            "displacement_rms_normalized": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.2538115513623667,
+              "sd": 0.14595562790392919
+            },
+            "distance_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.07430094157079138,
+              "sd": 0.03846667589243108
+            },
+            "cosine": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.31306271173755806,
+              "sd": 0.16996537471701736
+            },
+            "top_overlap": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.2979776194284833,
+              "sd": 0.06672040263502926
+            },
+            "acute_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.6491358006270721,
+              "sd": 0.09089221301054659
+            }
+          }
+        },
+        "complete_valid_pairs": 31,
+        "total_originals": 31,
+        "box_gain": {
+          "mean": -0.09253193176999178,
+          "sd_across_originals": 0.06600912183740588,
+          "bootstrap_95": [
+            -0.11563541628220403,
+            -0.07027090825192116
+          ]
+        },
+        "boundary_gain": {
+          "mean": -0.09066581274735068,
+          "sd_across_originals": 0.06878470316142242,
+          "bootstrap_95": [
+            -0.11462214770361001,
+            -0.06790421346246882
+          ]
+        }
+      },
+      "p3": {
+        "arms": {
+          "trained": {
+            "valid": 31,
+            "total": 31,
+            "failures": [],
+            "lower": 30,
+            "sign_reversals": 15,
+            "positive_originals": 15,
+            "converted_positive": 15,
+            "all_descent": 31,
+            "box_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.2578447873032194,
+              "sd": 0.17149196503523048
+            },
+            "boundary_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.25993991664802146,
+              "sd": 0.17182489040492466
+            },
+            "accepted_steps": {
+              "valid": 31,
+              "total": 31,
+              "mean": 144.0,
+              "sd": 19.682479518597244
+            },
+            "displacement_rms_normalized": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.20476211750015072,
+              "sd": 0.1359992963680822
+            },
+            "distance_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.03059379716818998,
+              "sd": 0.03808919363886296
+            },
+            "cosine": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.9741762348308408,
+              "sd": 0.018034545979443563
+            },
+            "top_overlap": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.7905209303404152,
+              "sd": 0.06721509103279331
+            },
+            "acute_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.9896520717318248,
+              "sd": 0.012113441485140375
+            }
+          },
+          "untrained": {
+            "valid": 31,
+            "total": 31,
+            "failures": [],
+            "lower": 30,
+            "sign_reversals": 15,
+            "positive_originals": 15,
+            "converted_positive": 15,
+            "all_descent": 31,
+            "box_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.267249259143652,
+              "sd": 0.20003774039444935
+            },
+            "boundary_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.2697634323647399,
+              "sd": 0.20141784472905158
+            },
+            "accepted_steps": {
+              "valid": 31,
+              "total": 31,
+              "mean": 142.5483870967742,
+              "sd": 28.858088074434654
+            },
+            "displacement_rms_normalized": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.27270732228581196,
+              "sd": 0.14809965755773788
+            },
+            "distance_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.11669918200739898,
+              "sd": 0.06114336563772203
+            },
+            "cosine": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.40276951288649493,
+              "sd": 0.19335262187672297
+            },
+            "top_overlap": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.3499237082553771,
+              "sd": 0.10682191844649411
+            },
+            "acute_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.695570896751625,
+              "sd": 0.11096459857489237
+            }
+          }
+        },
+        "complete_valid_pairs": 31,
+        "total_originals": 31,
+        "box_gain": {
+          "mean": -0.00940447184043259,
+          "sd_across_originals": 0.04981108494172562,
+          "bootstrap_95": [
+            -0.02671769156972282,
+            0.007273159821575946
+          ]
+        },
+        "boundary_gain": {
+          "mean": -0.009823515716718412,
+          "sd_across_originals": 0.05550651174643021,
+          "bootstrap_95": [
+            -0.028719905944934884,
+            0.009258001919803055
+          ]
+        }
+      },
+      "p4": {
+        "arms": {
+          "trained": {
+            "valid": 31,
+            "total": 31,
+            "failures": [],
+            "lower": 29,
+            "sign_reversals": 15,
+            "positive_originals": 15,
+            "converted_positive": 15,
+            "all_descent": 28,
+            "box_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.22194059619164344,
+              "sd": 0.170176302768588
+            },
+            "boundary_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.22160091025925135,
+              "sd": 0.17472137435562637
+            },
+            "accepted_steps": {
+              "valid": 31,
+              "total": 31,
+              "mean": 108.0,
+              "sd": 46.998581538879094
+            },
+            "displacement_rms_normalized": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.22995368701677318,
+              "sd": 0.14771668230040036
+            },
+            "distance_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.09084781202949058,
+              "sd": 0.17856944201859193
+            },
+            "cosine": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.7937238452703325,
+              "sd": 0.3611863540963891
+            },
+            "top_overlap": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.6334775150464755,
+              "sd": 0.07931174652094704
+            },
+            "acute_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.9026980324673051,
+              "sd": 0.18825040389346587
+            }
+          },
+          "untrained": {
+            "valid": 31,
+            "total": 31,
+            "failures": [],
+            "lower": 30,
+            "sign_reversals": 15,
+            "positive_originals": 15,
+            "converted_positive": 15,
+            "all_descent": 31,
+            "box_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.2726094592068437,
+              "sd": 0.18742143678877612
+            },
+            "boundary_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.2694406397367605,
+              "sd": 0.18735928333766314
+            },
+            "accepted_steps": {
+              "valid": 31,
+              "total": 31,
+              "mean": 141.61290322580646,
+              "sd": 32.5306803078313
+            },
+            "displacement_rms_normalized": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.26005437061513625,
+              "sd": 0.1473445084987294
+            },
+            "distance_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.0847465864575529,
+              "sd": 0.044137493934073395
+            },
+            "cosine": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.34038731733005967,
+              "sd": 0.17213360955010598
+            },
+            "top_overlap": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.29641481387586455,
+              "sd": 0.07778391261366983
+            },
+            "acute_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.6638544459368947,
+              "sd": 0.1011636490167957
+            }
+          }
+        },
+        "complete_valid_pairs": 31,
+        "total_originals": 31,
+        "box_gain": {
+          "mean": -0.05066886301520033,
+          "sd_across_originals": 0.0719315100317108,
+          "bootstrap_95": [
+            -0.07684981696223629,
+            -0.027509297812668625
+          ]
+        },
+        "boundary_gain": {
+          "mean": -0.04783972947750921,
+          "sd_across_originals": 0.07010301496319427,
+          "bootstrap_95": [
+            -0.07267767389995858,
+            -0.02502735363542493
+          ]
+        }
+      },
+      "p5": {
+        "arms": {
+          "trained": {
+            "valid": 31,
+            "total": 31,
+            "failures": [],
+            "lower": 30,
+            "sign_reversals": 15,
+            "positive_originals": 15,
+            "converted_positive": 15,
+            "all_descent": 31,
+            "box_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.29152897711466186,
+              "sd": 0.18985581900034038
+            },
+            "boundary_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.2922793002770202,
+              "sd": 0.19300259632408853
+            },
+            "accepted_steps": {
+              "valid": 31,
+              "total": 31,
+              "mean": 129.67741935483872,
+              "sd": 48.40274585652773
+            },
+            "displacement_rms_normalized": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.1979458290214761,
+              "sd": 0.13837543269906186
+            },
+            "distance_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.03131259203345854,
+              "sd": 0.03697264576998403
+            },
+            "cosine": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.9927550055579085,
+              "sd": 0.003159953843639509
+            },
+            "top_overlap": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.866822056336937,
+              "sd": 0.06959730107789165
+            },
+            "acute_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.9980025546229875,
+              "sd": 0.0027027266541815396
+            }
+          },
+          "untrained": {
+            "valid": 31,
+            "total": 31,
+            "failures": [],
+            "lower": 29,
+            "sign_reversals": 15,
+            "positive_originals": 15,
+            "converted_positive": 15,
+            "all_descent": 31,
+            "box_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.2626782491437767,
+              "sd": 0.19341528806344746
+            },
+            "boundary_reduction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.2609294555037241,
+              "sd": 0.19523515155000473
+            },
+            "accepted_steps": {
+              "valid": 31,
+              "total": 31,
+              "mean": 140.96774193548387,
+              "sd": 30.975779646865753
+            },
+            "displacement_rms_normalized": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.27172769403657815,
+              "sd": 0.14828980595195035
+            },
+            "distance_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.09698874547405159,
+              "sd": 0.04856896338762893
+            },
+            "cosine": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.43398799697998214,
+              "sd": 0.1862243946369936
+            },
+            "top_overlap": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.3506293598948148,
+              "sd": 0.11839607410002848
+            },
+            "acute_fraction": {
+              "valid": 31,
+              "total": 31,
+              "mean": 0.7094208105255249,
+              "sd": 0.11051626008926592
+            }
+          }
+        },
+        "complete_valid_pairs": 31,
+        "total_originals": 31,
+        "box_gain": {
+          "mean": 0.028850727970885205,
+          "sd_across_originals": 0.0485360938198537,
+          "bootstrap_95": [
+            0.012456521811648727,
+            0.0458880863290556
+          ]
+        },
+        "boundary_gain": {
+          "mean": 0.03134984477329609,
+          "sd_across_originals": 0.05174759792896856,
+          "bootstrap_95": [
+            0.013503113325637186,
+            0.049761310337747854
+          ]
+        }
+      }
+    },
+    "stiffness_low": {
+      "p0": {
+        "arms": {
+          "trained": {
+            "valid": 40,
+            "total": 40,
+            "failures": [],
+            "lower": 40,
+            "sign_reversals": 26,
+            "positive_originals": 26,
+            "converted_positive": 26,
+            "all_descent": 40,
+            "box_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.314670371165003,
+              "sd": 0.11988958885842152
+            },
+            "boundary_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.3126963972133262,
+              "sd": 0.12555836575926776
+            },
+            "accepted_steps": {
+              "valid": 40,
+              "total": 40,
+              "mean": 144.9,
+              "sd": 21.118469252996146
+            },
+            "displacement_rms_normalized": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.4520292173862554,
+              "sd": 0.008635098875538703
+            },
+            "distance_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.675539853164047,
+              "sd": 0.06518133381073382
+            },
+            "cosine": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.9855751805433354,
+              "sd": 0.004208936742722167
+            },
+            "top_overlap": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.889966569130036,
+              "sd": 0.04875921278271581
+            },
+            "acute_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.9919925226908362,
+              "sd": 0.004960100277831199
+            }
+          },
+          "untrained": {
+            "valid": 40,
+            "total": 40,
+            "failures": [],
+            "lower": 36,
+            "sign_reversals": 11,
+            "positive_originals": 26,
+            "converted_positive": 11,
+            "all_descent": 26,
+            "box_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.10807844683859517,
+              "sd": 0.0703487211334696
+            },
+            "boundary_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.10759422728940429,
+              "sd": 0.07301378737150428
+            },
+            "accepted_steps": {
+              "valid": 40,
+              "total": 40,
+              "mean": 141.75,
+              "sd": 28.90279908368383
+            },
+            "displacement_rms_normalized": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.4504494613276463,
+              "sd": 0.029771914637841786
+            },
+            "distance_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.7186605590672025,
+              "sd": 0.024064683799876252
+            },
+            "cosine": {
+              "valid": 40,
+              "total": 40,
+              "mean": -0.18352179563768564,
+              "sd": 0.05170650231061165
+            },
+            "top_overlap": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.38112647662818444,
+              "sd": 0.07468640829795907
+            },
+            "acute_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.4527397420853748,
+              "sd": 0.04485647946381221
+            }
+          }
+        },
+        "complete_valid_pairs": 40,
+        "total_originals": 40,
+        "box_gain": {
+          "mean": 0.20659192432640783,
+          "sd_across_originals": 0.08679551162863194,
+          "bootstrap_95": [
+            0.180628444666092,
+            0.23388192213197503
+          ]
+        },
+        "boundary_gain": {
+          "mean": 0.20510216992392188,
+          "sd_across_originals": 0.0903709889091476,
+          "bootstrap_95": [
+            0.1779430300365112,
+            0.23290444363587856
+          ]
+        }
+      },
+      "p1": {
+        "arms": {
+          "trained": {
+            "valid": 40,
+            "total": 40,
+            "failures": [],
+            "lower": 0,
+            "sign_reversals": 7,
+            "positive_originals": 26,
+            "converted_positive": 0,
+            "all_descent": 40,
+            "box_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": -0.09665576208458145,
+              "sd": 0.03905939766501393
+            },
+            "boundary_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": -0.09755040643693427,
+              "sd": 0.04054841348432798
+            },
+            "accepted_steps": {
+              "valid": 40,
+              "total": 40,
+              "mean": 149.25,
+              "sd": 3.3416562759605704
+            },
+            "displacement_rms_normalized": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.28351256224740495,
+              "sd": 0.05501739705504533
+            },
+            "distance_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.8026265055121599,
+              "sd": 0.07386966127782985
+            },
+            "cosine": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.4723795437198831,
+              "sd": 0.05933453239492384
+            },
+            "top_overlap": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.3507870095273935,
+              "sd": 0.04645974205515213
+            },
+            "acute_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.7754359924470722,
+              "sd": 0.03513492729472247
+            }
+          },
+          "untrained": {
+            "valid": 40,
+            "total": 40,
+            "failures": [],
+            "lower": 40,
+            "sign_reversals": 26,
+            "positive_originals": 26,
+            "converted_positive": 26,
+            "all_descent": 40,
+            "box_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.22555599189131864,
+              "sd": 0.1094081556400312
+            },
+            "boundary_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.22525582593271473,
+              "sd": 0.11023653227065633
+            },
+            "accepted_steps": {
+              "valid": 40,
+              "total": 40,
+              "mean": 147.175,
+              "sd": 17.866868779951343
+            },
+            "displacement_rms_normalized": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.47091821499855335,
+              "sd": 0.014353742043976433
+            },
+            "distance_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.4513756866317024,
+              "sd": 0.056383615391619
+            },
+            "cosine": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.43070307407725733,
+              "sd": 0.06202268289786899
+            },
+            "top_overlap": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.2515854372312313,
+              "sd": 0.04182835037473753
+            },
+            "acute_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.7500133031425613,
+              "sd": 0.034882792416446554
+            }
+          }
+        },
+        "complete_valid_pairs": 40,
+        "total_originals": 40,
+        "box_gain": {
+          "mean": -0.3222117539759001,
+          "sd_across_originals": 0.08002995217598628,
+          "bootstrap_95": [
+            -0.34660570910462973,
+            -0.2972048469531461
+          ]
+        },
+        "boundary_gain": {
+          "mean": -0.322806232369649,
+          "sd_across_originals": 0.08389152259675366,
+          "bootstrap_95": [
+            -0.3488724753347789,
+            -0.2964677662438802
+          ]
+        }
+      },
+      "p2": {
+        "arms": {
+          "trained": {
+            "valid": 40,
+            "total": 40,
+            "failures": [],
+            "lower": 2,
+            "sign_reversals": 7,
+            "positive_originals": 26,
+            "converted_positive": 0,
+            "all_descent": 0,
+            "box_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": -0.08445656963407108,
+              "sd": 0.057495411911364966
+            },
+            "boundary_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": -0.0850313187337085,
+              "sd": 0.06060404792805232
+            },
+            "accepted_steps": {
+              "valid": 40,
+              "total": 40,
+              "mean": 144.925,
+              "sd": 18.572639788623174
+            },
+            "displacement_rms_normalized": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.4686403398465407,
+              "sd": 0.012094320481147551
+            },
+            "distance_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.890198366014879,
+              "sd": 0.03687613746207351
+            },
+            "cosine": {
+              "valid": 40,
+              "total": 40,
+              "mean": -0.21362276920333056,
+              "sd": 0.012460116784920938
+            },
+            "top_overlap": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.556076274679889,
+              "sd": 0.07381739161689937
+            },
+            "acute_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.4035369239307579,
+              "sd": 0.015122555160784097
+            }
+          },
+          "untrained": {
+            "valid": 40,
+            "total": 40,
+            "failures": [],
+            "lower": 36,
+            "sign_reversals": 15,
+            "positive_originals": 26,
+            "converted_positive": 15,
+            "all_descent": 21,
+            "box_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.15239341272254747,
+              "sd": 0.09221788605821817
+            },
+            "boundary_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.1517973442096138,
+              "sd": 0.09541921949695925
+            },
+            "accepted_steps": {
+              "valid": 40,
+              "total": 40,
+              "mean": 148.6,
+              "sd": 8.854377448471462
+            },
+            "displacement_rms_normalized": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.4592743256188795,
+              "sd": 0.011157046786492477
+            },
+            "distance_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.6726345066380264,
+              "sd": 0.04173289228133477
+            },
+            "cosine": {
+              "valid": 40,
+              "total": 40,
+              "mean": -0.03589672170891092,
+              "sd": 0.04331118598696926
+            },
+            "top_overlap": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.257739049311356,
+              "sd": 0.05759536510527206
+            },
+            "acute_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.5177534335498291,
+              "sd": 0.03280328866777687
+            }
+          }
+        },
+        "complete_valid_pairs": 40,
+        "total_originals": 40,
+        "box_gain": {
+          "mean": -0.23684998235661853,
+          "sd_across_originals": 0.04939668464206981,
+          "bootstrap_95": [
+            -0.2514677109832676,
+            -0.22110980169939964
+          ]
+        },
+        "boundary_gain": {
+          "mean": -0.23682866294332233,
+          "sd_across_originals": 0.04959745271906653,
+          "bootstrap_95": [
+            -0.25178785411168564,
+            -0.22106914819944462
+          ]
+        }
+      },
+      "p3": {
+        "arms": {
+          "trained": {
+            "valid": 40,
+            "total": 40,
+            "failures": [],
+            "lower": 40,
+            "sign_reversals": 26,
+            "positive_originals": 26,
+            "converted_positive": 26,
+            "all_descent": 40,
+            "box_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.3130606827536438,
+              "sd": 0.12025582365892205
+            },
+            "boundary_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.3140075335742021,
+              "sd": 0.12320368657343624
+            },
+            "accepted_steps": {
+              "valid": 40,
+              "total": 40,
+              "mean": 143.65,
+              "sd": 28.046253006280672
+            },
+            "displacement_rms_normalized": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.4523017616174402,
+              "sd": 0.007845097357975929
+            },
+            "distance_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.7064759439599131,
+              "sd": 0.06464976950931192
+            },
+            "cosine": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.7343725036404196,
+              "sd": 0.09962379136642592
+            },
+            "top_overlap": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.5466016831770439,
+              "sd": 0.08387046156271194
+            },
+            "acute_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.8682552077206134,
+              "sd": 0.0507654887622083
+            }
+          },
+          "untrained": {
+            "valid": 40,
+            "total": 40,
+            "failures": [],
+            "lower": 35,
+            "sign_reversals": 14,
+            "positive_originals": 26,
+            "converted_positive": 14,
+            "all_descent": 8,
+            "box_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.10850497740101454,
+              "sd": 0.08011205169416352
+            },
+            "boundary_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.10690396334458048,
+              "sd": 0.08082316408078946
+            },
+            "accepted_steps": {
+              "valid": 40,
+              "total": 40,
+              "mean": 150.0,
+              "sd": 0.0
+            },
+            "displacement_rms_normalized": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.4673281577447799,
+              "sd": 0.021408608242366102
+            },
+            "distance_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.6951090697418268,
+              "sd": 0.024926635170535172
+            },
+            "cosine": {
+              "valid": 40,
+              "total": 40,
+              "mean": -0.27549132482193606,
+              "sd": 0.044136322073617604
+            },
+            "top_overlap": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.4699278643640913,
+              "sd": 0.08332449927852745
+            },
+            "acute_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.3936121372791616,
+              "sd": 0.047601733808286965
+            }
+          }
+        },
+        "complete_valid_pairs": 40,
+        "total_originals": 40,
+        "box_gain": {
+          "mean": 0.2045557053526293,
+          "sd_across_originals": 0.08103136839602046,
+          "bootstrap_95": [
+            0.18061287021313363,
+            0.23025072792046186
+          ]
+        },
+        "boundary_gain": {
+          "mean": 0.20710357022962161,
+          "sd_across_originals": 0.0821407961952295,
+          "bootstrap_95": [
+            0.18268762738064928,
+            0.23281945456789427
+          ]
+        }
+      },
+      "p4": {
+        "arms": {
+          "trained": {
+            "valid": 40,
+            "total": 40,
+            "failures": [],
+            "lower": 40,
+            "sign_reversals": 26,
+            "positive_originals": 26,
+            "converted_positive": 26,
+            "all_descent": 40,
+            "box_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.3202204653465067,
+              "sd": 0.11921162202640105
+            },
+            "boundary_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.318882093588261,
+              "sd": 0.12305716375487533
+            },
+            "accepted_steps": {
+              "valid": 40,
+              "total": 40,
+              "mean": 144.55,
+              "sd": 20.326753874559586
+            },
+            "displacement_rms_normalized": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.45306912991948456,
+              "sd": 0.0071570511315129206
+            },
+            "distance_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.7320200381407839,
+              "sd": 0.053029391887604485
+            },
+            "cosine": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.7066452304620529,
+              "sd": 0.05517187197543373
+            },
+            "top_overlap": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.5203860710942895,
+              "sd": 0.07125299956709022
+            },
+            "acute_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.8588602959148603,
+              "sd": 0.02531050244202991
+            }
+          },
+          "untrained": {
+            "valid": 40,
+            "total": 40,
+            "failures": [],
+            "lower": 35,
+            "sign_reversals": 15,
+            "positive_originals": 26,
+            "converted_positive": 15,
+            "all_descent": 10,
+            "box_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.12165712644538076,
+              "sd": 0.08459420869879697
+            },
+            "boundary_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.11940154823053258,
+              "sd": 0.08640860568105471
+            },
+            "accepted_steps": {
+              "valid": 40,
+              "total": 40,
+              "mean": 144.3,
+              "sd": 22.774479644481957
+            },
+            "displacement_rms_normalized": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.44497152057408884,
+              "sd": 0.02506170683340977
+            },
+            "distance_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.7238901686235595,
+              "sd": 0.033622413174651755
+            },
+            "cosine": {
+              "valid": 40,
+              "total": 40,
+              "mean": -0.20378250593815964,
+              "sd": 0.032538172557330304
+            },
+            "top_overlap": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.28608846754957434,
+              "sd": 0.07052451968140333
+            },
+            "acute_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.3963087583643427,
+              "sd": 0.026460277980622327
+            }
+          }
+        },
+        "complete_valid_pairs": 40,
+        "total_originals": 40,
+        "box_gain": {
+          "mean": 0.19856333890112599,
+          "sd_across_originals": 0.06965908962697238,
+          "bootstrap_95": [
+            0.17723540023885762,
+            0.21995462990022066
+          ]
+        },
+        "boundary_gain": {
+          "mean": 0.1994805453577284,
+          "sd_across_originals": 0.0687554601414932,
+          "bootstrap_95": [
+            0.17847735245004212,
+            0.22033272281050637
+          ]
+        }
+      },
+      "p5": {
+        "arms": {
+          "trained": {
+            "valid": 40,
+            "total": 40,
+            "failures": [],
+            "lower": 40,
+            "sign_reversals": 26,
+            "positive_originals": 26,
+            "converted_positive": 26,
+            "all_descent": 40,
+            "box_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.3190341225568243,
+              "sd": 0.11831271878899444
+            },
+            "boundary_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.3198362106458327,
+              "sd": 0.1209876021911724
+            },
+            "accepted_steps": {
+              "valid": 40,
+              "total": 40,
+              "mean": 146.875,
+              "sd": 19.764235376052373
+            },
+            "displacement_rms_normalized": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.45297107506195944,
+              "sd": 0.008197308037618005
+            },
+            "distance_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.6246923440769976,
+              "sd": 0.07138256941440373
+            },
+            "cosine": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.9880248710975812,
+              "sd": 0.006763539253089171
+            },
+            "top_overlap": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.8977573158794414,
+              "sd": 0.047834825037749405
+            },
+            "acute_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.9928330731619223,
+              "sd": 0.005654614294317928
+            }
+          },
+          "untrained": {
+            "valid": 40,
+            "total": 40,
+            "failures": [],
+            "lower": 34,
+            "sign_reversals": 9,
+            "positive_originals": 26,
+            "converted_positive": 9,
+            "all_descent": 2,
+            "box_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.07173198400008503,
+              "sd": 0.06884984925661793
+            },
+            "boundary_reduction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.07207108793404758,
+              "sd": 0.06992738269475718
+            },
+            "accepted_steps": {
+              "valid": 40,
+              "total": 40,
+              "mean": 144.0,
+              "sd": 22.82935582051073
+            },
+            "displacement_rms_normalized": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.41179402052775416,
+              "sd": 0.036323610971050864
+            },
+            "distance_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.7844655569125047,
+              "sd": 0.014210752313737304
+            },
+            "cosine": {
+              "valid": 40,
+              "total": 40,
+              "mean": -0.29081143515249613,
+              "sd": 0.041962963370901336
+            },
+            "top_overlap": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.30733679418811727,
+              "sd": 0.06290547331455733
+            },
+            "acute_fraction": {
+              "valid": 40,
+              "total": 40,
+              "mean": 0.3464654691028201,
+              "sd": 0.022199384266340123
+            }
+          }
+        },
+        "complete_valid_pairs": 40,
+        "total_originals": 40,
+        "box_gain": {
+          "mean": 0.24730213855673927,
+          "sd_across_originals": 0.0751780227806839,
+          "bootstrap_95": [
+            0.22451952446676285,
+            0.2709533592942673
+          ]
+        },
+        "boundary_gain": {
+          "mean": 0.24776512271178505,
+          "sd_across_originals": 0.07900307221059961,
+          "bootstrap_95": [
+            0.22355860043589731,
+            0.2723562218901223
+          ]
+        }
+      }
+    }
+  },
+  "fresh_p1_p5": {
+    "node_low": {
+      "complete_paired_originals": 31,
+      "total_originals": 31,
+      "valid_pair_draws": 155,
+      "total_pair_draws": 155,
+      "arms": {
+        "trained": {
+          "valid": 155,
+          "total": 155,
+          "lower": 144,
+          "sign_reversals": 74,
+          "converted_positive": 74,
+          "all_descent": 148,
+          "original_positive_trials": 75,
+          "negative_final": 154,
+          "lost_negative": 0,
+          "box_reduction": {
+            "mean": 0.25627951128431903,
+            "sd_across_pair_means": 0.0532162371648385
+          },
+          "boundary_reduction": {
+            "mean": 0.25571896232887714,
+            "sd_across_pair_means": 0.053868927730915804
+          },
+          "accepted_steps": {
+            "mean": 133.3741935483871,
+            "sd_across_pair_means": 15.335030595714114
+          },
+          "displacement_rms_normalized": {
+            "mean": 0.2354161965507898,
+            "sd_across_pair_means": 0.03903714030256487
+          },
+          "distance_fraction": {
+            "mean": 0.09168085008675994,
+            "sd_across_pair_means": 0.0865610155231995
+          },
+          "cosine": {
+            "mean": 0.8659604269618785,
+            "sd_across_pair_means": 0.1110465582705337
+          },
+          "top_overlap": {
+            "mean": 0.7059105326282996,
+            "sd_across_pair_means": 0.13474443005095818
+          },
+          "acute_fraction": {
+            "mean": 0.9337483407746104,
+            "sd_across_pair_means": 0.05798715231526956
+          }
+        },
+        "untrained": {
+          "valid": 155,
+          "total": 155,
+          "lower": 148,
+          "sign_reversals": 75,
+          "converted_positive": 75,
+          "all_descent": 153,
+          "original_positive_trials": 75,
+          "negative_final": 155,
+          "lost_negative": 0,
+          "box_reduction": {
+            "mean": 0.2750273643934707,
+            "sd_across_pair_means": 0.01153379980430918
+          },
+          "boundary_reduction": {
+            "mean": 0.2733222181965305,
+            "sd_across_pair_means": 0.01107887598998439
+          },
+          "accepted_steps": {
+            "mean": 141.60645161290324,
+            "sd_across_pair_means": 0.7518274648752126
+          },
+          "displacement_rms_normalized": {
+            "mean": 0.2622715146223125,
+            "sd_across_pair_means": 0.009483223694202335
+          },
+          "distance_fraction": {
+            "mean": 0.08816364981690233,
+            "sd_across_pair_means": 0.01936007941674458
+          },
+          "cosine": {
+            "mean": 0.3833248625623462,
+            "sd_across_pair_means": 0.05381022919750625
+          },
+          "top_overlap": {
+            "mean": 0.3162253385820249,
+            "sd_across_pair_means": 0.03141378567256701
+          },
+          "acute_fraction": {
+            "mean": 0.6841836319601035,
+            "sd_across_pair_means": 0.02626723385935956
+          }
+        }
+      },
+      "consistent_across_p1_p5": {
+        "trained": {
+          "lower": 26,
+          "converted_positive": 14,
+          "valid_all_five": 31,
+          "positive_originals": 15
+        },
+        "untrained": {
+          "lower": 29,
+          "converted_positive": 15,
+          "valid_all_five": 31,
+          "positive_originals": 15
+        }
+      },
+      "box_gain": {
+        "mean": -0.018747853109151662,
+        "sd_across_originals": 0.03369275664449026,
+        "bootstrap_95": [
+          -0.030347612149802385,
+          -0.007120344953965086
+        ],
+        "sd_across_pair_means": 0.052900395343943675
+      },
+      "boundary_gain": {
+        "mean": -0.017603255867653357,
+        "sd_across_originals": 0.03782497497084895,
+        "bootstrap_95": [
+          -0.03056952616801222,
+          -0.004637610373706622
+        ]
+      }
+    },
+    "stiffness_low": {
+      "complete_paired_originals": 40,
+      "total_originals": 40,
+      "valid_pair_draws": 200,
+      "total_pair_draws": 200,
+      "arms": {
+        "trained": {
+          "valid": 200,
+          "total": 200,
+          "lower": 122,
+          "sign_reversals": 92,
+          "converted_positive": 78,
+          "all_descent": 160,
+          "original_positive_trials": 130,
+          "negative_final": 134,
+          "lost_negative": 14,
+          "box_reduction": {
+            "mean": 0.15424058778766445,
+            "sd_across_pair_means": 0.22352592845215882
+          },
+          "boundary_reduction": {
+            "mean": 0.15402882252753058,
+            "sd_across_pair_means": 0.22399985407829429
+          },
+          "accepted_steps": {
+            "mean": 145.85,
+            "sd_across_pair_means": 2.235858336299503
+          },
+          "displacement_rms_normalized": {
+            "mean": 0.422098973738566,
+            "sd_across_pair_means": 0.07777650323015714
+          },
+          "distance_fraction": {
+            "mean": 0.7512026395409467,
+            "sd_across_pair_means": 0.10042102658543825
+          },
+          "cosine": {
+            "mean": 0.5375598759433212,
+            "sd_across_pair_means": 0.45792128730584464
+          },
+          "top_overlap": {
+            "mean": 0.5743216708716115,
+            "sd_across_pair_means": 0.19911598529953878
+          },
+          "acute_fraction": {
+            "mean": 0.7797842986350452,
+            "sd_across_pair_means": 0.22419349353081203
+          }
+        },
+        "untrained": {
+          "valid": 200,
+          "total": 200,
+          "lower": 180,
+          "sign_reversals": 79,
+          "converted_positive": 79,
+          "all_descent": 81,
+          "original_positive_trials": 130,
+          "negative_final": 149,
+          "lost_negative": 0,
+          "box_reduction": {
+            "mean": 0.1359686984920693,
+            "sd_across_pair_means": 0.0578383240928875
+          },
+          "boundary_reduction": {
+            "mean": 0.13508595393029782,
+            "sd_across_pair_means": 0.05792446567309346
+          },
+          "accepted_steps": {
+            "mean": 146.815,
+            "sd_across_pair_means": 2.6319906914728977
+          },
+          "displacement_rms_normalized": {
+            "mean": 0.4508572478928112,
+            "sd_across_pair_means": 0.024006030431229775
+          },
+          "distance_fraction": {
+            "mean": 0.6654949977095239,
+            "sd_across_pair_means": 0.1268257024124693
+          },
+          "cosine": {
+            "mean": -0.07505578270884908,
+            "sd_across_pair_means": 0.3002586096404617
+          },
+          "top_overlap": {
+            "mean": 0.314535522528874,
+            "sd_across_pair_means": 0.08971676144495111
+          },
+          "acute_fraction": {
+            "mean": 0.480830620287743,
+            "sd_across_pair_means": 0.1632694197196526
+          }
+        }
+      },
+      "consistent_across_p1_p5": {
+        "trained": {
+          "lower": 0,
+          "converted_positive": 0,
+          "valid_all_five": 40,
+          "positive_originals": 26
+        },
+        "untrained": {
+          "lower": 34,
+          "converted_positive": 9,
+          "valid_all_five": 40,
+          "positive_originals": 26
+        }
+      },
+      "box_gain": {
+        "mean": 0.018271889295595173,
+        "sd_across_originals": 0.03819799648453689,
+        "bootstrap_95": [
+          0.006791102647347706,
+          0.029971879638609967
+        ],
+        "sd_across_pair_means": 0.2741704774100486
+      },
+      "boundary_gain": {
+        "mean": 0.018942868597232758,
+        "sd_across_originals": 0.03789131609459202,
+        "bootstrap_95": [
+          0.007350786431554887,
+          0.030525360314724182
+        ]
+      }
+    }
+  }
+}

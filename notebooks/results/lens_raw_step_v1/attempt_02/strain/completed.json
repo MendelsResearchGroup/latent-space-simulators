@@ -1,0 +1,15 @@
+{
+  "branches": 0,
+  "compressive": 960,
+  "finished": 1798553120.3524127,
+  "flags": 0,
+  "max_error": 1.0965912265459288e-06,
+  "outputs": {
+    "aggregate.json": "4e717447e5f4ff74ea87c2667e04f75f916dcef6be8b04b7ec73eeaa1a770b65",
+    "per_fit.csv": "689ecc67debe05e1ae1acbb8b8a3cfe31e3f80ecab13b23f599d3e291d97327c",
+    "per_network.csv": "23286edc531f4c499e601ec47dcd6c41bc5852a9bbffcc60ece398050966bc3b",
+    "plan.json": "88787e95d8e8fd68a8ae0cec10dad98a0605d940ced8a87f2093bdf680942a78"
+  },
+  "total": 960,
+  "valid": 960
+}

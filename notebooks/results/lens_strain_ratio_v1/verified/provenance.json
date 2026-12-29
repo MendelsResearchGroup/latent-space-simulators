@@ -1,0 +1,29 @@
+{
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "python": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "numpy": "2.2.6",
+  "utc": "2026-12-29T13:43:01.784706+00:00",
+  "inputs": {
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_repeat_v1/protocol.json": "12299ca570f94922150ad1e2806ad8279e9aad371406117e601b8dfb2a5e959f",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_strain_ratio_v1/historical/plan.json": "5a37a5d801a1d463a2319555834ceed5fea40e7fb942aa0415d9f96f69533495",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_strain_ratio_v1/historical/lock.json": "db68bef39c5e6ff9a5b646707fdf0ef212abe783a264a7f3273f85fba5881b66",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_strain_ratio_v1/historical/run_frozen.py": "8e5e1bf88e6ce6721f33c62f372762e54f29f13c115433bbb0b66b1e9929469f",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_strain_ratio_v1/historical/per_fit.csv": "72fd5c2c6be9b96e1ba8fc4890075272617bef4555980d5b3b337a4774cd8f92",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_strain_ratio_v1/historical/per_network.csv": "f6688d262caef8e0b89ecf329888331e89c5ade65fbafc442b816da807daa6b0",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_strain_ratio_v1/new/audit/plan.json": "b600c3fb4b90127554b0f1be01ea7d7cf3e9cf8434c8b3541acb52b07eb6fab2",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_strain_ratio_v1/new/audit/lock.json": "bc7cf3e7bfd269e1576e044d4c2bcef12e1c5be6a8eb53d81919d486ec8a322a",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_strain_ratio_v1/new/audit/run_frozen.py": "e395dc34ab3a0bf1d0c86b29549a20859fc9e34aa5ea6dd72b0f15498ade22ff",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_strain_ratio_v1/new/audit/per_fit.csv": "f5c1d2580bf45582ec7848d6dbcb957e59699cc81d24e5b6ef95402e2c11fe53",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_strain_ratio_v1/new/audit/per_network.csv": "2e82df0085edbb80b10d58eb7b08feeb5f32f1a138cfab64bf4c3ee20b342770"
+  },
+  "source": {
+    "/home/alexz/latent-space-simulators/hpc/experiments/lens_strain_ratio_v1/collect.py": "abd329ed15df6920c779bd2b11dfae56efba97b1c4a78a34098b78b09cadb5cd",
+    "/home/alexz/latent-space-simulators/hpc/experiments/lens_repeat_v1/predictions.py": "1c499080105f3cba9ae75a378ed28cdc269289159fa56208baa3e4a20eb314b0"
+  },
+  "outputs": {
+    "fits.csv": "b129e5af9644c69b5d4c02f1312568cd35e9a090a4812189f053867462d8dee5",
+    "checks.json": "8c7105b84f7ae5c5b5abdf81a6d4c8b917865134b88215bf9be78c3ea83a88b2",
+    "estimates.csv": "b738ff83cbb466bf3bb66017ce4c2939f2c69a619740604ac82857af7751caa2"
+  },
+  "estimator": "-(db/b0)/(dw/w0) at frame 199. Bootstrap resamples 80 complete networks by family, holding all fits fixed."
+}

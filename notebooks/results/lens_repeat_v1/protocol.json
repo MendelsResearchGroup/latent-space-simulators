@@ -1,0 +1,413 @@
+{
+  "study": "lens_repeat_v1",
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "python": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "environment": "3.10.19 | packaged by conda-forge | (main, Oct 22 2025, 22:29:10) [GCC 14.3.0]",
+  "time_utc": "2026-12-29T12:56:31.680568+00:00",
+  "parent_commit": "2ced2ec5605cfaaa439930c540e869770ab4ad03",
+  "inputs": {
+    "hpc/experiments/lens_repeat_v1/plan.py": "45a5516a6275f7ffb9165503cb640845ef30e3c54afdf254bfce3d9e590b12af",
+    "notebooks/results/mini_temperature200_frames500/data_manifest.json": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+    "notebooks/results/lens_ae1_ensemble_v1/plan.json": "5e034512a27189a6ce79aca135e2f99936f5b07069f91c8a354b84d490458fe4",
+    "notebooks/results/lens_ae1_ensemble_v1/completed.json": "bd02b936063238a74cfe816abf4107a7c75ed41fa949bc20badf8a8bd07d3e67",
+    "notebooks/results/lens_ae1_ensemble_v1/networks.csv": "27c17860d917fca008b45287c231909b7334054eb3d589efaf504f60bbd15f40",
+    "notebooks/results/lens_fresh_holdout_v1/protocol.json": "f6bf51e7a57dee8e6f82c7e8ad6b7925b8c9024a2096d3c1419c00799f72f851",
+    "notebooks/results/lens_invariant_paper_v1/plan.json": "a4698be2baaeecaae179fcd7b65d6c405e9eb2fc6e0092e0de9ef36285df1743",
+    "notebooks/results/lens_sample_curve_v1/plan.json": "17e2e6d4cf51d1faf4b88d3092ba54c468ee0d87a9afe791a0ed8c5a59dd4dbd",
+    "notebooks/results/lens_sergey_ost_v1/tables/intervals_all_horizons.csv": "208e16f4b3ee9d002b00588b0723cd9b90909657aeed3f1e62cd57fc06cc3a35",
+    "notebooks/results/lens_gap_mechanics_v1/mechanics/summary.json": "66dba6548adcc44e2f4342a14d4810c079bc83d7fbf38264da471fa8ff87e918"
+  },
+  "seeds": [
+    123,
+    456,
+    1024
+  ],
+  "splits": {
+    "p0": {
+      "node_low": [
+        0
+      ],
+      "stiffness_low": [
+        0
+      ]
+    },
+    "p1": {
+      "node_low": [
+        8
+      ],
+      "stiffness_low": [
+        19
+      ]
+    },
+    "p2": {
+      "node_low": [
+        12
+      ],
+      "stiffness_low": [
+        4
+      ]
+    },
+    "p3": {
+      "node_low": [
+        6
+      ],
+      "stiffness_low": [
+        1
+      ]
+    },
+    "p4": {
+      "node_low": [
+        16
+      ],
+      "stiffness_low": [
+        16
+      ]
+    },
+    "p5": {
+      "node_low": [
+        4
+      ],
+      "stiffness_low": [
+        3
+      ]
+    },
+    "t1": {
+      "node_low": [
+        1,
+        2,
+        6,
+        10,
+        11,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "stiffness_low": [
+        2,
+        6,
+        7,
+        8,
+        9,
+        11,
+        13,
+        17,
+        18,
+        19
+      ]
+    },
+    "t2": {
+      "node_low": [
+        1,
+        2,
+        4,
+        6,
+        9,
+        10,
+        11,
+        14,
+        17,
+        19
+      ],
+      "stiffness_low": [
+        2,
+        3,
+        6,
+        9,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18
+      ]
+    },
+    "t3": {
+      "node_low": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        11,
+        19
+      ],
+      "stiffness_low": [
+        0,
+        2,
+        4,
+        5,
+        8,
+        10,
+        12,
+        14,
+        16,
+        19
+      ]
+    }
+  },
+  "split_seed": 20261229,
+  "sampling": "p0 is the historical pair. Randomly draw five distinct IDs per family without replacement from 1..19, pair in draw order. Independently draw 3 size-10 subsets per family from 0..19, no replacement within a subset. Training sets may overlap. No selection on outcomes or redraws. Draws are not new test sets.",
+  "subset_overlap": {
+    "node_low": {
+      "t1_t2": [
+        1,
+        2,
+        6,
+        10,
+        11,
+        14,
+        17
+      ],
+      "t1_t3": [
+        1,
+        2,
+        6,
+        11
+      ],
+      "t2_t3": [
+        1,
+        2,
+        4,
+        6,
+        9,
+        11,
+        19
+      ]
+    },
+    "stiffness_low": {
+      "t1_t2": [
+        2,
+        6,
+        9,
+        11,
+        17,
+        18
+      ],
+      "t1_t3": [
+        2,
+        8,
+        19
+      ],
+      "t2_t3": [
+        2,
+        12,
+        14
+      ]
+    }
+  },
+  "validation": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "evaluation": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+  ],
+  "training": "Same frozen paper recipe, fresh invariant 2D, 16 fixed context, train-only normalization. One low-T 500-frame path per ID. Three fixed initializations per draw. Both families shared. No p or strain supervision. AE validation displacement error across families, earliest improvement >1e-8, patience 12, cap 60. Freeze before propagator fitting. Record epoch 0 and every 2 validation rollout p R2, one-step and latent state losses. Propagator selection is response-informed on validation only. Equal family mean, require all 20/20 per family, earliest gain >1e-4, patience 20, cap 200. Evaluate frozen checkpoints once on reused analysis cohort. Separately report AE and rollouts by source, mean and sample SD over fits and draw means. Predictions are conditional on this cohort. No independent final test.",
+  "estimator": "Physical coordinates. 10% fixed frame-0 side groups, endpoint changes of opposing mean spans from 0 to 199. p=-dw*db/max(dw^2,db^2), largest absolute change >1e-12. Require finite values and report valid/total. No post-hoc sign exclusions.",
+  "engineering": {
+    "seeds": [
+      123,
+      456,
+      1024
+    ],
+    "reference": 70,
+    "cycles": 150,
+    "pairs": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+    ],
+    "source_plan_sha256": "5e034512a27189a6ce79aca135e2f99936f5b07069f91c8a354b84d490458fe4",
+    "originals": {
+      "node_low": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230
+      ],
+      "stiffness_low": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239
+      ]
+    },
+    "rule": "One three-encoder optimization per original per arm per pair. Start from each of the same 71 untouched originals. Reuse p0 trained endpoints. Matched untrained weights at initialization, same training-pair normalization, same node 70 calibration reference (selected on measured p), separately encoded in each model. Relative squared distances averaged equally. Follow locked source geometry, no crossings, .035 mean spring lengths per step, .70 net cap, 8 halvings, 150 cycles. Fixed cell, connectivity, stiffnesses, reset rest lengths. Single start and last accepted geometry only. No simulator during search. Seal and hash every endpoint before independent LAMMPS, 1e-7 K, seed 904298+ID. Geometry valid all 51 frames. Primary p box OLS 10..50, boundary sensitivity. Include failures as nonwins. No outcome changes to objective, constraints, number of fits, comparisons, or datasets. ID200 both families first."
+  },
+  "primary": "Per family for p1..5, average paired gain in physical p reduction (initialization p minus trained p), averaged over training draws within original then whole originals. Paired intervals conditional on the five draws. Report each pair and p0 separately, valid/total by arm, conversion counts from positive p, fraction consistently converted, reductions and sign reversals, accepted steps, displacement and gradient agreement. If any failure, include all denominators for success and use full valid paired cases for continuous effects with coverage. No seed selection.",
+  "uncertainty": {
+    "seed": 20261230,
+    "draws": 10000,
+    "method": "Percentile 95% paired bootstrap of entire held-out originals within family, retaining their fit and arm identities. Report SD across split means separately from within-split initialization SD. Use paired original packing for two stiffness laws and keep repeats nested. No treating seeds or thermal repeats as independent networks."
+  },
+  "independent": "Original p0 cohort only, all 71 originals plus 71 frozen designs. Stress-free fixed-shear, free transverse response from relaxed C12/C22 and independent equilibrium solve. Compare signs and closest-to-zero endpoint to measured p, no exclusions, no redesign.",
+  "retained": "Reuse the five mixed LENS/GNN seeds, all original mixed repeats, and all 20 geometry-control packings under two stiffness laws. Audit identity and uncertainty without refitting them."
+}

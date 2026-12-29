@@ -1,0 +1,425 @@
+[
+  {
+    "name": "lens_repeat_linear_v1",
+    "pid": 2249736,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 1,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_repeat_v1.linear"
+    ],
+    "started_utc": "2026-12-29T12:56:39Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T12:56:43Z",
+    "sha256": {
+      "receipt.json": "7888ad76d62cc73a1b3f33a465c62d925d5c5e59fe91204649819dae3f115bc3",
+      "completed.json": "32932326ffe54df8459118987c60ee41cffe6d1443fa55769007d9c7fa58d623",
+      "run.log": "2ab15893b2b16f02a5ca4c5e503ed0ddb3d0a0b00f611f2587fd4ac46443fb4f"
+    }
+  },
+  {
+    "name": "lens_repeat_gpu_v1",
+    "pid": 2250115,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": true,
+    "cpu_threads": 3,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_repeat_v1.train"
+    ],
+    "started_utc": "2026-12-29T12:58:24Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T13:31:35Z",
+    "sha256": {
+      "receipt.json": "c84c8f02c28efe178183d38c60c4b39393d09b6a267c0dbb88f93f7ebc3943f7",
+      "completed.json": "f7dab9bcfd1615043ba81683d1ea3b75fa52ea4cf9b59b8ea3269295e0937f4a",
+      "run.log": "327e249e821cc693ca6aa8cfe04cd5ec60e5a542f3c1e5c4579173fab72625e5"
+    }
+  },
+  {
+    "name": "lens_repeat_eng0_v1",
+    "pid": 2251352,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 1,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_repeat_v1.engineer",
+      "--pairs",
+      "p0",
+      "--workers",
+      "12"
+    ],
+    "started_utc": "2026-12-29T13:00:02Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T13:50:02Z",
+    "sha256": {
+      "receipt.json": "d7184c4cf044a3f5bacaff3ffe5f40b092f30a1d180c45a8253b3b4072b847cc",
+      "completed.json": "8b57420ea0720210f5ab33162ec94fd686569f4d61d115b1c11c25228597b1dd",
+      "run.log": "a0cacb9321d6222f5512f002686d173fb31c94b03b711f401f60909fe3327c52"
+    }
+  },
+  {
+    "name": "lens_repeat_lineage_v1",
+    "pid": 2252384,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 1,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_repeat_v1.lineage"
+    ],
+    "started_utc": "2026-12-29T13:01:52Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T13:02:51Z",
+    "sha256": {
+      "receipt.json": "7c5b27632b308f594fb733122c3e428a1488c360019997fb52af076ce29e8634",
+      "completed.json": "7c1f2c7d2099d730307426d43425fab81dc6fbcd102d2ad65b7667a8485977ed",
+      "run.log": "3d52dcb793bdbd29cb1467717b5553cd0af450f088bf02fd39a788e39da88d63"
+    }
+  },
+  {
+    "name": "lens_repeat_retained_v1",
+    "pid": 2252410,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 1,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_repeat_v1.retained"
+    ],
+    "started_utc": "2026-12-29T13:01:53Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 1,
+    "ended_utc": "2026-12-29T13:01:54Z",
+    "sha256": {
+      "receipt.json": "b81564c157aa56c8b43f485cb3d4a27aef90690106e3291bd9d874f6a1f74774",
+      "completed.json": "810ddcbd4d21721d5201f759d4dbdb587360a88fc2e7deb9c716d87bf80c260b",
+      "run.log": "d6b77e57715864b47c2ce74cda58a187f46000356d558bcaa39c58f205b866e7"
+    }
+  },
+  {
+    "name": "lens_repeat_retained_retry_v1",
+    "pid": 2252623,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 1,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_repeat_v1.retained"
+    ],
+    "started_utc": "2026-12-29T13:02:21Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T13:02:21Z",
+    "sha256": {
+      "receipt.json": "79c6565919cd91a23f7721ad30291605e27158bec8fe339de68f131a2ca8bcc2",
+      "completed.json": "ee0a76d374c809e49b11d23c4a5ea71c5df6cc88044518e80a780fd92f0fc762",
+      "run.log": "77e57cc6c16bcbf5448664cc75fa732458b80aae0f6894564f6b91e2a9851e4b"
+    }
+  },
+  {
+    "name": "lens_repeat_eng1_v1",
+    "pid": 2253481,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 1,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_repeat_v1.engineer",
+      "--pairs",
+      "p1",
+      "--workers",
+      "8"
+    ],
+    "started_utc": "2026-12-29T13:05:17Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T14:28:38Z",
+    "sha256": {
+      "receipt.json": "d18a8ded37e4dc6ba5a53adb0f5a6e475f22290552f12231fb2a88f3db119c9c",
+      "completed.json": "0444f57579ccf166222b3245e3b1f515f8914892bcbf9cd02f295f54dceca4fe",
+      "run.log": "49a08f9aaf871a01c0c99ab7fabfb7fea6afc533b469f54b0d870bda70e8c081"
+    }
+  },
+  {
+    "name": "lens_raw_step_gpu_v1",
+    "pid": 2257084,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": true,
+    "cpu_threads": 3,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_raw_step_v1.run"
+    ],
+    "started_utc": "2026-12-29T13:32:31Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 1,
+    "ended_utc": "2026-12-29T13:34:33Z",
+    "sha256": {
+      "receipt.json": "1c1263e974c847794289c94e2beba0236279cdd1ef8b1f97331551cc815171fc",
+      "completed.json": "4d634b19b48dce5d839c9a06d786bac46905f5f1a0cee7c77e7b6a23f7910923",
+      "run.log": "d33186840f5a873eebceb6e8a07807d481116818daf3b55462911a97898cfbe4"
+    }
+  },
+  {
+    "name": "lens_repeat_pred_v1",
+    "pid": 2257247,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 1,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_repeat_v1.predictions"
+    ],
+    "started_utc": "2026-12-29T13:33:04Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T13:33:05Z",
+    "sha256": {
+      "receipt.json": "bfc3b74e0deab861b97efd84c966a5b6adb8baf4fa4a3e48fdc80c6e8db0d113",
+      "completed.json": "5f73df5e4f3df866e9cc615e49e022d30f2d5747f2487ebfabd7323141f85ca7",
+      "run.log": "c7a7e8f40833e3e2b42510b3dd8336dbba8c7d7d362506453c1c562627722458"
+    }
+  },
+  {
+    "name": "lens_raw_step_gpu_retry_v1",
+    "pid": 2259384,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": true,
+    "cpu_threads": 3,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_raw_step_v1.run"
+    ],
+    "started_utc": "2026-12-29T13:35:59Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T14:02:07Z",
+    "sha256": {
+      "receipt.json": "ed77c8d7bc8fa2dce55a0640c773878d85011d84cb057f86ee1055cac586a23a",
+      "completed.json": "443c80f31c4b0f5fb3ebd25b86dbbb469d668b66aab0b855e00885b723698c86",
+      "run.log": "e59542c40646bac9f1d8c5282c78d03d6ef4fab5675ea7ed663776f550d41c17"
+    }
+  },
+  {
+    "name": "lens_strain_ratio_hist_v1",
+    "pid": 2259624,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 2,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_strain_ratio_v1.run",
+      "--group",
+      "historical"
+    ],
+    "started_utc": "2026-12-29T13:36:31Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T13:37:46Z",
+    "sha256": {
+      "receipt.json": "e785e755221a98e96728e8dd8d5670ff363602684abed420facd96fed9cb08c4",
+      "completed.json": "5a3087cccd15cf5b3c31e9bbc60ee88fa915330f4d38a571411b81a9ed8aed8c",
+      "run.log": "deb8a76f14bbdcff9bd65237e2d650c9e6130d2c96a4ef8947d41749b0a16d34"
+    }
+  },
+  {
+    "name": "lens_strain_ratio_new_v1",
+    "pid": 2260336,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 2,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_strain_ratio_v1.run",
+      "--group",
+      "new"
+    ],
+    "started_utc": "2026-12-29T13:37:35Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 1,
+    "ended_utc": "2026-12-29T13:38:32Z",
+    "sha256": {
+      "receipt.json": "f6217833f49134c7826d5e0847c13bb1121c8caf0a2b8dbf1d99ae5fe75915b7",
+      "completed.json": "41b68de2b7136a1e91385157977bdbaba258791cb818648821d31d045675b9ab",
+      "run.log": "625bc6deabcced32ef6005e111ce023ac0a48425e39f9d2befec670be4d9271d"
+    }
+  },
+  {
+    "name": "lens_repeat_rank_v1",
+    "pid": 2261065,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 1,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_repeat_v1.latent_rank"
+    ],
+    "started_utc": "2026-12-29T13:39:25Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T13:39:28Z",
+    "sha256": {
+      "receipt.json": "be6c5fd68846dab4c08da2cba968d552c8e6bb6908a9e8504036716668741f50",
+      "completed.json": "15ac6b987b18d3a20006e9fbf687efaa7228a4930dbd838422afce16e8dc7d39",
+      "run.log": "d54fa9bdfa1aae082415cd4eb25be3fc310f7896c7a258623fad16ad26875138"
+    }
+  },
+  {
+    "name": "lens_repeat_eng25_v1",
+    "pid": 2261333,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 1,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_repeat_v1.engineer",
+      "--pairs",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "--workers",
+      "14"
+    ],
+    "started_utc": "2026-12-29T13:39:56Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T16:46:19Z",
+    "sha256": {
+      "receipt.json": "ea74525725b7a648cc508fd3f0df452bf4ed544e598e858508c34a1067e318a9",
+      "completed.json": "e72af35d8da8888403f34aa46d720d6c5d7678572354dd6a69d10349f970bf87",
+      "run.log": "dc48d8eeb917fc61153ac53818cdbd30c6717563660e9a2fb44fb9d87e03f127"
+    }
+  },
+  {
+    "name": "lens_strain_ratio_new_audit_v1",
+    "pid": 2261589,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 2,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_strain_ratio_v1.run",
+      "--group",
+      "new"
+    ],
+    "started_utc": "2026-12-29T13:40:24Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 1,
+    "ended_utc": "2026-12-29T13:41:52Z",
+    "sha256": {
+      "receipt.json": "772f132a0e0ed49607cd5b6de6a5d7af59a022d3777b81c4eecb74169ac7fa54",
+      "completed.json": "ab0ab87892eff8db60a38f599b3eef601115162f620e9156f3b082b50b2db32c",
+      "run.log": "0dc300c7828dc94b7748082f9695b149b34c9c6d2e2dd296eee019253b9863c6"
+    }
+  },
+  {
+    "name": "lens_strain_ratio_verify_v1",
+    "pid": 2262861,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 1,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_strain_ratio_v1.collect"
+    ],
+    "started_utc": "2026-12-29T13:43:00Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T13:43:01Z",
+    "sha256": {
+      "receipt.json": "a8efa7b99734596d68b2b6cc7f5f0da3f8921d0d8a923dd555f364b81baf201b",
+      "completed.json": "60afd0d63eaf46554e06dda83c439638947f23f466e7af16483cabf270918e82",
+      "run.log": "60290f4a0adb3dc0598e00a9be8a91c7906c6a27c0facc22cc29d16451fb8c14"
+    }
+  },
+  {
+    "name": "lens_repeat_summary0_v1",
+    "pid": 2264341,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 1,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_repeat_v1.collect_designs",
+      "p0"
+    ],
+    "started_utc": "2026-12-29T13:51:42Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T13:51:43Z",
+    "sha256": {
+      "receipt.json": "76e93439fe4cd3392ae7d5cb6010aa03a2e7d62b3fa0902056e66ecbba5aca81",
+      "completed.json": "b2e0e856b0d33b0620cf4f6dbf5f984e25da9f2502351ce1c721ccc2797e1637",
+      "run.log": "ea7434feebf9ee353392a53846bb0d6f640e542a54461e03028fe7879a41cb8b"
+    }
+  },
+  {
+    "name": "lens_raw_step_collect_v1",
+    "pid": 2265307,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 1,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_raw_step_v1.collect"
+    ],
+    "started_utc": "2026-12-29T14:03:41Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T14:03:43Z",
+    "sha256": {
+      "receipt.json": "d5355d4e50f0b0014509f34dbee6070f1d00ac1f512ed6b87597938de6be201f",
+      "completed.json": "d1dee0520084c910920547745d9fe3ad1dfb2613d5cc141d448b2239dcc85359",
+      "run.log": "8eccb994621efa04e63427645b3bf5da23e27c7bed9f61b224283408017eb43c"
+    }
+  },
+  {
+    "name": "lens_raw_step_strain_v1",
+    "pid": 2265431,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 2,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_raw_step_v1.rescore"
+    ],
+    "started_utc": "2026-12-29T14:04:18Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T14:05:24Z",
+    "sha256": {
+      "receipt.json": "eaccb784d62fe43338f4584f1faa9dad4cd774d39eb53e0a8534dedb8657f318",
+      "completed.json": "84ae5bc639b095bc408837d33ef08ee60bc0530d1a5853a2491f91184dc096f1",
+      "run.log": "d607fbf3c5729570776aa663fae35c1e3037a46f558ad571b0abaa4e12ec5bb7"
+    }
+  },
+  {
+    "name": "lens_repeat_summary_v1",
+    "pid": 2289881,
+    "host": "danm-ub2-X870-GAMING-WIFI6",
+    "gpu": false,
+    "cpu_threads": 1,
+    "python_args": [
+      "-m",
+      "hpc.experiments.lens_repeat_v1.collect_designs",
+      "all"
+    ],
+    "started_utc": "2026-12-29T16:46:32Z",
+    "environment": "modular-network-simulator",
+    "exit_code": 0,
+    "ended_utc": "2026-12-29T16:46:33Z",
+    "sha256": {
+      "receipt.json": "6690ab5c184af9f0cb7449a2a54417d2fd9db31dfe13d41aa3719220eeb46d01",
+      "completed.json": "31abc7eb998b3de7737359f7ca8b6fb2b9cd7d11844267a4c421ff8780c86846",
+      "run.log": "934c13b3f54cdf378192d4d96dd2d1cc5b0c5724a2922cdb57b0a0d654774def"
+    }
+  }
+]

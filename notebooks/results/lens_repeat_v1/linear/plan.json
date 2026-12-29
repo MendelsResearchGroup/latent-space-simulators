@@ -1,0 +1,18 @@
+{
+  "question": "Do sealed ensemble originals and edits retain their whole-network signs under stress-free linear elasticity?",
+  "rule": "All 71 frozen originals and all 71 sealed terminal designs; no response filtering. Minimum-image springs, reset rest lengths, fixed shear, free transverse stress, C=B-N, p=C12/C22. Compare to box OLS frames 10-50.",
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "python": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "numpy": "2.2.6",
+  "scipy": "1.15.2",
+  "pid": 2249737,
+  "started": 1798549001.4105177,
+  "files": {
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_ae1_ensemble_v1/plan.json": "5e034512a27189a6ce79aca135e2f99936f5b07069f91c8a354b84d490458fe4",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_ae1_ensemble_v1/networks.csv": "27c17860d917fca008b45287c231909b7334054eb3d589efaf504f60bbd15f40",
+    "/home/alexz/latent-space-simulators/hpc/experiments/lens_repeat_v1/linear.py": "577484fc76da3cff0b68674e779aca884153a2f0ec55db30586c587457e3663d",
+    "/home/alexz/latent-space-simulators/hpc/experiments/lens_gap_mechanics_v1/mechanics.py": "8cdde5e85108274283182801b0942c57a161e04b0a32b14639c8966a1f707843",
+    "/home/alexz/latent-space-simulators/src/lss/engineering/linear_response.py": "85c164a79d7837f663cef86544dec7bf0403c0a2598cf5f3490e93bbe0a7e705"
+  },
+  "expected_cases": 142
+}

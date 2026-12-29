@@ -1,0 +1,14 @@
+{
+  "note": "The same process ran the launch source train.py throughout. The source file on disk gained a fit=folder.name field in the completion receipt during the first fit. This field is absent from the running bytecode. The first fit recorded the launch hash; later recipes hash the disk variant train_receipt_tag.py. No training, checkpoint, engineering or scoring change. Original records preserved.",
+  "files": {
+    "fit_ae.py": "c289e1f96d8a912fcbaeabc9b4fd39ae68cfb413a2667c0c31321e2cca75868b",
+    "launch.cpython-310.pyc": "47d8d9f16c18ea9e6f0382ddc1e136af46f461f9aaf603941c1c2c4fd1f97daf",
+    "train_receipt_tag.py": "34633d43c29d56ade6544adaf224f369b24cf8960510fd2ad9159b70a8fb7f7a",
+    "train.py": "5555e1619d552dc9b8d986198791c8ee0be0a30630c9c061b3e8d58a6b4a7625",
+    "retained.py": "d9d4f1e7f80c407eefe6ceaf8adfa12e6ab189d5e54d2c20802caa624bda32cf",
+    "lineage.py": "1da9a4cb9e028e4f5199f8a6b8230d192e619677684270e2dc44e823529416ab",
+    "linear.py": "577484fc76da3cff0b68674e779aca884153a2f0ec55db30586c587457e3663d",
+    "plan.py": "45a5516a6275f7ffb9165503cb640845ef30e3c54afdf254bfce3d9e590b12af",
+    "engineer.py": "b9baa5d17f13bd7f2a27860cc4e07ffcd1bf3d6a46e192efe9e79cebf7edfdf0"
+  }
+}

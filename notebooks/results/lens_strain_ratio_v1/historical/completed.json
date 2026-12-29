@@ -1,0 +1,12 @@
+{
+  "files": {
+    "aggregate.json": "76495c7c51a002170f06310778eefcf6efd375fd5545fdef3d91dbd3c9dda8b4",
+    "per_fit.csv": "72fd5c2c6be9b96e1ba8fc4890075272617bef4555980d5b3b337a4774cd8f92",
+    "per_network.csv": "f6688d262caef8e0b89ecf329888331e89c5ade65fbafc442b816da807daa6b0",
+    "summary.json": "ebbf3990a4e24f524dc813146725eb035b52839d1e629cadaac5f3953de69407"
+  },
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "plan": "5a37a5d801a1d463a2319555834ceed5fea40e7fb942aa0415d9f96f69533495",
+  "python": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "time": 1798551463.0827053
+}

@@ -1,0 +1,15 @@
+{
+  "/home/alexz/latent-space-simulators/notebooks/results/lens_repeat_v1/protocol.json": "12299ca570f94922150ad1e2806ad8279e9aad371406117e601b8dfb2a5e959f",
+  "/home/alexz/latent-space-simulators/notebooks/results/mini_temperature200_frames500/data_manifest.json": "347c165087b2698131845318ddc37250a9f6689e5f707c2d7b34f2d8fc073f87",
+  "/home/alexz/latent-space-simulators/notebooks/results/lens_fresh_holdout_v1/protocol.json": "f6bf51e7a57dee8e6f82c7e8ad6b7925b8c9024a2096d3c1419c00799f72f851",
+  "/home/alexz/latent-space-simulators/hpc/experiments/lens_repeat_v1/lineage.py": "1da9a4cb9e028e4f5199f8a6b8230d192e619677684270e2dc44e823529416ab",
+  "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_node_optimized_200_500/manifest.json": "931962108ac971fa8fa5341128cd9450f7dd8a6a62f7fadfe8e432f1f23d77c8",
+  "/home/alexz/lss-data/mini_temperature_200_1500frames_max2K/mixed/mini_stiff_optimized_200_1500/manifest.json": "844f8ce24e698e2f54d36c30e02ec4103d868222acfed7da711d604723b5202b",
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "python": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "networkx": "3.4.2",
+  "torch": "2.8.0+cu128",
+  "time_utc": "2026-12-29T13:02:50.423869+00:00",
+  "graphs": 711,
+  "source_chunk_count": 471
+}

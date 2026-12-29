@@ -1,0 +1,705 @@
+{
+  "code": {
+    "/home/alexz/latent-space-simulators/hpc/experiments/lens_invariant_paper_v1/run.py": "3530585bd45aabd01e1422d8dbadc3f2a8af0fd6fbd196a4ac7594dfa49d2940",
+    "/home/alexz/latent-space-simulators/hpc/experiments/lens_invariant_paper_v1/score.py": "3d054412673738c4a5b674dc8dd19438053d0bd9c87e5b4ec3a196606486f0ab",
+    "/home/alexz/latent-space-simulators/hpc/experiments/lens_invariant_v1/model.py": "c289d6ea094924e61e9076b0a38346ba34dbfa6c1357ab9cb246af65c1b783f3",
+    "/home/alexz/latent-space-simulators/hpc/experiments/lens_strain_ratio_v1/run.py": "8e5e1bf88e6ce6721f33c62f372762e54f29f13c115433bbb0b66b1e9929469f",
+    "/home/alexz/latent-space-simulators/notebooks/results/all4_coverage_1000/code_v5/evaluate.py": "4ee20da4c873cb6dcf2dac4c6bc59350fce9ece0b8306e3c307162f9e944d183"
+  },
+  "cpu_threads": 2,
+  "fit_count": 33,
+  "fits": [
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s123/ae.pt",
+      "arm": "paired",
+      "fit": "one_s123",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s123",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s123/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 1,
+      "seed": 123
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s456/ae.pt",
+      "arm": "paired",
+      "fit": "one_s456",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s456",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s456/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 1,
+      "seed": 456
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s1024/ae.pt",
+      "arm": "paired",
+      "fit": "one_s1024",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s1024",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s1024/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 1,
+      "seed": 1024
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/ae.pt",
+      "arm": "paired",
+      "fit": "twenty_s123",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 20,
+      "seed": 123
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/ae.pt",
+      "arm": "paired",
+      "fit": "twenty_s456",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 20,
+      "seed": 456
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/ae.pt",
+      "arm": "paired",
+      "fit": "twenty_s1024",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 20,
+      "seed": 1024
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s123/ae.pt",
+      "arm": "paired",
+      "fit": "paired_n2_s123",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s123",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s123/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 2,
+      "seed": 123
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s456/ae.pt",
+      "arm": "paired",
+      "fit": "paired_n2_s456",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s456",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s456/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 2,
+      "seed": 456
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s1024/ae.pt",
+      "arm": "paired",
+      "fit": "paired_n2_s1024",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s1024",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s1024/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 2,
+      "seed": 1024
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s123/ae.pt",
+      "arm": "paired",
+      "fit": "paired_n3_s123",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s123",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s123/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 3,
+      "seed": 123
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s456/ae.pt",
+      "arm": "paired",
+      "fit": "paired_n3_s456",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s456",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s456/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 3,
+      "seed": 456
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s1024/ae.pt",
+      "arm": "paired",
+      "fit": "paired_n3_s1024",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s1024",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s1024/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 3,
+      "seed": 1024
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s123/ae.pt",
+      "arm": "paired",
+      "fit": "paired_n5_s123",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s123",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s123/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 5,
+      "seed": 123
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s456/ae.pt",
+      "arm": "paired",
+      "fit": "paired_n5_s456",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s456",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s456/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 5,
+      "seed": 456
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s1024/ae.pt",
+      "arm": "paired",
+      "fit": "paired_n5_s1024",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s1024",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s1024/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 5,
+      "seed": 1024
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s123/ae.pt",
+      "arm": "paired",
+      "fit": "paired_n10_s123",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s123",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s123/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 10,
+      "seed": 123
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s456/ae.pt",
+      "arm": "paired",
+      "fit": "paired_n10_s456",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s456",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s456/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 10,
+      "seed": 456
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s1024/ae.pt",
+      "arm": "paired",
+      "fit": "paired_n10_s1024",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s1024",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s1024/paths.pt",
+      "measures": [
+        "reconstruction",
+        "rollout"
+      ],
+      "n_per_family": 10,
+      "seed": 1024
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n1_s123",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s123",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 1,
+      "seed": 123
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n1_s456",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s456",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 1,
+      "seed": 456
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n1_s1024",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s1024",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 1,
+      "seed": 1024
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n2_s123",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s123",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 2,
+      "seed": 123
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n2_s456",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s456",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 2,
+      "seed": 456
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n2_s1024",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s1024",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 2,
+      "seed": 1024
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n3_s123",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s123",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 3,
+      "seed": 123
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n3_s456",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s456",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 3,
+      "seed": 456
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n3_s1024",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s1024",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 3,
+      "seed": 1024
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n5_s123",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s123",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 5,
+      "seed": 123
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n5_s456",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s456",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 5,
+      "seed": 456
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n5_s1024",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s1024",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 5,
+      "seed": 1024
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n10_s123",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s123",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 10,
+      "seed": 123
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n10_s456",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s456",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 10,
+      "seed": 456
+    },
+    {
+      "ae": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/ae.pt",
+      "arm": "fixed",
+      "fit": "fixed_n10_s1024",
+      "folder": "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s1024",
+      "group": "historical",
+      "initial": "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/paths.pt",
+      "measures": [
+        "rollout"
+      ],
+      "n_per_family": 10,
+      "seed": 1024
+    }
+  ],
+  "folded_tolerance": 2e-06,
+  "group": "historical",
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "inputs": {
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s1024/ae.pt": "4f86cd8c22b1f598777679206806c242997cd9ead86e3a38c3e6a0219b258be3",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s1024/frozen.json": "1851c54ebcb14a724cfcf68e99c062e5d2e2ec70ba39bf71872324b69dd36599",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s1024/paths.pt": "e2105f4af3c54bf5f4bca4f9ba6895b926fc06f2fd927400a2bd6544d728b865",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s1024/recipe.json": "db927f2ca3ce93060b38af51606575acb8bad251953b9ea8b0158543cb4a6b94",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s1024/reconstruction.json": "7d79e43c34d1b9324e1481f939af7187d713277483ecaff9347dd2211935683a",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s1024/rollout.json": "9ec16ed368f156ab8265401eb533a82f1c5ad788ab08a175f53547c18ef07c0d",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s1024/summary.json": "250f6bcb7827c67c04d4faaf850bd62512cb4a291d062c5cfc41786b7eedbc25",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s123/ae.pt": "dc01102b20b8e518bddc340ff06117961a8b5c1306115f56417e3339bda907bf",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s123/frozen.json": "ee5502bd26821321f5e56413848f73705f5a9e976a1232698bc41099af61c49c",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s123/paths.pt": "5fadbddafd25dbb039c61e661f0cade427fb93a478a3cf9830ffc186e05e1c0d",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s123/recipe.json": "48e7d0c6df02baa50372c4d21f47e1c9553a1965e2ceab11531daa8a6c58ba4c",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s123/reconstruction.json": "74d918f3711febfdda68519181393ee7e10d5311c3c2dd382af8763fa86a2be1",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s123/rollout.json": "3b7a0c19d30ef81c574b54c46c3bf078cfd65fecb572dd4a158dec053c220e65",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s123/summary.json": "91032d4888ac98b1a008867c8c58ceb4233fbf2c840e59df7c276a62e44d95ed",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s456/ae.pt": "e91e2e83b7d06d5256c1faa4e8839f55a3fb5ac91d5a43e72df4345f8a3d6902",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s456/frozen.json": "7a03f65b0591cae4278db995178da1b7e67711957e1842cef5a3517464817e11",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s456/paths.pt": "a575a84af62455cac7682cfd3ac66777c09b98d58ba111285f5b33cc9bd0a6dc",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s456/recipe.json": "244efd287a20a1ae0b70f5aa9231645ded10e64ca4cbfc79ecf35f0673f2116d",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s456/reconstruction.json": "1f683552e94386d165689900bffb45f05454e0ba65c76a67548ff1bad8afe03e",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s456/rollout.json": "388f847da801725f8e98ba8b6d5cee320c7a1fb0a67f9bed36d322de7766dbc8",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/one_s456/summary.json": "0fe2714dbf6a1f0949d4af141d2a82d90b98d6e29203cf40aa229986cab3c59e",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/plan.json": "a4698be2baaeecaae179fcd7b65d6c405e9eb2fc6e0092e0de9ef36285df1743",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/ae.pt": "f306ea358b463bef0a9fe32440998afa3a69075c21b49e41961e7b783bb17de9",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/frozen.json": "1da0601dfacc455339aa4d34065ddd7fe98033e469b501f29dc8790a1e307fd5",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/paths.pt": "5866cbca7a8636fa4289072bb03ec11c1f3934d8f2550b1e3c7f44a3f77c53cc",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/recipe.json": "3c125e1cd88475a74ede37b730765212e8a6ea1eb8f002e55a867f1773f7729c",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/reconstruction.json": "7b82b490d0fbf3733caf6b7398085d712f0f8f0c96a5cf6f2e0e54e797d51280",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/rollout.json": "f6939a174860834cddf2d151ca2a3de456b7eec298498f21730c6b259f318aa5",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s1024/summary.json": "03684e746011ba604b5aa68dadd1077fd3c148d79fd072c01040cc701197af5d",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/ae.pt": "48d4fc8249b112e001a0136c71ca922fb52dacbe302e9759bda4740315719a96",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/frozen.json": "29dd1b108050da187ab3d1f1c82633fd49c0376d7ae746c2c46d8dac49149a0f",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/paths.pt": "dd5c4a64ce79253755eb9d0773cb3c9cbdcdd671528bc8b7a1d27c00159c6754",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/recipe.json": "42313d1e32530baae5a145cbd4b98466dc6cc6bac46152a699d3f13246a43189",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/reconstruction.json": "215a8034d255f84584d7ed49b450e575ce50ae476fb2025b31fda1555cedd700",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/rollout.json": "59577546088cd3b25544b763dc0b3656dd587c548da845bf96c006e1c1b16297",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s123/summary.json": "f71b98de7a4f90e6549aedfa6de9278fd7ea32058502e3b6566fe8abd6e290c3",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/ae.pt": "5f47871ca787493259bba54ea7334084edf50b338a4747783e489da0f4548c15",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/frozen.json": "0b092684d5c3ccbb870b4fc9790d2486054827bc150cc88f99a2b7394138fc8d",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/paths.pt": "41581d78272d8e213ad19923867f1a81e75758dcb5d6d7cb268486386f0bd593",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/recipe.json": "bc84941800a6d0bc8fb30bbce7eb03f878901e5f0725e3d00ec0e06bbe63319b",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/reconstruction.json": "3bee071dc308f1815386bd71ddbbb75a955a70ac8f48829446b72b3849ebfb3f",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/rollout.json": "dc04fa5b8dc66d2f87c165f61ad8137587459e6e6f124fa97a8677935fab2972",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_invariant_paper_v1/twenty_s456/summary.json": "c1bae7855e75293037dd748279a2721a6e602119ac94b1c141b9b6f43520d88e",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s1024/completed.json": "13df074913b960741844517bf85b1be791d940aafd000e9c9a65d49693ee3c60",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s1024/frozen.json": "980f99e77a6054dfc18504d36bf4a037dba2300c40766067c649b025ae5c38d3",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s1024/paths.pt": "1733ce83022a67efce928400d8d5aa3d11cac03b4b4b73961dc79e32c449abd2",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s1024/recipe.json": "1880acdf07617a04a4e3ebef6ee70155d61f2d91bc27e37c89975511efdaa561",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s1024/rollout.json": "3a0c1ecec52978dab5383f7e0d8c53937252f74358dd44ac51574b68fd3d3289",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s1024/summary.json": "8efa54549afb031b4e8fba84ffe9f20fb3c1fd0e33b7f2dd7ecda57f83b5148a",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s123/completed.json": "cfb9fb4e96777f139f2e4e45b1c43be3fc314ec500e7e47598889605c3d4b502",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s123/frozen.json": "1faf683535acd11bb1a5bf793cdad4ba263803d3cbb6ccb67521084a3309e2ff",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s123/paths.pt": "0be25fa8f1c2c111d0ecc71e4397f225dccd79e9bcd8df7fa4f7461ec64f0182",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s123/recipe.json": "ac79dd0e1174771c4a644b5e11c397072c15a7d3f903cb9cccc45c8c85983330",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s123/rollout.json": "8b60eb7a46f3306fb8e4a78c85fd1c10a6676c999019cd5c301b5ff2c867e0a3",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s123/summary.json": "dc085c577a3053dce720be496c138997cdd2f8c40bec1244c6545acd202f32f5",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s456/completed.json": "1449b8f8e0597b2af91eac2bb9535bd135e7398872f11dbf250f6515d06bf2d3",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s456/frozen.json": "234bd07ca6551d4724d6b69e8bf2db80a0d06bf75eebf18277b75264f7f7e5b0",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s456/paths.pt": "0ad0d6e194dd6488c947df1037166806198e118b5d54e4cce42c18b1cca93fa9",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s456/recipe.json": "08f742ae1b4b3199927a39a687b4a890b4c406e50fa319beae357a424bdcaafe",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s456/rollout.json": "58cf161860c75649b7095bfcd8c0475bdba58f593164041bc2cea76ddb76edc3",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n10_s456/summary.json": "84e5d10e235a17179bf2af7b81b096ee777351f2f2235d986e90b0e01665f92b",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s1024/completed.json": "643ee67b7f8b1cab39d528c4a334f3e71ba92386e2c49463ce04190baada7501",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s1024/frozen.json": "d40a4fd1b68f3efe0d43f710bfde9bec981761b5323f2e5e13dfbf661a4511ac",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s1024/paths.pt": "471588e03a29516265b6ebd9cb82ced5aba362edf6d7a465c311a97dc5cd7659",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s1024/recipe.json": "695039b9414bd14bf88c67c5f9f690a5349f290a5553e596223e7e49370081ef",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s1024/rollout.json": "425fa7e0e3d6e2b0b51211d7838a27225e4bacfada3e45b3a4fa99bd8b16feb9",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s1024/summary.json": "3f2a0347dcbe5c903dcbfd26bd004a4d5a2229281655f4c624594736f5fb68b3",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s123/completed.json": "eaf85362fd37bdf8891ce1af5de7357db2e2fc0e8eedfaea7175250faa520a0a",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s123/frozen.json": "5a5987a9644600ed86664cdfac8c25f3d4b0f3dd08c0539205d40b3c56ada75a",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s123/paths.pt": "312810c140417d6eeaca8c394e4311f3c17c1984b0eafd2c9e5b91329d65edc0",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s123/recipe.json": "da679bf67383b0a1b53aab4ba9e326333eb13c33da7dfc065baa3e84de695963",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s123/rollout.json": "7d55af15f3d57e792f979651f5d6119d45c83c1147c6d14966a555a24d643750",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s123/summary.json": "a070db6294a0190adc8fec02bd1cdeeda66a99017b4ca748f3c8956c9e9c0476",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s456/completed.json": "1e44fb70490808d4a20b2ad9d987ac2d51ebbb3de05ecede2c7b31038354df18",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s456/frozen.json": "3a5e05a5b33246832d9a96aaed27198e0175f8d86d96e930737a68d1b3f27031",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s456/paths.pt": "880c16dca920ea5c55485e396219a3ab32697d30a1e68163d8dff87d77b54c0e",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s456/recipe.json": "4746c006707ea775a7ee85b19d3eb12d80ea26dcbd1f0c197558ddb47a6d87cc",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s456/rollout.json": "896fa7c63e232e64d54835cbec29e380dc4c949e5563895feca0c0ebfdb00d56",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n1_s456/summary.json": "2f892e89fbca747d9e1c6ad8bc7e7bd574ccf3c49229fc9ea456104beb25b2ae",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s1024/completed.json": "115e68c3ad6666443d84293540158ae910b32f9164731f24fb853998a4bd6fb5",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s1024/frozen.json": "6fb83d98a76d7e725811c0171c092f96d1e00e2e66a4045fd3c2476bf215a89e",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s1024/paths.pt": "04861974845a21139bb12f273ec8e03d146fc7f5ae78d780a8d6bff6b20f4789",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s1024/recipe.json": "a2e2d7266a6db7bfaed96e6c43a50db496b818c451446d9478f3923ca84f83dc",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s1024/rollout.json": "cdf4b98a6738384438115c2252794e5483fcedf0c1e022abedd9519657fe7e4b",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s1024/summary.json": "dec74726d40e013128760522a2e0786c4e6c6ed5a1e4f152b96249bc23901597",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s123/completed.json": "597b171c4d553b286d296c37a462701497c53675dcd14886b88e999cf9c19c3a",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s123/frozen.json": "014746747e5d0b6be4effb56949f9933cfb6dae06f266c83390ac7d729b2be15",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s123/paths.pt": "9587248f907b8a17f829f61ef5a34bb7023da628cd6779953c7147d39285030d",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s123/recipe.json": "3cd64d33bf4f92049c849c97915a386e914a354deb5f8a92d5d3a045bd5b0615",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s123/rollout.json": "0f9851b806c1223783f5a67f4433df7a8f6ef8e43c65a962f432e65fc32d8f85",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s123/summary.json": "236a3d451fb55331065fe0638a32fabd7c965086d59f0c8bf12ff71c8dc6b750",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s456/completed.json": "7dd7fb99a072c8d31d5ce2573edd15ea5e9e48d992a76bdeb61e8727d985d993",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s456/frozen.json": "787e6288aac8b49efa672c92c3af1f9c86f9a975dcde087dfca640e872760d2b",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s456/paths.pt": "95001a4bdfe770cee4b038749cd8ffe00aa80e29e09ee00682d7f1c3f6f045cb",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s456/recipe.json": "7816c1d4a8ceeac524596b26d22f167fbd4f355243a14de6a26a8e07bc6fb9b0",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s456/rollout.json": "ab760494ee4c9413cc6c088040fd6603d55a56fc50c5c8005c2878e0be393366",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n2_s456/summary.json": "41044f57ccdbf29c7a331dec7b0c952e8496452342aa1651fa4807de0320ba83",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s1024/completed.json": "15a672474bb48888fc1a36daa0ff00072dcf9669b7f7b908f3879c28ef07e9c7",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s1024/frozen.json": "22dda377f4c0be944805cb1cbb73e6c5e84fdb2acb45efce33cb4876e73207af",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s1024/paths.pt": "35565906808ba5856f13b842693b10533a2a77883cd70d12e2d6260c8b16af02",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s1024/recipe.json": "54ed32586bb196f7141e2d8f31c3d2d79c99071cf6d284a2041dca97e0a12fbd",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s1024/rollout.json": "07b049bee570dea3ab19901c12551a86ac9fe9d9f6472d434fd6a40c88a65107",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s1024/summary.json": "460749c36e0a04e1bd4884d170e334a9114de8e282c73fe03f79d71935cdce2a",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s123/completed.json": "f0c97d8cc0996a6fe0cb914df36c89f48ad801fad0cd71ee3c51a539a5f7c329",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s123/frozen.json": "6fa1d084fa1a08471e29bb2923a5d2d4c0e0e64ae776c51bce8064b397468e04",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s123/paths.pt": "903ad0065547f3594b6dbe64bde207c7255236e383411669fc8b966c2c2acc69",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s123/recipe.json": "f9d526e8114a5b917ac55f54c078bc1856ee14bc16dbe0804141a878adbef012",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s123/rollout.json": "7c5b84b085b75de0d4927edabd2215abb764cfbc15f3d94e71ec4df5403b651e",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s123/summary.json": "08b8aeee2853556d03ba43912a4d9ee002a98c25b406b14fa0a9e0b37f99046e",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s456/completed.json": "025ea70bf40f65acfcc0236de2b7c8bf7b2a69fd6eb2660e35f59837ae809549",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s456/frozen.json": "268627eaab3e0d6689dd10c4465b5ff799f7c3ec47803b566e831d512d5159e6",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s456/paths.pt": "abd4e004ba12ddef6023ed71429b2fe96b09605603409efa0c91822a5622c295",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s456/recipe.json": "de7450b16a0f4e2d83929c6b71e804497fad5fb18c92c5650a34d241783080df",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s456/rollout.json": "471aec9b7ca1b78af295cb8f130638f76ff1997bceff30e92389054e0e242656",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n3_s456/summary.json": "a8284ab205e574aad7251e1bc2e4c7f71e5d1e78b61ff59d526e20247d7e281a",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s1024/completed.json": "d666fa89a1c9a8735b63be4e843850030495cfe9406df16c92c850d4ede4272f",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s1024/frozen.json": "efdf52ef9e189161001543ebd68f4bd93ee15b75662ea3f9caa2929bd1d11558",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s1024/paths.pt": "4cf52cd04ffb7cb87162e30af1dd87e96f2be1fd03703edfba5329e990949664",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s1024/recipe.json": "de32916955d85d8511d332cfb66db39f9e23b07eb5d999d7e27e9dc15c95d425",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s1024/rollout.json": "734ea264c693275da978de09aedbb49274ee7e5ceb473bfdb951dd763e0af67b",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s1024/summary.json": "08d457805e1cfeef8e04b8861f76168ac162e3ba82ebdfc9ddb1abade5700b1f",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s123/completed.json": "5bbe8acc09671c5db541524a42144d7fdbc600773b07ec84f1204f207a6db9d6",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s123/frozen.json": "5b8125faf708a6cedb5a93050d71699fee90c02a940668e980f30049dcb53882",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s123/paths.pt": "817dd460daeeb8b26ae778d12fa0de65b4e4b25ef0f8d0041fa985b1d5d8edee",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s123/recipe.json": "953d3a69965e2ebd98d8a66f5f6ea52da3a5fdf82880cc9a6414105708a37771",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s123/rollout.json": "9882cf63af71705801c263c97cdd9085f7a79979ec4746528cbd8d99934bfb54",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s123/summary.json": "875bad77db50b14202e217cc5103c4ebfe7f3687a4c63dc8b92d29f9f42fe243",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s456/completed.json": "27ae70a9e496f2ca9ac854587028eef2f622e8a80518b4dad12f2d08605db2f6",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s456/frozen.json": "b2bcc6484e5fc6fd1e42c095cc33114d2af9e30bcbe42839f0b9ad7921a25bc6",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s456/paths.pt": "0d8d768945c4b4887a30d51adc65313f32cf1a26fe4b0637bf18c833d9c51e28",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s456/recipe.json": "7e10964b9e870e6f6be7212a47a51630c745c0e337b2fa37b3dc687f368a615f",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s456/rollout.json": "55a375d154c3e15b96073cd04e5de68ca760517199b140b3610c6db96b5e3935",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/fixed_n5_s456/summary.json": "5fb2217267cd0d7ba2c92104ea0c1d85582bc8e615ed551bb4196298152cc5d4",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s1024/ae.pt": "53bb3c711877f22dce54bb60b2a4657c9b797503b6be4eaf92f79758ed7fde11",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s1024/completed.json": "c1284fc794c92664cfe8ebeedd37c8edd3269961476c0e6c1039c65ed313b081",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s1024/frozen.json": "d324b1e18b1eb77a93e25193b4b423339b3b7e787165d5b35067608c4da28f48",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s1024/paths.pt": "10b288e8431a97f3d2fc0ff64103ba493eaa13c08f9d3334ac59468107c5f7df",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s1024/recipe.json": "5f140d6cef5ee1935120b846a5515db2dca34c644b7ff8cd352907ed640fb1fb",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s1024/reconstruction.json": "5d02ae584bfd467be0e8e754c4ea20852530aeb14bf047a6f4a2e2263c27d5b1",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s1024/rollout.json": "28daefe8ceb3159dd8023017c1dbf893cdc1e3c683b7eda4177cec7dfeacfcbe",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s1024/summary.json": "a69a3e00a812f2c21d6a449a7fecf9ee24ec4aeba274c3af827cebc2504845de",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s123/ae.pt": "a69bafe96448a03a2560c80363ea466fb750aedcd1abdfad9a8acde4d1f053c9",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s123/completed.json": "e673ccad29f2d2d5b35771e958c60a3b63beee543ccf048e34c2a9b3998a77a3",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s123/frozen.json": "51c4366db178cbe2dd5cccdbc81ad63f1c34845e73aa9a5a5fb88ca85f5d985d",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s123/paths.pt": "25baf6ce42fec9f37875753f6ab585e21e878d3756fc4eef63f8a84ebcaa02f2",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s123/recipe.json": "e51fce87caec97afdba94dc77a70714418900961d6c27ec7236cc192f2bf4c69",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s123/reconstruction.json": "e2077796c4f5ddecad439978e6ab68fc4c8e6cdad232a7aaa0b0976d50aa02a8",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s123/rollout.json": "b55c3a2a7dff14f484a641a33220b12d3590c18ace2197f4a1393d882f2914eb",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s123/summary.json": "2af451e865de009e1c13a927b9af4425a4ced5f327f0a28eb59fe54c3c6eb7e3",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s456/ae.pt": "d3005ea4d80445847a06ac2c34925ae03d6e2ffbe52ec9b35d603d040596d3ed",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s456/completed.json": "08506792b81c8e019c301ac76b94a3cfa6c8a988c8f6e4c9d6c89ca2bd2b8f1b",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s456/frozen.json": "da5df6ffe93e67430ade1aaf76387f6020995a96f589d33ef9293bfa353de75f",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s456/paths.pt": "6310e91ea8b8cca7d235572bb018c375d81c11f1e45b3de1aacff9c3a3c2d413",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s456/recipe.json": "b45487e8c8ad7c5def160e21a549aca14aede6bf28e7e653ee52fd421d3c9ff1",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s456/reconstruction.json": "0d567f14adc55569918ea04f65df7246f548223df99492864060239311f24d17",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s456/rollout.json": "b8afaf5e5bd359ed52bce08b1a88a37e94181adde140c3242d56cf439d17ad57",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n10_s456/summary.json": "df10a39f612d75c896d8b18c47fbf164af1b6bc854192fbe4c5c0414549f17d2",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s1024/ae.pt": "118ba17620c8faf6263d7b151feccb92234f1aa5f0ef016ab42f428dbfd3e657",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s1024/completed.json": "19030e6d4d13cbf6cca583d4c287bc2431eab72a533a93b75ef57fffc4a93a3c",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s1024/frozen.json": "55997b0433c8efeb70c4c60a8269b8f76ee4c5527a0252f92cdc5c0a82445d6f",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s1024/paths.pt": "5ba17239d6b10178ab537ce5d2f3d73c6b51d67b7c0682ae3e436b3bffe976c4",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s1024/recipe.json": "93fe5f4d02b33b842167649dd570f24bf8a7c147d83b95b15adb6d3ec2850956",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s1024/reconstruction.json": "de47bc3d51b563c0e6cfec245cc37f072a7f705e9179ba88dee0589e96b9b2c2",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s1024/rollout.json": "28d2bf9b6b64830e364c453d053b310a1bb08389d160488fb75525e6d18a9ccd",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s1024/summary.json": "3457655041e46dc4df1bbb5e191f8314fd1371ac2d9ff835ec688208b232a6bf",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s123/ae.pt": "95a7459df6a7604ae7a1f4ae793c0ebb1923ae4812fc0e04d11bf0eafff891c0",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s123/completed.json": "f5eb4684d91cf6f89ab02e44507cd7a07159b9fb5887d592533d2a48861ba50e",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s123/frozen.json": "8e61bf34075edbc400098f21b7e6e32af5e3b9288d38dfaff6c0469a956b2f5d",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s123/paths.pt": "c280440610abf3712cdde300973a530311de7c4466959926c59cbecb2c3d8cab",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s123/recipe.json": "e825efc807e49830615df9cf16afc1b4c5f157d2bf3d397afae05e4c3a6636a7",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s123/reconstruction.json": "b4d36479860e5d94e701c17d12ecf57ad0b61bd11607e1c70e8ce54927618eba",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s123/rollout.json": "ac2f15002ffb533b4414320a3c1e0bb0b51c8b8999513631eedc247dbf4056f2",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s123/summary.json": "14b66e5f5c5cacb5a1f34d4bab6ff3ab0aeebc68eccfca97d3105125fc317ae1",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s456/ae.pt": "9afab10c03fbd42c00253885cac7fb87bb1770f2f2390fd0253193c320c15bb5",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s456/completed.json": "a481d1bda18c80da55ffcea3177ce060c3ad970f9764ad7df1aee9fb5cc78d4e",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s456/frozen.json": "6fe704ebf216fa5d0c4b7eb8b466ef84e8ac93cbb5c57b73c716276d424ada69",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s456/paths.pt": "a088d1789304be81bf75eda60d501df7918897a27512585c0ecd5300c79fc714",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s456/recipe.json": "74575986fa25af7d9829dde54532fd4fe63b1f4ec77b978948c59236ed1908cd",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s456/reconstruction.json": "b38ce8de5e631b3d4ebbaa2dd5edea3daa4566becb3eb50555770db04ece9953",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s456/rollout.json": "e04dcdfce86cef007a443593e0caa40ae5bcd175fba7a029b97cbbda262c60b6",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n2_s456/summary.json": "1add199b771799069ac64369d8c3b4b4e9e9c2588217de6ff1b62a31eb325c7a",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s1024/ae.pt": "c98d5de4c054fd62ae87d20c1af8a5f93920058b509ed960ceb7acfec153470c",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s1024/completed.json": "66654b725d89d830e2a6ac31461536abc6b0c6b99f57b2b0fe0e6951d7503860",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s1024/frozen.json": "1af8c2d1037d27d5e241bfed522f3752533865cec1846e589d13a736fb06d570",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s1024/paths.pt": "ddd785ce040a724cce2452318775746f3069bef2b6cbe485419f7f86e2a742d7",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s1024/recipe.json": "b78c3c4e22560a7c4356ffe6e756842c4e874650fcc3b515e0395aae7f172e1c",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s1024/reconstruction.json": "b2195352fb7cc23ba57dd92b3dff2508cd65ed2c8ec321e214a7d5bdc46dd3b0",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s1024/rollout.json": "2f42d41504306b7f8ace94b17afd0b29b9c5ca79a2eb78c8929e9d083966036a",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s1024/summary.json": "ca4183bc140c71b0adfd602382904787b101becc957cdc88d0c81ab41b9267a7",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s123/ae.pt": "032f450ddfb3902f4c6fd860cc36c97a7ff3ddf11aa7bc830a5cedc261309f3f",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s123/completed.json": "7f87b0483f51c37906b8f42ea2062333a36e08f844319a8d57a390786fe797d3",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s123/frozen.json": "b9968041be3a6a26a0eba0c9473c542a172300975c07ba988ef86dcbf31bde99",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s123/paths.pt": "42b73c79363f1bd6bd5994f32139a72b0e1cf62ac066aa3733fc1170732f55e9",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s123/recipe.json": "3565f90d078f44a0c8ad8a6983c7e1a33452eaea57f3ad12b210479f91153dfb",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s123/reconstruction.json": "4999cdedcde76d28bff032e74b4432411535d06c5111c9ffe6b2cf8e2943138c",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s123/rollout.json": "8719095ded78a8dc2a0066d18ffd0bfd80fc1ab2ffdaa2599b632183a907ff00",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s123/summary.json": "e72557b878d50c7e74ed9a053c7e229fca9685115c9f1863ebed7210c050b7f8",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s456/ae.pt": "fae5fd22a0c9da914f25a6ac3ef4b01952b65e4723037b39e3bf9e62558ecf59",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s456/completed.json": "c5b8653c5e4f69cce4b2af56059a68022ddcbec0aa86bb3524d49ffb3d9f7321",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s456/frozen.json": "6b09d22297a3453a468fbe0e8fc634dd7eeb88b0003bc64697bdf1a3ff6cc27b",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s456/paths.pt": "56d77bddee9cde04fa858782d59a36e2610482cd64a34d9b360d7ee8f5b4578a",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s456/recipe.json": "842a1b11237479186e22de2fe676d6b534592c0f2ef483cbca74e96cf2c2edc0",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s456/reconstruction.json": "a9d73e15079b1131ed585f18746d19999062119410e2bdd802fbc8425ae4e5e0",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s456/rollout.json": "55b2dba38cb3bc918536bfd44cf994de618faa851b605ea14d800f5c40db16ee",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n3_s456/summary.json": "fc048ffe03980c637625b02bf9464fb45b833738e6b6a93f7c58db00e8f9bc17",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s1024/ae.pt": "aab2dc4dec9a613b1619fdf848166e09868948f4c4c937973fa71d5503018bee",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s1024/completed.json": "cbd8a22734dae813f6a9baf004576917480680e61a009ff355ddabed97f5ca6a",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s1024/frozen.json": "652dffeb5ccba7d6fc886903e4bd1a86e181ce5553ddaaa28185d7551e8c80ab",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s1024/paths.pt": "3a417ad5f78bce4c57cc375ad0556589cc50d4d7ad6c446654fcd1c225052587",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s1024/recipe.json": "a2d4c79757edc011ce74d09d30bf20d0894653b414985dcc0eea4e2733d07e3c",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s1024/reconstruction.json": "c7398a09711c88b40835318b5b0bb3d82cbf9ad708913334137aebeff5982718",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s1024/rollout.json": "6c9f2880ff622158462946f61ecbcce958613799bddb92c37ef25f7c6e6c1fd6",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s1024/summary.json": "7f6a80a827cfa9f1c5ebc29f3189904a9610052a8fc0d2a1a34d1593e7c72d80",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s123/ae.pt": "e390ce15c6ad43973d186b39007c3a4500cb71f7f283c45ecec3958804c02d41",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s123/completed.json": "dadb21725edfdc8f44ced2e5c03f0270b459e978ea4a2b0e9c5aebd58e715687",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s123/frozen.json": "d2bcf1060297d26778f2249323680eaa2afb0271031ead3da69da3b3a45003ec",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s123/paths.pt": "4b788fe55df712632f31228b8a9a5348f94d8fe8b902452721c7feedf5df3d47",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s123/recipe.json": "42b40fbecb498feb464f748bbaeb583277c8f358d16a78f16de526aa923405e6",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s123/reconstruction.json": "59daba3cdbcd3f37316110e011fa8c71e31094da4920226dcf8ab4ad5e806250",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s123/rollout.json": "29311ad9eaaf58a9821157930cc4507f487cfaf603aebc79e41afecb79b2dde0",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s123/summary.json": "6ec6203dbf687180bf11ad690f63929d1ce7c9d49c5341bf7d4ed6a3815423af",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s456/ae.pt": "7c236589273c88554cdc54317bc05a715985b33f466c28dfaec6fa06a3dc88dc",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s456/completed.json": "950a215543a7db5e7cdf18c2866043abc602a29628f8e7901df58174e7d38354",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s456/frozen.json": "194eadc7bd6c0449f32c14169f0aefd77c3c6bf802a0c414f3c8c1ea10ef0703",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s456/paths.pt": "1b8330dc768f0b09a0b6ac13b0405b17ef3a5bffe85c9489c04f0fbf39197754",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s456/recipe.json": "fc70e2e1fe2e5c6386030f9d0fddf5f3ea4678dbcc8fb5be8ef748d82a0d73c4",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s456/reconstruction.json": "b47fc15adc8584931e07699c27c4cd8380d92a73c5dc1acf99f507ff07aab286",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s456/rollout.json": "4d59bd10fab24f45dcad4871b16ac0e5986d474cc49d71fe268bdf5948e8ad4f",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/paired_n5_s456/summary.json": "de96d4bdb810aa5a45e390420b1449fc4d7b74b1c96fedb957a02fe33e6a3026",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_sample_curve_v1/plan.json": "17e2e6d4cf51d1faf4b88d3092ba54c468ee0d87a9afe791a0ed8c5a59dd4dbd"
+  },
+  "measure_count": 51,
+  "numpy": "2.2.6",
+  "pid": 2259625,
+  "planned_network_rows": 8160,
+  "python": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "python_version": "3.10.19 | packaged by conda-forge | (main, Oct 22 2025, 22:29:10) [GCC 14.3.0]",
+  "rule": "Frozen AE and propagator outputs only; no checkpoint selection or fitting. Compare historical folded endpoint -dw*db/max(dw\u00b2,db\u00b2) with ordinary endpoint strain p=-(db/b0)/(dw/w0), using fixed initial side10 sets with ties, physical frame 0 and frame 199, original physical frame zero and each saved latent endpoint decoded by its frozen AE. Both source families and all IDs 40..119 are predeclared. Folded parity is checked against the archived per-network values with explicit CPU tolerance 2e-6. All values and failures are reported; no new scores alter frozen checkpoints.",
+  "started": 1798551394.1154068,
+  "torch": "2.8.0+cu128",
+  "zero_threshold": 1e-12
+}

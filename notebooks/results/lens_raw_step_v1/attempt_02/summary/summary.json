@@ -1,0 +1,548 @@
+{
+  "validation": {
+    "n10": {
+      "node_low": {
+        "baseline": {
+          "mean": 0.9814952393665617,
+          "sd": 0.003314653696705766,
+          "fits": 3,
+          "valid": 60,
+          "total": 60
+        },
+        "raw_delta": {
+          "mean": 0.9547427861649689,
+          "sd": 0.01511719636818916,
+          "fits": 3,
+          "valid": 60,
+          "total": 60,
+          "paired_loss_vs_baseline": 0.026752453201592846,
+          "paired_fits": 3,
+          "margin_pass": false
+        },
+        "raw_all": {
+          "mean": 0.7237914629338308,
+          "sd": 0.07179477039561637,
+          "fits": 3,
+          "valid": 60,
+          "total": 60,
+          "paired_loss_vs_baseline": 0.25770377643273096,
+          "paired_fits": 3,
+          "margin_pass": false
+        }
+      },
+      "stiffness_low": {
+        "baseline": {
+          "mean": 0.7988427496828658,
+          "sd": 0.01423431356464966,
+          "fits": 3,
+          "valid": 60,
+          "total": 60
+        },
+        "raw_delta": {
+          "mean": 0.7379136305587901,
+          "sd": 0.011433665026285213,
+          "fits": 3,
+          "valid": 60,
+          "total": 60,
+          "paired_loss_vs_baseline": 0.06092911912407569,
+          "paired_fits": 3,
+          "margin_pass": false
+        },
+        "raw_all": {
+          "mean": -0.13778396748741226,
+          "sd": 0.19686063141290575,
+          "fits": 3,
+          "valid": 60,
+          "total": 60,
+          "paired_loss_vs_baseline": 0.9366267171702781,
+          "paired_fits": 3,
+          "margin_pass": false
+        }
+      }
+    },
+    "mixed": {
+      "node_mixed": {
+        "baseline": {
+          "mean": 0.8901416136935322,
+          "sd": 0.007551796494328987,
+          "fits": 5,
+          "valid": 200,
+          "total": 200
+        },
+        "raw_delta": {
+          "mean": 0.893498194869321,
+          "sd": 0.005638373946519502,
+          "fits": 5,
+          "valid": 200,
+          "total": 200,
+          "paired_loss_vs_baseline": -0.00335658117578892,
+          "paired_fits": 5,
+          "margin_pass": true
+        },
+        "raw_all": {
+          "mean": 0.7641317467025396,
+          "sd": 0.05750235716384563,
+          "fits": 5,
+          "valid": 200,
+          "total": 200,
+          "paired_loss_vs_baseline": 0.12600986699099262,
+          "paired_fits": 5,
+          "margin_pass": false
+        }
+      },
+      "stiffness_mixed": {
+        "baseline": {
+          "mean": 0.6453000417849084,
+          "sd": 0.015914219593239756,
+          "fits": 5,
+          "valid": 200,
+          "total": 200
+        },
+        "raw_delta": {
+          "mean": 0.6293474867636987,
+          "sd": 0.004484242361694127,
+          "fits": 5,
+          "valid": 200,
+          "total": 200,
+          "paired_loss_vs_baseline": 0.015952555021209756,
+          "paired_fits": 5,
+          "margin_pass": false
+        },
+        "raw_all": {
+          "mean": 0.35724406582067697,
+          "sd": 0.21594877585702404,
+          "fits": 5,
+          "valid": 200,
+          "total": 200,
+          "paired_loss_vs_baseline": 0.28805597596423144,
+          "paired_fits": 5,
+          "margin_pass": false
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "n10": {
+      "node_low": {
+        "baseline": {
+          "ae_r2": {
+            "mean": 0.9471723081768343,
+            "sd": 0.013432331426901875,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "ae_mae": {
+            "mean": 0.06055408936862493,
+            "sd": 0.00971885790495863,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "rollout_r2": {
+            "mean": 0.962952771737177,
+            "sd": 0.004149033715112454,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "rollout_mae": {
+            "mean": 0.0515812954818468,
+            "sd": 0.003981921759625255,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "failed_fits": 0,
+          "ineligible_validation_epochs": 0,
+          "total_fits": 3
+        },
+        "raw_delta": {
+          "ae_r2": {
+            "mean": 0.9471723081768343,
+            "sd": 0.013432331426901875,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "ae_mae": {
+            "mean": 0.06055408936862493,
+            "sd": 0.00971885790495863,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "rollout_r2": {
+            "mean": 0.9447438028226551,
+            "sd": 0.011533630531073388,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "rollout_mae": {
+            "mean": 0.06413782153173486,
+            "sd": 0.008652146824417426,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "failed_fits": 0,
+          "ineligible_validation_epochs": 0,
+          "total_fits": 3
+        },
+        "raw_all": {
+          "ae_r2": {
+            "mean": 0.9471723081768343,
+            "sd": 0.013432331426901875,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "ae_mae": {
+            "mean": 0.06055408936862493,
+            "sd": 0.00971885790495863,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "rollout_r2": {
+            "mean": 0.7559476303551955,
+            "sd": 0.06511846263668149,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "rollout_mae": {
+            "mean": 0.1347812215779403,
+            "sd": 0.018965805053544012,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "failed_fits": 0,
+          "ineligible_validation_epochs": 0,
+          "total_fits": 3
+        }
+      },
+      "stiffness_low": {
+        "baseline": {
+          "ae_r2": {
+            "mean": 0.8463731379925048,
+            "sd": 0.01659086946895222,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "ae_mae": {
+            "mean": 0.06210121370596746,
+            "sd": 0.0018941454775294687,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "rollout_r2": {
+            "mean": 0.8097257426651784,
+            "sd": 0.01104346685058302,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "rollout_mae": {
+            "mean": 0.07018820156938872,
+            "sd": 0.0015575112843868317,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "failed_fits": 0,
+          "ineligible_validation_epochs": 0,
+          "total_fits": 3
+        },
+        "raw_delta": {
+          "ae_r2": {
+            "mean": 0.8463731379925048,
+            "sd": 0.01659086946895222,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "ae_mae": {
+            "mean": 0.06210121370596746,
+            "sd": 0.0018941454775294687,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "rollout_r2": {
+            "mean": 0.7582743495087358,
+            "sd": 0.014613372688715104,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "rollout_mae": {
+            "mean": 0.08355284496853971,
+            "sd": 0.002307715647025168,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "failed_fits": 0,
+          "ineligible_validation_epochs": 0,
+          "total_fits": 3
+        },
+        "raw_all": {
+          "ae_r2": {
+            "mean": 0.8463731379925048,
+            "sd": 0.01659086946895222,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "ae_mae": {
+            "mean": 0.06210121370596746,
+            "sd": 0.0018941454775294687,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "rollout_r2": {
+            "mean": -0.1599907572593168,
+            "sd": 0.207915321777988,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "rollout_mae": {
+            "mean": 0.19829410345201046,
+            "sd": 0.0180492076864496,
+            "fits": 3,
+            "valid": 240,
+            "total": 240
+          },
+          "failed_fits": 0,
+          "ineligible_validation_epochs": 0,
+          "total_fits": 3
+        }
+      }
+    },
+    "mixed": {
+      "node_mixed": {
+        "baseline": {
+          "ae_r2": {
+            "mean": 0.8728574470438293,
+            "sd": 0.02729540773559426,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "ae_mae": {
+            "mean": 0.08492568229335692,
+            "sd": 0.005581527488615565,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "rollout_r2": {
+            "mean": 0.9327931150668437,
+            "sd": 0.009898184341204527,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "rollout_mae": {
+            "mean": 0.06187075425965676,
+            "sd": 0.0032536046194395966,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "failed_fits": 0,
+          "ineligible_validation_epochs": 0,
+          "total_fits": 5
+        },
+        "raw_delta": {
+          "ae_r2": {
+            "mean": 0.8728574470438293,
+            "sd": 0.02729540773559426,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "ae_mae": {
+            "mean": 0.08492568229335692,
+            "sd": 0.005581527488615565,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "rollout_r2": {
+            "mean": 0.9225918134665084,
+            "sd": 0.008525838642512303,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "rollout_mae": {
+            "mean": 0.0647331696806798,
+            "sd": 0.002296484805597135,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "failed_fits": 0,
+          "ineligible_validation_epochs": 5,
+          "total_fits": 5
+        },
+        "raw_all": {
+          "ae_r2": {
+            "mean": 0.8728574470438293,
+            "sd": 0.02729540773559426,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "ae_mae": {
+            "mean": 0.08492568229335692,
+            "sd": 0.005581527488615565,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "rollout_r2": {
+            "mean": 0.8239810263912575,
+            "sd": 0.030356180647055774,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "rollout_mae": {
+            "mean": 0.10810377421015498,
+            "sd": 0.008938508808146424,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "failed_fits": 0,
+          "ineligible_validation_epochs": 5,
+          "total_fits": 5
+        }
+      },
+      "stiffness_mixed": {
+        "baseline": {
+          "ae_r2": {
+            "mean": 0.7512983442487527,
+            "sd": 0.03755696829029224,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "ae_mae": {
+            "mean": 0.08111727436362183,
+            "sd": 0.006710909322795584,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "rollout_r2": {
+            "mean": 0.6709271344528706,
+            "sd": 0.0352712026472568,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "rollout_mae": {
+            "mean": 0.09675078788485751,
+            "sd": 0.006621793380236129,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "failed_fits": 0,
+          "ineligible_validation_epochs": 0,
+          "total_fits": 5
+        },
+        "raw_delta": {
+          "ae_r2": {
+            "mean": 0.7512983442487527,
+            "sd": 0.03755696829029224,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "ae_mae": {
+            "mean": 0.08111727436362183,
+            "sd": 0.006710909322795584,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "rollout_r2": {
+            "mean": 0.6462867331006996,
+            "sd": 0.019705300902943198,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "rollout_mae": {
+            "mean": 0.10057885517293763,
+            "sd": 0.002786976463363849,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "failed_fits": 0,
+          "ineligible_validation_epochs": 5,
+          "total_fits": 5
+        },
+        "raw_all": {
+          "ae_r2": {
+            "mean": 0.7512983442487527,
+            "sd": 0.03755696829029224,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "ae_mae": {
+            "mean": 0.08111727436362183,
+            "sd": 0.006710909322795584,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "rollout_r2": {
+            "mean": 0.32269246818032044,
+            "sd": 0.2194672866846721,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "rollout_mae": {
+            "mean": 0.14742247150414195,
+            "sd": 0.02687313601437702,
+            "fits": 5,
+            "valid": 500,
+            "total": 500
+          },
+          "failed_fits": 0,
+          "ineligible_validation_epochs": 5,
+          "total_fits": 5
+        }
+      }
+    }
+  },
+  "choice": "baseline",
+  "criterion": {
+    "margin": 0.01,
+    "order": [
+      "raw_all",
+      "raw_delta",
+      "baseline"
+    ],
+    "selection_split": "validation only"
+  },
+  "candidate_pass": {
+    "raw_delta": false,
+    "raw_all": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "host": "danm-ub2-X870-GAMING-WIFI6",
+  "python": "/home/alexz/miniconda3/envs/modular-network-simulator/bin/python",
+  "numpy": "2.2.6",
+  "time": "2026-12-29T13:51:42.988961+00:00",
+  "source_hashes": {
+    "/home/alexz/latent-space-simulators/hpc/experiments/lens_repeat_v1/collect_designs.py": "aa4ba53a3be4cb5e5c0717f87d733b7207c5bbc5d3c8832dc28ca66f72bb2020",
+    "/home/alexz/latent-space-simulators/hpc/experiments/lens_repeat_v1/design_summary.py": "a0a12552eab402ad8b0b27088e7393d6f5392de65c6bbc1f38701e35cc6c2240",
+    "/home/alexz/latent-space-simulators/hpc/experiments/lens_repeat_v1/predictions.py": "1c499080105f3cba9ae75a378ed28cdc269289159fa56208baa3e4a20eb314b0",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_repeat_v1/lock.json": "cbdaffa3e1d45546d8bfa349e2477c2e621503acbb9e7ae3cb1002b6e7899a56",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_repeat_v1/protocol.json": "12299ca570f94922150ad1e2806ad8279e9aad371406117e601b8dfb2a5e959f",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_repeat_v1/engineering/p0/trained/plan.json": "2e31de11092ccd1a0f1b7cafccb67f5eb95b14e852d752c96d077e6aa155fdd3",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_repeat_v1/engineering/p0/trained/completed.json": "7cd133fd78c6cbac78fa63fa8456b95557e7f41b204799091bc4da8667e9cd16",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_repeat_v1/engineering/p0/untrained/plan.json": "ec58de839f69c5da4882fb5014fe3a3bee4dc32a6b8ecd948fa830284d0340ad",
+    "/home/alexz/latent-space-simulators/notebooks/results/lens_repeat_v1/engineering/p0/untrained/completed.json": "7586b0aed28fbab8db7ba5967516e17a8d7963325b5aa2433694425c4e1d545f"
+  },
+  "outputs": {
+    "draws.csv": "407ed827b90926e59db11091bdbd95cc2d0fb262b601039ab4ec996566ce1654",
+    "summary.json": "0ac0e6b1b4385fef753e6bc543f57f3e85a4f726e09970f704a3a0959520bacc",
+    "network_results.csv": "73eb721174162b7c40d0b51a5f1552b31afe88aa9a95c9d87475315ee29c33ae"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "graphs": 711,
+  "counts": {
+    "low/node_low": 120,
+    "mixed/node_low": 200,
+    "engineering/node_low": 31,
+    "low/stiffness_low": 120,
+    "mixed/stiffness_low": 200,
+    "engineering/stiffness_low": 40
+  },
+  "expected_indexed_low_mixed_matches": 240,
+  "candidate_pairs_after_wl": 240,
+  "nonindexed_exact_isomorphism_checks": 0,
+  "exact_matches": 240,
+  "indexed_matches": 240,
+  "relabeled_only_matches": 0,
+  "within_task_conflict_pairs": 0,
+  "conflict_types": {},
+  "sharing": {
+    "shared_across_experiments": 240
+  },
+  "interpretation_boundary": "Graph identity does not prove distinct or shared parent packing. Shared low/mixed and repeated historical cohorts are provenance, not automatically leakage within a task."
+}
