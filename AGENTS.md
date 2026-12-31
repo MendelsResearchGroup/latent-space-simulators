@@ -1,6 +1,20 @@
 # Repository instructions
 
+## Scientific writing
+
 Use direct, declarative prose in scientific writing. Avoid rhetorical questions throughout the manuscript and supplement, including abstract openings, headings, transitions and captions. State the finding, aim or comparison directly.
+
+- Put the action in the verb. Prefer “We normalized the inputs” to “We performed a normalization of the inputs.” A noun can link sentences by naming an action the reader already knows.
+- Name the subject early and keep it close to its verb. Let the finding, model or physical system lead when the researchers are incidental. Use “we” for choices and actions that need an explicit actor.
+- Preserve precise, idiomatic academic vocabulary. Change a word only when the alternative improves clarity, accuracy or flow. Keep “employed” where it reads naturally, even though “used” is shorter.
+- Prefer direct modifiers. Shorten chains of prepositions where the meaning stays clear. “A stiff spring” and “each spring’s stiffness” are often enough. Avoid dense strings of nouns.
+- Cut empty openings, repeated claims and unnecessary reporting phrases. Keep qualifications that carry scientific meaning, including uncertainty, conditions, exceptions and the scope of comparisons. Use consistent technical terms.
+- Give each paragraph one main point. State it early, support it with evidence and explain what the evidence establishes. Let the next paragraph build on that conclusion.
+- Start with information the reader knows and place the new or important detail near the end. Repeat a key term or name the link explicitly, such as “this increase.” Use “therefore” only for a warranted inference and “however” only for a real contrast.
+- Read the opening sentences in sequence to check the argument. Then read each paragraph’s last sentence beside the next opening and repair missing links.
+- In a prose-only revision, preserve the narrative, scientific claims, numerical values, definitions, citations and distinction between observation and interpretation. Flag substantive issues separately.
+
+## Research workflow
 
 Follow the research and notebook conventions below and `docs/project_structure.md`. Before proposing or launching experiments, read `notebooks/latent_space/experiment_results_index.md` and the relevant logs. Preserve exact recipes, splits, seeds, code hashes, job identities, failures, and source-wise metrics with valid/total counts. Update the index after collecting results. For notebook 07b, also update `notebooks/latent_space/07b_experiment_log.md`.
 
